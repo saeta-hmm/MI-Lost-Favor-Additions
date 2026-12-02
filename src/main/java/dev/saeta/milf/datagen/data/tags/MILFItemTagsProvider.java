@@ -53,6 +53,9 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                 .add(MILFItems.STONE_HAMMER.get())
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "hammers"));
 
+        tag(MILFItemTags.OFFHAND_SNEAK_IGNORED).add(Items.FLINT);
+
+
         tag(MILFItemTags.CHISELS).add(MILFItems.FLINT_CHISEL.get());
 
         tag(MILFItemTags.MOLDS)
