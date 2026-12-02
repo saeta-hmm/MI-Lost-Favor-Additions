@@ -25,6 +25,7 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.WOODEN_SHOVEL_HEAD);
 
                         output.accept(MILFBlocks.UNFIRED_CLAY_CRUCIBLE);
+                        output.accept(MILFBlocks.UNFIRED_SMALL_POT);
 
                         output.accept(MILFBlocks.UNFIRED_CLAY_MOLD_AXE);
                         output.accept(MILFBlocks.UNFIRED_CLAY_MOLD_HAMMER);
@@ -46,10 +47,10 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFBlocks.UNFIRED_CLAY_MOLD_ROD);
 
                         output.accept(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF);
-
-
-
                         output.accept(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_FULL);
+
+                        output.accept(MILFBlocks.UNFIRED_BIG_POT);
+
                         output.accept(MILFBlocks.POTTERY_CLAY);
                         output.accept(MILFBlocks.FIRE_CLAY);
 

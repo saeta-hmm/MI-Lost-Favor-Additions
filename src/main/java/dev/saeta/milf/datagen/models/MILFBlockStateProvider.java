@@ -52,6 +52,9 @@ public class MILFBlockStateProvider extends BlockStateProvider {
 
         simpleBlock(MILFBlocks.STONE_BASIN.get(), models().getExistingFile(MILostFavor.locate("block/stone_basin")));
         simpleBlock(MILFBlocks.UNFIRED_CLAY_CRUCIBLE.get(), models().getExistingFile(MILostFavor.locate("block/unfired_clay_crucible")));
+        simpleBlock(MILFBlocks.UNFIRED_SMALL_POT.get(), models().getExistingFile(MILostFavor.locate("block/unfired_small_pot")));
+        simpleBlock(MILFBlocks.UNFIRED_BIG_POT.get(), models().getExistingFile(MILostFavor.locate("block/unfired_big_pot")));
+
         simpleBlock(MILFBlocks.UNFIRED_CLAY_PLATE.get(), models().getExistingFile(MILostFavor.locate("block/unfired_clay_plate")));
         simpleBlock(MILFBlocks.CLAY_PLATE.get(), models().getExistingFile(MILostFavor.locate("block/clay_plate")));
 

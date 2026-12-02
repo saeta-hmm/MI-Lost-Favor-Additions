@@ -4,6 +4,7 @@ import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.anvils.bronze_anvil.BronzeAnvilBlock;
 import dev.saeta.milf.blocks.anvils.stone_anvil.StoneAnvilBlock;
 import dev.saeta.milf.blocks.basin.StoneBasinBlock;
+import dev.saeta.milf.blocks.big_pot.UnfiredBigPotBlock;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlock;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlockItem;
 import dev.saeta.milf.blocks.bloomery.unfired.UnfiredBloomeryBaseBlock;
@@ -35,6 +36,7 @@ import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlock;
 import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlockItem;
 import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlock;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlock;
+import dev.saeta.milf.blocks.small_pot.UnfiredSmallPotBlock;
 import dev.saeta.milf.blocks.stone_pole.StonePoleBlock;
 import dev.saeta.milf.items.ClayBucketItem;
 import net.minecraft.core.component.DataComponents;
@@ -151,6 +153,20 @@ public class MILFBlocks {
                     .strength(0.3f,2)
                     .sound(SoundType.MUD)),
             (block) -> new UnfiredClayCrucibleBlock.UnfiredClayBucketItem(block.get(), new Item.Properties().stacksTo(1))
+    );
+
+    public static final DeferredBlock<UnfiredSmallPotBlock> UNFIRED_SMALL_POT = registerBlock("unfired_small_pot",
+            () -> new UnfiredSmallPotBlock(BlockBehaviour.Properties.of()
+                    .strength(0.3f,2)
+                    .sound(SoundType.MUD)),
+            (block) -> new BlockItem(block.get(), new Item.Properties().stacksTo(64))
+    );
+
+    public static final DeferredBlock<UnfiredBigPotBlock> UNFIRED_BIG_POT = registerBlock("unfired_big_pot",
+            () -> new UnfiredBigPotBlock(BlockBehaviour.Properties.of()
+                    .strength(0.6f,2)
+                    .sound(SoundType.MUD)),
+            (block) -> new BlockItem(block.get(), new Item.Properties().stacksTo(64))
     );
 
     public static final DeferredBlock<FirePitPlateBlock> FIRE_PIT_PLATE = registerBlock("fire_pit_plate",

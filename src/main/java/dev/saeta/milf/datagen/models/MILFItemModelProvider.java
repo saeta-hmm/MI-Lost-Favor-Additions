@@ -71,6 +71,8 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFBlocks.UNFIRED_BLOOMERY_BASE.get().asItem());
         basicItem(MILFBlocks.CLAY_PLATE.get().asItem());
         basicItem(MILFBlocks.ROASTING_CONTRAPTION.get().asItem());
+        basicItem(MILFBlocks.UNFIRED_SMALL_POT.get().asItem());
+
         basicItem(MILFItems.FIRE_STRIKER.get());
 
 
@@ -85,6 +87,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         handheldItem(MILFItems.STONE_HAMMER.get());
         handheldItem(MILFItems.FLINT_CHISEL.get());
 
+        simpleBlockItemModel(MILFBlocks.UNFIRED_BIG_POT);
         simpleBlockItemModel(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF);
         simpleBlockItemModel(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_FULL);
         simpleBlockItemModel(MILFBlocks.CLAY_MOLD_ANVIL_FULL);

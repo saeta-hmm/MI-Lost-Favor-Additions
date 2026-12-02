@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -90,6 +91,7 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                         MILFBlocks.CLAY_MOLD_SHOVEL.get().asItem(),
 
                         MILFBlocks.CLAY_CRUCIBLE.get().asItem(),
+                        Blocks.FLOWER_POT.asItem(),
 
                         MILFBlocks.UNFIRED_CLAY_PLATE.get().asItem(),
 
@@ -100,7 +102,8 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                         MILFBlocks.UNFIRED_CLAY_MOLD_SWORD.get().asItem(),
                         MILFBlocks.UNFIRED_CLAY_MOLD_SHOVEL.get().asItem(),
 
-                        MILFBlocks.UNFIRED_CLAY_CRUCIBLE.get().asItem()
+                        MILFBlocks.UNFIRED_CLAY_CRUCIBLE.get().asItem(),
+                        MILFBlocks.UNFIRED_SMALL_POT.get().asItem()
 
                 );
     }

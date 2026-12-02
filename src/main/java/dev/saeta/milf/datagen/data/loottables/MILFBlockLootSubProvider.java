@@ -42,6 +42,8 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
 
         dropSelf(MILFBlocks.UNFIRED_CLAY_PLATE.get());
         dropSelf(MILFBlocks.UNFIRED_CLAY_CRUCIBLE.get());
+        dropSelf(MILFBlocks.UNFIRED_SMALL_POT.get());
+        dropSelf(MILFBlocks.UNFIRED_BIG_POT.get());
 
 
         dropMold(MILFBlocks.CLAY_MOLD_HOE.get());

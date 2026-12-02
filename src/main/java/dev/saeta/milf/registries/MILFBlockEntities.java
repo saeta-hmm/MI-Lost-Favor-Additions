@@ -5,6 +5,7 @@ import dev.saeta.milf.blocks.UnfiredBlockEntity;
 import dev.saeta.milf.blocks.anvils.bronze_anvil.BronzeAnvilBlockEntity;
 import dev.saeta.milf.blocks.anvils.stone_anvil.StoneAnvilBlockEntity;
 import dev.saeta.milf.blocks.basin.StoneBasinBlockEntity;
+import dev.saeta.milf.blocks.big_pot.UnfiredBigPotBlockEntity;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlockEntity;
 import dev.saeta.milf.blocks.bloomery.unfired.UnfiredBloomeryBaseBlockEntity;
 import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlockEntity;
@@ -91,13 +92,16 @@ public class MILFBlockEntities {
                             return new UnfiredKilnBlockEntity(pos, state);
                         } else if (state.is(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_FULL)) {
                             return new UnfiredAnvilMoldBlockEntity(pos,state);
+                        }else if (state.is(MILFBlocks.UNFIRED_BIG_POT)) {
+                            return new UnfiredBigPotBlockEntity(pos,state);
                         } else {
                             return new UnfiredBloomeryBaseBlockEntity(pos, state);
                         }
                     },
                     MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_FULL.get(),
                     MILFBlocks.UNFIRED_KILN.get(),
-                    MILFBlocks.UNFIRED_BLOOMERY_BASE.get()
+                    MILFBlocks.UNFIRED_BLOOMERY_BASE.get(),
+                    MILFBlocks.UNFIRED_BIG_POT.get()
 
             ).build(null)
     );

@@ -32,7 +32,8 @@ public class MILFBlockTagsProvider extends BlockTagsProvider {
                         MILFBlocks.UNFIRED_CLAY_MOLD_INGOT.get(),
                         MILFBlocks.UNFIRED_CLAY_MOLD_ROD.get(),
                         MILFBlocks.UNFIRED_KILN.get(),
-                        MILFBlocks.UNFIRED_BLOOMERY_BASE.get()
+                        MILFBlocks.UNFIRED_BLOOMERY_BASE.get(),
+                        MILFBlocks.UNFIRED_BIG_POT.get()
 
                 );
 
