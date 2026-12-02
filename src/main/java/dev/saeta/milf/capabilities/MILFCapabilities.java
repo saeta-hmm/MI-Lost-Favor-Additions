@@ -35,6 +35,7 @@ public class MILFCapabilities {
         MILFBlocks.BRONZE_ANVIL.get().registerCapabilities(event);
         MILFBlocks.STONE_ANVIL.get().registerCapabilities(event);
         MILFBlocks.STONE_BASIN.get().registerCapabilities(event);
+        MILFBlocks.BRAZEN_BULL.get().registerCapabilities(event);
 
         MILFBlocks.BLOOMERY_BASE.get().registerCapabilities(event);
         MILFBlocks.UNFIRED_CLAY_PLATE.get().registerCapabilities(event);

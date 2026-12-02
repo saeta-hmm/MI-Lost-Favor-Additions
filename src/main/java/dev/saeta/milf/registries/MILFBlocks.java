@@ -7,6 +7,7 @@ import dev.saeta.milf.blocks.basin.StoneBasinBlock;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlock;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlockItem;
 import dev.saeta.milf.blocks.bloomery.unfired.UnfiredBloomeryBaseBlock;
+import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlock;
 import dev.saeta.milf.blocks.clay_crucible.ClayCrucibleBlock;
 import dev.saeta.milf.blocks.clay_crucible.UnfiredClayCrucibleBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.fired.AnvilMoldBlock;
@@ -28,6 +29,7 @@ import dev.saeta.milf.blocks.fire_pit.FirePitBlock;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlockItem;
 import dev.saeta.milf.blocks.kiln.fired.KilnBlock;
 import dev.saeta.milf.blocks.kiln.unfired.UnfiredKilnBlock;
+import dev.saeta.milf.blocks.plushies.PlushieBlock;
 import dev.saeta.milf.blocks.pot_bellows.PotBellowsBlock;
 import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlock;
 import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlockItem;
@@ -41,6 +43,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.block.Block;
@@ -91,6 +94,23 @@ public class MILFBlocks {
     public static final DeferredBlock<Block> BURNING_COAL = registerBlock("burning_coal_block", () -> new Block(BlockBehaviour.Properties.of()));
     public static final DeferredBlock<Block> POTTERY_CLAY = registerBlock("pottery_clay", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD)));
     public static final DeferredBlock<Block> FIRE_CLAY = registerBlock("fire_clay", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD)));
+
+    public static final DeferredBlock<PlushieBlock> SAETA_PLUSH = registerBlock("saeta_plush",
+            () -> new PlushieBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL)),
+            (block) -> new BlockItem(block.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
+    );
+    public static final DeferredBlock<PlushieBlock> KISUNY_PLUSH = registerBlock("kisuny_plush",
+            () -> new PlushieBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL)),
+            (block) -> new BlockItem(block.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
+    );
+
+    public static final DeferredBlock<BrazenBullBlock> BRAZEN_BULL = registerBlock("brazen_bull",
+            () -> new BrazenBullBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .forceSolidOn()
+            )
+    );
 
     public static final DeferredBlock<FirePitBlock> FIRE_PIT = registerBlock("fire_pit",
             () -> new FirePitBlock(BlockBehaviour.Properties.of()

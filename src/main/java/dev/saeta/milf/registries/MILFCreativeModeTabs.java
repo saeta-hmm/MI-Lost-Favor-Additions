@@ -130,6 +130,10 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.BIG_BULKY_DRILL);
 
 
+                        output.accept(MILFBlocks.SAETA_PLUSH);
+                        output.accept(MILFBlocks.KISUNY_PLUSH);
+                        output.accept(MILFBlocks.BRAZEN_BULL);
+
                     })).build());
 
     public static void register(IEventBus eventBus) {

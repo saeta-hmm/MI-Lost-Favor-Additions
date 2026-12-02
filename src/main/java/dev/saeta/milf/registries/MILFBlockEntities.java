@@ -7,6 +7,7 @@ import dev.saeta.milf.blocks.anvils.stone_anvil.StoneAnvilBlockEntity;
 import dev.saeta.milf.blocks.basin.StoneBasinBlockEntity;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlockEntity;
 import dev.saeta.milf.blocks.bloomery.unfired.UnfiredBloomeryBaseBlockEntity;
+import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlockEntity;
 import dev.saeta.milf.blocks.clay_crucible.ClayCrucibleBlockEntity;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.fired.AnvilMoldBlockEntity;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.unfired.UnfiredAnvilMoldBlockEntity;
@@ -34,6 +35,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class MILFBlockEntities {
 
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MILostFavor.MOD_ID);
+
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<BrazenBullBlockEntity>> BRAZEN_BULL = BLOCK_ENTITIES.register(
+            "brazen_bull", () -> BlockEntityType.Builder.of(BrazenBullBlockEntity::new, MILFBlocks.BRAZEN_BULL.get()).build(null)
+    );
+
 
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<ClayCrucibleBlockEntity>> CLAY_CRUCIBLE = BLOCK_ENTITIES.register(
             "clay_crucible", () -> BlockEntityType.Builder.of(ClayCrucibleBlockEntity::new, MILFBlocks.CLAY_CRUCIBLE.get()).build(null)

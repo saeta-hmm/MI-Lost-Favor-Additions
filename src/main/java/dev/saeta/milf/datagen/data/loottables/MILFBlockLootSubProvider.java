@@ -82,6 +82,9 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(MILFBlocks.EVERBURNING_ROOTS_VINE.get());
 
         dropSelf(MILFBlocks.STONE_ANVIL.get());
+        dropSelf(MILFBlocks.SAETA_PLUSH.get());
+        dropSelf(MILFBlocks.KISUNY_PLUSH.get());
+        dropSelf(MILFBlocks.BRAZEN_BULL.get());
 
         dropOther(MILFBlocks.FIRE_PIT.get(), Blocks.DIRT);
 

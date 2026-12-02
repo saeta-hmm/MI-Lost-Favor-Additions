@@ -2,6 +2,7 @@ package dev.saeta.milf.datagen.models;
 
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.bloomery.AbstractBloomeryBaseBlock;
+import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlock;
 import dev.saeta.milf.blocks.clay_crucible.ClayCrucibleBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.AbstractAnvilMoldBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.unfired.UnfiredAnvilMoldHalfBlock;
@@ -68,13 +69,16 @@ public class MILFBlockStateProvider extends BlockStateProvider {
         simpleBlock(MILFBlocks.CLAY_MOLD_SWORD.get(), models().getExistingFile(MILostFavor.locate("block/clay_mold_sword")));
         simpleBlock(MILFBlocks.CLAY_MOLD_SHOVEL.get(), models().getExistingFile(MILostFavor.locate("block/clay_mold_shovel")));
 
-        //horizontalBlock(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF.get(), models().getExistingFile(MILostFavor.locate("block/unfired_clay_mold_anvil_half")));
         horizontalBlock(MILFBlocks.BRONZE_ANVIL.get(), models().getExistingFile(MILostFavor.locate("block/bronze_anvil")));
         horizontalBlock(MILFBlocks.STONE_ANVIL.get(), models().getExistingFile(MILostFavor.locate("block/stone_anvil")));
         horizontalBlock(MILFBlocks.KILN.get(), models().getExistingFile(MILostFavor.locate("block/kiln")));
         horizontalBlock(MILFBlocks.UNFIRED_KILN.get(), models().getExistingFile(MILostFavor.locate("block/unfired_kiln")));
         horizontalBlock(MILFBlocks.POT_BELLOWS.get(), models().getExistingFile(MILostFavor.locate("block/pot_bellows")));
         horizontalBlock(MILFBlocks.ROASTING_CONTRAPTION.get(), models().getExistingFile(MILostFavor.locate("block/roasting_contraption")));
+
+        horizontalBlock(MILFBlocks.KISUNY_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/kisuny_plush")));
+        horizontalBlock(MILFBlocks.SAETA_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/saeta_plush")));
+        //horizontalBlock(MILFBlocks.BRAZEN_BULL.get(), models().getExistingFile(MILostFavor.locate("block/brazen_bull")));
 
         simpleBlockWithItem(MILFBlocks.BURNING_COAL.get(),
                 models().withExistingParent(MILFBlocks.BURNING_COAL.getId().getPath(), mcLoc("block/cube_all"))
@@ -107,6 +111,13 @@ public class MILFBlockStateProvider extends BlockStateProvider {
         );
 
         simpleBlockWithItem(MILFBlocks.STONE_POLE.get(), models().getExistingFile(MILostFavor.locate("block/stone_pole")));
+
+        horizontalBlockWithBooleanProperty(
+                MILFBlocks.BRAZEN_BULL,
+                BrazenBullBlock.KISU_INSIDE,
+                models().getExistingFile(MILostFavor.locate("block/brazen_bull")),
+                models().getExistingFile(MILostFavor.locate("block/brazen_bull_kisu"))
+        );
 
         horizontalBlockWithBooleanProperty(
                 MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_FULL,

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,kisu_inside=false": {
+      "model": "milf:block/brazen_bull",
+      "y": 90
+    },
+    "facing=east,kisu_inside=true": {
+      "model": "milf:block/brazen_bull_kisu",
+      "y": 90
+    },
+    "facing=north,kisu_inside=false": {
+      "model": "milf:block/brazen_bull"
+    },
+    "facing=north,kisu_inside=true": {
+      "model": "milf:block/brazen_bull_kisu"
+    },
+    "facing=south,kisu_inside=false": {
+      "model": "milf:block/brazen_bull",
+      "y": 180
+    },
+    "facing=south,kisu_inside=true": {
+      "model": "milf:block/brazen_bull_kisu",
+      "y": 180
+    },
+    "facing=west,kisu_inside=false": {
+      "model": "milf:block/brazen_bull",
+      "y": 270
+    },
+    "facing=west,kisu_inside=true": {
+      "model": "milf:block/brazen_bull_kisu",
+      "y": 270
+    }
+  }
+}
