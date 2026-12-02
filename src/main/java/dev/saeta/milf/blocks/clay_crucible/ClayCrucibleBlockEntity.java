@@ -16,7 +16,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
@@ -174,7 +176,11 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
 
     @Override
     public void ignite() {
-        if (checkAndSetIfFull()) isLit = true;
+        if (level != null && checkAndSetIfFull()) {
+            isLit = true;
+            level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, true), Block.UPDATE_NONE);
+            setChanged();
+        }
 
     }
 

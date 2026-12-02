@@ -293,7 +293,8 @@ public class MILFBlocks {
 
     public static final DeferredBlock<ClayCrucibleBlock> CLAY_CRUCIBLE = registerBlock("clay_crucible", () -> new ClayCrucibleBlock(BlockBehaviour.Properties.of()
             .strength(1,2)
-            .sound(SoundType.DECORATED_POT)),
+            .sound(SoundType.DECORATED_POT)
+            .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 7 : 0)),
             (block) -> new ClayBucketItem(block.get(), new Item.Properties())
     );
 

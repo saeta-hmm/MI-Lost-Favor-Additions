@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -66,7 +67,12 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
     public ClayCrucibleBlock(Properties properties) {
         super(properties);
 
-        registerDefaultState(defaultBlockState().setValue(KILN_PART, false).setValue(SEALED, false).setValue(DIRT, false));
+        registerDefaultState(defaultBlockState()
+                .setValue(KILN_PART, false)
+                .setValue(SEALED, false)
+                .setValue(DIRT, false)
+                .setValue(BlockStateProperties.LIT, false)
+        );
     }
 
     @Override
@@ -88,7 +94,7 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(KILN_PART).add(SEALED).add(DIRT);
+        builder.add(KILN_PART).add(SEALED).add(DIRT).add(BlockStateProperties.LIT);
     }
 
     @Override

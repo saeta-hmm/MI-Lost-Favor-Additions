@@ -283,8 +283,9 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
     @Override
     public void ignite() {
         isLit = true;
-        if (this.level == null || this.level.isClientSide) return;
-        level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, true), Block.UPDATE_NONE);
+        if (level != null){
+            level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, true), Block.UPDATE_NONE);
+        }
         setChanged();
     }
 

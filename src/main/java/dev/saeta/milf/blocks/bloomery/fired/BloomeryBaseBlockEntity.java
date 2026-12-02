@@ -144,8 +144,9 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
 
     public void setLit(boolean value) {
         isLit = value;
-        if (this.level == null || this.level.isClientSide) return;
-        level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, value), Block.UPDATE_NONE);
+        if (this.level != null){
+            level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, value), Block.UPDATE_NONE);
+        }
         setChanged();
     }
 
