@@ -255,7 +255,7 @@ public class MIUpgrader {
 
         if( upgradableBlocks.contains(Minecraft.getInstance().level.getBlockState(event.getPos()).getBlock())) {
 
-            if(currentRecipe == null || Minecraft.getInstance().player == null) return;
+            if(currentRecipe == null || Minecraft.getInstance().player == null || !Minecraft.getInstance().player.getMainHandItem().is(MILFItems.MI_UPGRADER)) return;
 
             var checkResult = CommonUtil.checkAndRemoveItems(
                     Minecraft.getInstance().player,

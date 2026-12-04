@@ -1,8 +1,6 @@
 package dev.saeta.milf.items;
 
 import aztech.modern_industrialization.machines.MachineBlockEntity;
-import aztech.modern_industrialization.machines.blockentities.AbstractCraftingMachineBlockEntity;
-import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipeInput;
 import dev.saeta.milf.registries.MILFRecipeTypes;
 import dev.saeta.milf.registries.MILFSounds;
@@ -83,6 +81,8 @@ public class MIUpgraderItem extends Item {
 
                     mewMachineBlockEntity.load(machineData, level.registryAccess(), true);
 
+                } else if (blockEntity != null) {
+                    if(!setBlockAndTransferBEData(blockEntity, level, blockPos, newBlockState)) return InteractionResult.FAIL;
                 }
             }
 
@@ -98,6 +98,23 @@ public class MIUpgraderItem extends Item {
         }
 
 
+    }
+
+    private <T extends BlockEntity> boolean setBlockAndTransferBEData(T blockEntity, Level level, BlockPos blockPos, BlockState newBlockState) {
+        CompoundTag machineData = blockEntity.saveWithoutMetadata(level.registryAccess());
+
+        level.removeBlockEntity(blockPos);
+        level.setBlockAndUpdate(blockPos, newBlockState);
+
+        var newBlockEntity = level.getBlockEntity(blockPos);
+
+        if(newBlockEntity == null) {
+            return false;
+        }
+
+        newBlockEntity.loadWithComponents(machineData, level.registryAccess());
+        newBlockEntity.setChanged();
+        return true;
     }
 
 }
