@@ -20,6 +20,8 @@ public class Notification {
     private static final int SPRITE_PADDING = 4;
     private static final ResourceLocation NOTIFICATION_9_SLICE = MILostFavor.locate("notification_sprite");
 
+    private final int notificationWidth;
+    private final int notificationHeight;
     private final int lifespan;
     private final Component text;
     private int age;
@@ -29,28 +31,24 @@ public class Notification {
     private float outFloat = 0.25f;
 
     private boolean didPlayOutSound = false;
+    private int meIndex;
 
     public Notification(Component text, int lifespan) {
         this.text = text;
         this.lifespan = lifespan;
-
+        notificationWidth = Minecraft.getInstance().font.width(text);
+        notificationHeight = Minecraft.getInstance().font.lineHeight;
     }
 
-    public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker, int index){
-
-        Minecraft minecraft = Minecraft.getInstance();
+    public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
 
         PoseStack poseStack = guiGraphics.pose();
-        Font font = minecraft.font;
-
-        int notificationWidth = font.width(text);
-        int notificationHeight = font.lineHeight;
 
         poseStack.pushPose();
 
         poseStack.translate(
                 guiGraphics.guiWidth() + X_OFFSET - notificationWidth - SPRITE_PADDING,
-                guiGraphics.guiHeight() + Y_OFFSET - notificationHeight - (index * 16),
+                guiGraphics.guiHeight() + Y_OFFSET - notificationHeight - (meIndex * 16),
                 0
         );
 
@@ -81,7 +79,7 @@ public class Notification {
         }
         guiGraphics.blitSprite(NOTIFICATION_9_SLICE, -SPRITE_PADDING,0, notificationWidth + SPRITE_PADDING*2, 14);
 
-        guiGraphics.drawString(font, text, 0,(16-notificationHeight)/2, 0xfbfbfc);
+        guiGraphics.drawString(Minecraft.getInstance().font, text, 0,(16-notificationHeight)/2, 0xfbfbfc);
 
         poseStack.popPose();
 
@@ -118,9 +116,15 @@ public class Notification {
 
     }
 
-    public void onPush(){
+    public void onPush(int index){
+        if(index == -1) return;
         LocalPlayer player = Minecraft.getInstance().player;
         if(player != null) player.playSound(SoundEvents.UI_TOAST_IN);
+        setIndex(index);
+    }
+
+    public void setIndex(int index){
+        meIndex = index;
     }
 
 }
