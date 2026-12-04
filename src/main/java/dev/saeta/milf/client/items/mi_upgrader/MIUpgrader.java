@@ -266,7 +266,7 @@ public class MIUpgrader {
             if(!checkResult.isEnough()){
                 for(ItemStack missingItem : checkResult.missingItems()){
                     NotificationManager.push(
-                            new Notification(Component.translatable("milf.mi_upgrader.missing_item", missingItem.getItem().getDescription()), 60)
+                            new Notification(Component.translatable("milf.mi_upgrader.missing_item", missingItem.getItem().getDescription(), missingItem.getCount()), 60)
                     );
                 }
             }
