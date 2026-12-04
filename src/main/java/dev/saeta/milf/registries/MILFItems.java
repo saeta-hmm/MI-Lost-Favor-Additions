@@ -4,6 +4,7 @@ import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.items.*;
 import dev.saeta.milf.items.mi.BigBulkyDrillItem;
 import dev.saeta.milf.items.mi.ClunkyDrillItem;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -65,6 +66,7 @@ public class MILFItems {
     public static final DeferredItem<Item> CLUNKY_DRILL = ITEMS.register("clunky_drill", () -> new ClunkyDrillItem(new Item.Properties().stacksTo(1).component(MILFDataComponents.IS_HORIZONTAL, true)));
     public static final DeferredItem<Item> BIG_BULKY_DRILL = ITEMS.register("big_bulky_drill", () -> new BigBulkyDrillItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> MI_UPGRADER = ITEMS.register("mi_upgrader", () -> new MIUpgraderItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> BOUND_SPIRIT = ITEMS.register("bound_spirit", () -> new Item(new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(6).saturationModifier(1f).alwaysEdible().build())));
 
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);

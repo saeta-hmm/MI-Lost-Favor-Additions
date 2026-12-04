@@ -18,8 +18,8 @@ Some additional stuff for the MI:LF modpack.
 #[[mixins]]
 #config="${mod_id}.mixins.json"
 
-#[[accessTransformers]]
-#file="META-INF/accesstransformer.cfg"
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
 
 [[dependencies."${mod_id}"]]
     modId="neoforge"
@@ -40,4 +40,11 @@ Some additional stuff for the MI:LF modpack.
     type = "required"
     versionRange = "${modern_industrialization_version_range}"
     ordering = "AFTER"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "yigd"
+    type = "required"
+    versionRange = "${yigd_version_range}"
+    ordering = "NONE"
     side = "BOTH"

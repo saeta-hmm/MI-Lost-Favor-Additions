@@ -96,6 +96,7 @@
   "item.milf.clunky_drill" : "Clunky Drill",
   "item.milf.big_bulky_drill" : "Big Bulky Drill",
   "item.milf.mi_upgrader" : "MI Upgrader",
+  "item.milf.bound_spirit" : "Bound Spirit",
 
   "block.milf.fire_pit" : "Fire Pit",
 
@@ -115,8 +116,8 @@
   "block.milf.kisuny_plush" : "Kisuny Plushie",
 
   "block.milf.everburning_roots" : "Everburning Roots",
-  "block.milf.everburning_roots_heart" : "Everburning Roots Heart",
-  "block.milf.everburning_roots_veins" : "Everburning Roots Veins",
+  "block.milf.everburning_roots_heart" : "Everburning Heart",
+  "block.milf.everburning_roots_veins" : "Everburning Veins",
   "block.milf.everburning_roots_vine" : "Everburning Vines",
   "block.milf.everburning_roots_vine_block" : "Everburning Vines Block",
 

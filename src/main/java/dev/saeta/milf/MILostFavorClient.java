@@ -2,6 +2,7 @@ package dev.saeta.milf;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
+import dev.saeta.milf.client.items.bound_spirit.BoundSpirit;
 import dev.saeta.milf.client.items.drill.SteamDrillTooltipComponent;
 import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
 import dev.saeta.milf.client.notifications.NotificationManager;
@@ -23,6 +24,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.io.IOException;
@@ -66,6 +68,8 @@ public class MILostFavorClient {
         event.registerAboveAll(Pottery.ID, Pottery::render);
         event.registerAboveAll(NotificationManager.ID, NotificationManager::render);
         event.registerAboveAll(MIUpgrader.ID, MIUpgrader::render);
+
+        event.registerBelow(VanillaGuiLayers.CROSSHAIR, BoundSpirit.ID, BoundSpirit::render);
 
     }
 

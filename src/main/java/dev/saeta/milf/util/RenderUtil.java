@@ -350,14 +350,22 @@ public class RenderUtil {
     }
 
     public static Vec3 projectPosToScreen(Vec3 pos){
+
         Minecraft minecraft = Minecraft.getInstance();
         GameRenderer gameRenderer = minecraft.gameRenderer;
         Window window = minecraft.getWindow();
-
-        Matrix4f modelViewMatrix = new Matrix4f();
-
+        float partialTick = minecraft.getTimer().getGameTimeDeltaPartialTick(true);
         Camera camera = gameRenderer.getMainCamera();
-        modelViewMatrix.set(camera.rotation().conjugate(new Quaternionf()));
+        PoseStack poseStack = new PoseStack();
+
+        gameRenderer.bobHurt(poseStack, partialTick);
+        if(minecraft.options.bobView().get()) {
+            gameRenderer.bobView(poseStack, partialTick);
+        }
+
+        Matrix4f modelViewMatrix = poseStack.last().pose();
+
+        modelViewMatrix.rotate(camera.rotation().conjugate(new Quaternionf()));
         modelViewMatrix.translate(
                 (float) -camera.getPosition().x,
                 (float) -camera.getPosition().y,
@@ -365,7 +373,7 @@ public class RenderUtil {
         );
 
         Matrix4f projectionMatrix = gameRenderer.getProjectionMatrix(
-                getFov(minecraft)
+                gameRenderer.getFov(camera, partialTick, true)
         );
 
         Vector4f clip = new Vector4f((float) pos.x, (float) pos.y, (float) pos.z, 1f);
@@ -378,18 +386,11 @@ public class RenderUtil {
         float normalizedX = clip.x() / clip.w();
         float normalizedY = clip.y() / clip.w();
 
-        float screenX = (float) ((normalizedX * 0.5 + 0.5) * window.getGuiScaledWidth());
-        float screenY = (float) ((-normalizedY * 0.5 + 0.5) * window.getGuiScaledHeight());
+        double screenX = (normalizedX * 0.5 + 0.5) * window.getGuiScaledWidth();
+        double screenY = (-normalizedY * 0.5 + 0.5) * window.getGuiScaledHeight();
 
         return new Vec3(screenX, screenY, 0);
 
-    }
-
-    public static double toPolar(Vec3 point1, Vec3 point2){
-        double dx = point1.x - point2.x;
-        double dy = point1.y - point2.y;
-
-        return Math.atan2(dy, dx);
     }
 
     private static float getFov(Minecraft minecraft){
@@ -399,6 +400,13 @@ public class RenderUtil {
         if(player == null) return 90;
 
         return minecraft.options.fov().get().floatValue() * player.getFieldOfViewModifier();
+    }
+
+    public static double toPolar(Vec3 point1, Vec3 point2){
+        double dx = point1.x - point2.x;
+        double dy = point1.y - point2.y;
+
+        return Math.atan2(dy, dx);
     }
 
 

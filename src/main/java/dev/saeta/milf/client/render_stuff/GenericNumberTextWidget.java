@@ -15,6 +15,7 @@ public class GenericNumberTextWidget {
     protected final int color;
 
     protected boolean stripIntegerPart = false;
+    protected boolean stripDecimalPart = false;
     protected boolean onlyPercentages = false;
     protected boolean isCentered = false;
 
@@ -25,6 +26,11 @@ public class GenericNumberTextWidget {
 
     public GenericNumberTextWidget stripIntegerPart(){
         stripIntegerPart = true;
+        return this;
+    }
+
+    public GenericNumberTextWidget stripDecimalPart(){
+        stripDecimalPart = true;
         return this;
     }
 
@@ -66,6 +72,9 @@ public class GenericNumberTextWidget {
             numberString = numberString.substring(numberString.indexOf('.'));
         } else if(onlyPercentages){
             numberString = numberString.substring(numberString.indexOf('.') + 1);
+        } else if(stripDecimalPart){
+            numberString = numberString.substring(0, numberString.indexOf('.'));
+
         }
 
         return numberString;

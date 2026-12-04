@@ -30,7 +30,7 @@ sourceSets.main.resources {
 repositories {
     maven { url = "https://maven.terraformersmc.com/" } //EMI
 
-    //Jade
+    //Jade, yigd
     maven {
         url "https://www.cursemaven.com"
         content {
@@ -64,6 +64,10 @@ neoForge {
     parchment {
         mappingsVersion = project.parchment_mappings_version
         minecraftVersion = project.parchment_minecraft_version
+    }
+
+    accessTransformers {
+        file('src/main/resources/META-INF/accesstransformer.cfg')
     }
 
 
@@ -141,11 +145,14 @@ configurations {
 dependencies {
 
     implementation("aztech:Modern-Industrialization:${modern_industrialization_version}")
+    implementation("curse.maven:youre-in-grave-danger-544912:${project.yigd_file_id}")
 
     compileOnly("dev.emi:emi-neoforge:${emi_version}")
     runtimeOnly("dev.emi:emi-neoforge:${emi_version}")
 
     localRuntime compileOnly("curse.maven:jade-324717:${project.jade_file_id}")
+    localRuntime compileOnly("curse.maven:cloth-config-348521:${project.cloth_config_file_id}")
+
 
 }
 
@@ -163,6 +170,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_version : mod_version,
             modern_industrialization_version : modern_industrialization_version,
             modern_industrialization_version_range : modern_industrialization_version_range,
+            yigd_version_range : yigd_version_range,
+
     ]
     inputs.properties replaceProperties
     expand replaceProperties

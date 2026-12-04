@@ -4,10 +4,13 @@ import com.mojang.serialization.Codec;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.networking.data.MultiFluidContents;
 import dev.saeta.milf.networking.data.StoredItem;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -70,6 +73,20 @@ public class MILFDataComponents {
             "firing_progress", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.INT)
+                    .build()
+    );
+
+    public static DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> BLOCK_POS = DATA_COMPONENTS.register(
+            "block_pos", () -> DataComponentType.<BlockPos>builder()
+                    .persistent(BlockPos.CODEC)
+                    .networkSynchronized(BlockPos.STREAM_CODEC)
+                    .build()
+    );
+
+    public static DeferredHolder<DataComponentType<?>, DataComponentType<ResourceKey<Level>>> DIMENSION = DATA_COMPONENTS.register(
+            "dimension", () -> DataComponentType.<ResourceKey<Level>>builder()
+                    .persistent(ResourceKey.codec(Registries.DIMENSION))
+                    .networkSynchronized(ResourceKey.streamCodec(Registries.DIMENSION))
                     .build()
     );
 
