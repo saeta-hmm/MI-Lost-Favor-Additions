@@ -385,6 +385,13 @@ public class RenderUtil {
 
     }
 
+    public static double toPolar(Vec3 point1, Vec3 point2){
+        double dx = point1.x - point2.x;
+        double dy = point1.y - point2.y;
+
+        return Math.atan2(dy, dx);
+    }
+
     private static float getFov(Minecraft minecraft){
 
         LocalPlayer player = minecraft.player;;

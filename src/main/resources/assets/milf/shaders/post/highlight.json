@@ -1,0 +1,24 @@
+{
+  "targets": [
+    "milf:highlight_input",
+    "milf:highlight_output",
+    "milf:minecraft_depth"
+  ],
+  "passes": [
+    {
+      "name": "milf:highlight",
+      "intarget": "milf:highlight_input",
+      "outtarget": "milf:highlight_output",
+      "auxtargets": [
+        {
+          "name": "DiffuseDepthSampler",
+          "id": "milf:highlight_input:depth"
+        },
+        {
+          "name": "MinecraftDepthSampler",
+          "id": "milf:minecraft_depth:depth"
+        }
+      ]
+    }
+  ]
+}

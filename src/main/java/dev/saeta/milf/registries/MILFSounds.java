@@ -11,6 +11,7 @@ public class MILFSounds {
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, MILostFavor.MOD_ID);
 
     public static final SoundEvent TICK = register("tick");
+    public static final SoundEvent MI_UPGRADER = register("mi_upgrader");
 
     private static SoundEvent register(String name) {
 

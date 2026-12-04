@@ -10,6 +10,7 @@ import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleRecipe;
 import dev.saeta.milf.recipes.fire_pit.FirePitCookingRecipe;
 import dev.saeta.milf.recipes.fire_pit.PitFiringRecipe;
 import dev.saeta.milf.recipes.kiln.KilnSmeltingRecipe;
+import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
 import dev.saeta.milf.recipes.molding.ImpressionMoldingRecipe;
 import dev.saeta.milf.recipes.shaping.ChiselRecipe;
 import dev.saeta.milf.recipes.shaping.PotteryRecipe;
@@ -52,6 +53,8 @@ public class MILFRecipeSerializers {
     public static final RecipeSerializer<WorldPlacementRecipe> WORLD_PLACEMENT = register("world_placement", new WorldPlacementRecipe.Serializer());
 
     public static final RecipeSerializer<ChiselHitRecipe> CHISEL_HIT = register("chisel_hit", new ChiselHitRecipe.Serializer());
+
+    public static final RecipeSerializer<MIUpgraderRecipe> MI_UPGRADER = register("mi_upgrader", new MIUpgraderRecipe.Serializer());
 
     private static <S extends RecipeSerializer<T>, T extends Recipe<?>> S register(String id, S serializer) {
         RECIPE_SERIALIZERS.register(id, () -> serializer);

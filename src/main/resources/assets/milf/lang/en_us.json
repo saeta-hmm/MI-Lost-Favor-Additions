@@ -95,6 +95,7 @@
 
   "item.milf.clunky_drill" : "Clunky Drill",
   "item.milf.big_bulky_drill" : "Big Bulky Drill",
+  "item.milf.mi_upgrader" : "MI Upgrader",
 
   "block.milf.fire_pit" : "Fire Pit",
 
@@ -168,7 +169,8 @@
 
   "emi.category.milf.world_placement" : "World Placement",
 
-  "emi.category.milf.chisel_hit" : "Chisel Hit"
+  "emi.category.milf.chisel_hit" : "Chisel Hit",
 
+  "emi.category.milf.mi_upgrader" : "MI Upgrader"
 
 }

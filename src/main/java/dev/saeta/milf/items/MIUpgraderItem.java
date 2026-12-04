@@ -1,0 +1,91 @@
+package dev.saeta.milf.items;
+
+import aztech.modern_industrialization.machines.MachineBlockEntity;
+import aztech.modern_industrialization.machines.blockentities.AbstractCraftingMachineBlockEntity;
+import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipeInput;
+import dev.saeta.milf.registries.MILFRecipeTypes;
+import dev.saeta.milf.registries.MILFSounds;
+import dev.saeta.milf.util.CommonUtil;
+import dev.saeta.milf.util.RecipeUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+public class MIUpgraderItem extends Item {
+    public MIUpgraderItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos blockPos = context.getClickedPos();
+        BlockState blockState = level.getBlockState(blockPos);
+
+        MIUpgraderRecipeInput miUpgraderRecipeInput = new MIUpgraderRecipeInput(new ItemStack(blockState.getBlock()));
+        var recipeHolder = RecipeUtil.getValidRecipe(context.getLevel(), MILFRecipeTypes.MI_UPGRADER, miUpgraderRecipeInput);
+
+        if(recipeHolder.isEmpty()) return InteractionResult.PASS;
+
+        var recipe = recipeHolder.get();
+
+
+        var outputBlockItemsStack = recipe.value().outputBlock();
+
+
+        if (!(outputBlockItemsStack.getItem() instanceof BlockItem blockItem)) {
+            return InteractionResult.PASS;
+        }
+
+        var newBlockState = blockItem.getBlock().defaultBlockState();
+
+
+        if(level.isClientSide) {
+
+            level.setBlockAndUpdate(blockPos, newBlockState);
+
+
+        } else {
+
+            BlockEntity blockEntity = level.getBlockEntity(blockPos);
+
+            if(blockEntity instanceof MachineBlockEntity machineBlockEntity) {
+
+                CompoundTag machineData = machineBlockEntity.saveWithoutMetadata(level.registryAccess());
+
+                level.removeBlockEntity(blockPos);
+                level.setBlockAndUpdate(blockPos, newBlockState);
+
+                var newBlockEntity = level.getBlockEntity(blockPos);
+
+                if(!(newBlockEntity instanceof MachineBlockEntity mewMachineBlockEntity)) {
+                    return InteractionResult.FAIL;
+                }
+
+                mewMachineBlockEntity.load(machineData, level.registryAccess(), true);
+
+            }
+        }
+
+        if(level instanceof ServerLevel serverLevel){
+            CommonUtil.particleFrame(ParticleTypes.INSTANT_EFFECT, new Vec3(blockPos.getX(), blockPos.getY(), blockPos.getZ()), new Vec3(1,1,1), serverLevel);
+            serverLevel.playSound(null, blockPos.above(), MILFSounds.MI_UPGRADER, SoundSource.BLOCKS, 1f, 1f);
+        }
+
+
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+}

@@ -50,6 +50,10 @@ public class MILFEmiPlugin implements EmiPlugin {
         registry.addCategory(MILFEmiRecipeCategories.BLOOMERY);
 
 
+        registry.addCategory(MILFEmiRecipeCategories.MI_UPGRADER);
+
+
+
         registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE, EmiStack.of(MILFBlocks.CLAY_CRUCIBLE));
         //registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE, EmiStack.of(MILFItems.CLAY_BUCKET));
 
@@ -80,6 +84,9 @@ public class MILFEmiPlugin implements EmiPlugin {
 
         registry.addWorkstation(MILFEmiRecipeCategories.STONE_BASIN, EmiStack.of(MILFBlocks.STONE_BASIN));
 
+        registry.addWorkstation(MILFEmiRecipeCategories.MI_UPGRADER, EmiStack.of(MILFItems.MI_UPGRADER));
+
+
     }
 
     private void registerRecipes(EmiRegistry registry){
@@ -102,6 +109,7 @@ public class MILFEmiPlugin implements EmiPlugin {
         addAll(registry, MILFRecipeTypes.STONE_BASIN, StoneBasinEmiRecipe::new);
         addAll(registry, MILFRecipeTypes.WORLD_PLACEMENT, WorldPlacementEmiRecipe::new);
         addAll(registry, MILFRecipeTypes.CHISEL_HIT, ChiselHitEmiRecipe::new);
+        addAll(registry, MILFRecipeTypes.MI_UPGRADER, MIUpgraderEmiRecipe::new);
 
         FirePitCookingEmiRecipe.parseCampfireRecipes(registry);
         KilnSmeltingEmiRecipe.parseFurnaceRecipes(registry);

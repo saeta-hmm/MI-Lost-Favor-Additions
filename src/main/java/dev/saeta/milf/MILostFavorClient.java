@@ -1,6 +1,9 @@
 package dev.saeta.milf;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import dev.saeta.milf.client.highlight.HighlightRenderer;
 import dev.saeta.milf.client.items.drill.SteamDrillTooltipComponent;
+import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
 import dev.saeta.milf.client.notifications.NotificationManager;
 import dev.saeta.milf.client.blocks.anvil.AnvilMinigame;
 import dev.saeta.milf.client.shaping.Chiseling;
@@ -9,6 +12,7 @@ import dev.saeta.milf.items.mi.MILFSteamDrillTooltipData;
 import dev.saeta.milf.registries.MILFFluids;
 import dev.saeta.milf.registries.client.MILFEntityRenderers;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
+import net.minecraft.client.renderer.ShaderInstance;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -20,6 +24,8 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+
+import java.io.IOException;
 
 @Mod(value = MILostFavor.MOD_ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = MILostFavor.MOD_ID, value = Dist.CLIENT)
@@ -59,6 +65,18 @@ public class MILostFavorClient {
         event.registerAboveAll(Chiseling.ID, Chiseling::render);
         event.registerAboveAll(Pottery.ID, Pottery::render);
         event.registerAboveAll(NotificationManager.ID, NotificationManager::render);
+        event.registerAboveAll(MIUpgrader.ID, MIUpgrader::render);
+
+    }
+
+    @SubscribeEvent
+    public static void registerShaders(RegisterShadersEvent event) throws IOException {
+        event.registerShader(new ShaderInstance(
+                event.getResourceProvider(),
+                MILostFavor.locate("highlight_rendertype"),
+                DefaultVertexFormat.POSITION_COLOR),
+                shaderInstance -> HighlightRenderer.highlightShader = shaderInstance
+        );
     }
 
 }

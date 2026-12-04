@@ -10,6 +10,7 @@ import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleRecipe;
 import dev.saeta.milf.recipes.fire_pit.FirePitCookingRecipe;
 import dev.saeta.milf.recipes.fire_pit.PitFiringRecipe;
 import dev.saeta.milf.recipes.kiln.KilnSmeltingRecipe;
+import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
 import dev.saeta.milf.recipes.molding.ImpressionMoldingRecipe;
 import dev.saeta.milf.recipes.shaping.ChiselRecipe;
 import dev.saeta.milf.recipes.shaping.PotteryRecipe;
@@ -51,6 +52,8 @@ public class MILFRecipeTypes {
     public static final RecipeType<WorldPlacementRecipe> WORLD_PLACEMENT = register("world_placement");
 
     public static final RecipeType<ChiselHitRecipe> CHISEL_HIT = register("chisel_hit");
+
+    public static final RecipeType<MIUpgraderRecipe> MI_UPGRADER = register("mi_upgrader");
 
 
     private static <T extends Recipe<?>> RecipeType<T> register(String id) {

@@ -55,6 +55,8 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFItems.IRON_BLOOM.get());
 
         basicItem(MILFItems.STONE_ROD.get());
+        basicItem(MILFItems.MI_UPGRADER.get());
+        basicItem(MILFItems.FIRE_STRIKER.get());
 
 
         basicItem(MILFBlocks.UNFIRED_CLAY_MOLD_AXE.get().asItem());
@@ -72,8 +74,6 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFBlocks.CLAY_PLATE.get().asItem());
         basicItem(MILFBlocks.ROASTING_CONTRAPTION.get().asItem());
         basicItem(MILFBlocks.UNFIRED_SMALL_POT.get().asItem());
-
-        basicItem(MILFItems.FIRE_STRIKER.get());
 
 
         withExistingParent(MILFBlocks.UNFIRED_CLAY_CRUCIBLE.getId().toString(), mcLoc("item/generated")).texture("layer0", MILostFavor.locate("item/unfired_clay_bucket"));
