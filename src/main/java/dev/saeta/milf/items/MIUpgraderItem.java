@@ -37,7 +37,7 @@ public class MIUpgraderItem extends Item {
         MIUpgraderRecipeInput miUpgraderRecipeInput = new MIUpgraderRecipeInput(new ItemStack(blockState.getBlock()));
         var recipeHolder = RecipeUtil.getValidRecipe(context.getLevel(), MILFRecipeTypes.MI_UPGRADER, miUpgraderRecipeInput);
 
-        if(recipeHolder.isEmpty()) return InteractionResult.PASS;
+        if(recipeHolder.isEmpty() || context.getPlayer() == null) return InteractionResult.PASS;
 
         var recipe = recipeHolder.get();
 
@@ -49,43 +49,55 @@ public class MIUpgraderItem extends Item {
             return InteractionResult.PASS;
         }
 
-        var newBlockState = blockItem.getBlock().defaultBlockState();
+        var checkResult = CommonUtil.checkAndRemoveItems(
+                context.getPlayer(),
+                recipe.value().upgradeMaterials().stream().map(sizedIngredient -> sizedIngredient.getItems()[0]).toList(),
+                false
+        );
+
+        if(checkResult.isEnough()){
+            var newBlockState = blockItem.getBlock().defaultBlockState();
 
 
-        if(level.isClientSide) {
+            if(level.isClientSide) {
 
-            level.setBlockAndUpdate(blockPos, newBlockState);
-
-
-        } else {
-
-            BlockEntity blockEntity = level.getBlockEntity(blockPos);
-
-            if(blockEntity instanceof MachineBlockEntity machineBlockEntity) {
-
-                CompoundTag machineData = machineBlockEntity.saveWithoutMetadata(level.registryAccess());
-
-                level.removeBlockEntity(blockPos);
                 level.setBlockAndUpdate(blockPos, newBlockState);
 
-                var newBlockEntity = level.getBlockEntity(blockPos);
 
-                if(!(newBlockEntity instanceof MachineBlockEntity mewMachineBlockEntity)) {
-                    return InteractionResult.FAIL;
+            } else {
+
+                BlockEntity blockEntity = level.getBlockEntity(blockPos);
+
+                if(blockEntity instanceof MachineBlockEntity machineBlockEntity) {
+
+                    CompoundTag machineData = machineBlockEntity.saveWithoutMetadata(level.registryAccess());
+
+                    level.removeBlockEntity(blockPos);
+                    level.setBlockAndUpdate(blockPos, newBlockState);
+
+                    var newBlockEntity = level.getBlockEntity(blockPos);
+
+                    if(!(newBlockEntity instanceof MachineBlockEntity mewMachineBlockEntity)) {
+                        return InteractionResult.FAIL;
+                    }
+
+                    mewMachineBlockEntity.load(machineData, level.registryAccess(), true);
+
                 }
-
-                mewMachineBlockEntity.load(machineData, level.registryAccess(), true);
-
             }
+
+            if(level instanceof ServerLevel serverLevel){
+                CommonUtil.particleFrame(ParticleTypes.INSTANT_EFFECT, new Vec3(blockPos.getX(), blockPos.getY(), blockPos.getZ()), new Vec3(1,1,1), serverLevel);
+                serverLevel.playSound(null, blockPos.above(), MILFSounds.MI_UPGRADER, SoundSource.BLOCKS, 1f, 1f);
+            }
+
+
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        } else {
+            return InteractionResult.FAIL;
         }
 
-        if(level instanceof ServerLevel serverLevel){
-            CommonUtil.particleFrame(ParticleTypes.INSTANT_EFFECT, new Vec3(blockPos.getX(), blockPos.getY(), blockPos.getZ()), new Vec3(1,1,1), serverLevel);
-            serverLevel.playSound(null, blockPos.above(), MILFSounds.MI_UPGRADER, SoundSource.BLOCKS, 1f, 1f);
-        }
 
-
-        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
 }

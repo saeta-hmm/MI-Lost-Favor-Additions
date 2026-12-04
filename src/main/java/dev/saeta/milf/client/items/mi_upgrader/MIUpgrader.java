@@ -4,10 +4,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
+import dev.saeta.milf.client.notifications.Notification;
+import dev.saeta.milf.client.notifications.NotificationManager;
 import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
 import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipeInput;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFRecipeTypes;
+import dev.saeta.milf.util.CommonUtil;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -15,7 +18,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -33,6 +38,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 import java.util.HashSet;
 
@@ -236,6 +242,34 @@ public class MIUpgrader {
                 }
             }
 
+
+        }
+
+
+    }
+
+    @SubscribeEvent
+    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event){
+
+        if(event.getHand() != InteractionHand.MAIN_HAND || !event.getLevel().isClientSide()) return;
+
+        if( upgradableBlocks.contains(Minecraft.getInstance().level.getBlockState(event.getPos()).getBlock())) {
+
+            if(currentRecipe == null || Minecraft.getInstance().player == null) return;
+
+            var checkResult = CommonUtil.checkAndRemoveItems(
+                    Minecraft.getInstance().player,
+                    currentRecipe.upgradeMaterials().stream().map(sizedIngredient -> sizedIngredient.getItems()[0]).toList(),
+                    true
+            );
+
+            if(!checkResult.isEnough()){
+                for(ItemStack missingItem : checkResult.missingItems()){
+                    NotificationManager.push(
+                            new Notification(Component.translatable("milf.mi_upgrader.missing_item", missingItem.getItem().getDescription()), 60)
+                    );
+                }
+            }
 
         }
 

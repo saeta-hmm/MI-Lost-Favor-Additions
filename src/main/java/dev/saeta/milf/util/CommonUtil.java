@@ -4,8 +4,15 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 public class CommonUtil {
 
@@ -58,6 +65,38 @@ public class CommonUtil {
             level.sendParticles(particleOptions, startPos.x, startPos.y + size.y, startPos.z + size.z - i, 1, 0, 0, 0, 0);
 
         }
+    }
+
+    public record ItemsCheckResult(boolean isEnough, List<ItemStack> missingItems){}
+
+    public static ItemsCheckResult checkAndRemoveItems(Player player, List<ItemStack> itemsToCheck, boolean simulate){
+        boolean isEnough = true;
+        List<ItemStack> missingItems = new ArrayList<>();
+
+        if(player.isCreative()) return new ItemsCheckResult(isEnough, missingItems);
+
+        for(ItemStack itemStack : itemsToCheck){
+            int playerCount = player.getInventory().countItem(itemStack.getItem());
+
+            if(playerCount < itemStack.getCount()){
+                isEnough = false;
+                missingItems.add(itemStack.copyWithCount(itemStack.getCount() - playerCount));
+            }
+        }
+
+        if(isEnough && !simulate){
+            for(ItemStack itemStack : itemsToCheck){
+                player.getInventory().clearOrCountMatchingItems(
+                        stack -> stack.is(itemStack.getItem()),
+                        itemStack.getCount(),
+                        player.inventoryMenu.getCraftSlots()
+                );
+            }
+
+            player.containerMenu.broadcastChanges();
+        }
+
+        return new ItemsCheckResult(isEnough, missingItems);
     }
 
 
