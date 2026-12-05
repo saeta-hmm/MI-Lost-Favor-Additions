@@ -6,6 +6,7 @@ import com.b1n_ry.yigd.data.GraveStatus;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.registries.MILFDataComponents;
 import dev.saeta.milf.registries.MILFItems;
+import dev.saeta.milf.util.GraveUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -25,7 +26,7 @@ public class BoundSpirit {
         if(event.isEndConquered()) return;
         if(event.getEntity().level().isClientSide()) return;
 
-        GraveComponent lastGrave = getLastGrave(event.getEntity());
+        GraveComponent lastGrave = GraveUtil.getLastGrave(event.getEntity());
 
         if(lastGrave != null) {
             BlockPos gravePos = lastGrave.getPos();
@@ -42,13 +43,4 @@ public class BoundSpirit {
 
     }
 
-    private static GraveComponent getLastGrave(Player player) {
-        ResolvableProfile resolvableProfile = new ResolvableProfile(player.getGameProfile());
-        ArrayList<GraveComponent> graves = new ArrayList<>(DeathInfoManager.INSTANCE.getBackupData(resolvableProfile));
-
-        graves.removeIf(graveComponent -> graveComponent.getStatus() != GraveStatus.UNCLAIMED);
-        if(graves.isEmpty()) return null;
-
-        return graves.getLast();
-    }
 }

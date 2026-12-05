@@ -4,6 +4,7 @@ import dev.saeta.milf.networking.payloads.NotificationPayload;
 import dev.saeta.milf.registries.MILFAttachmentTypes;
 import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFBlocks;
+import dev.saeta.milf.util.NotificationUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -88,7 +89,7 @@ public class RecallConcoctionItem extends Item {
 
             var data = new RecallConcoctionAttachmentType(player.position(), context.getLevel().dimension());
             player.setData(MILFAttachmentTypes.RECALL_CONCOCTION, data);
-            PacketDistributor.sendToPlayer(serverPlayer, new NotificationPayload(Component.translatable("milf.recall_concoction.new_pos"), 80));
+            NotificationUtil.sendNotification(serverPlayer, Component.translatable("milf.recall_concoction.new_pos"), 80);
 
         }
 

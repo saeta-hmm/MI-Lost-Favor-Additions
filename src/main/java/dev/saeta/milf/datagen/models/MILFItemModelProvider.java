@@ -59,6 +59,8 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFItems.FIRE_STRIKER.get());
         basicItem(MILFItems.BOUND_SPIRIT.get());
         basicItem(MILFItems.RECALL_CONCOCTION.get());
+        basicItem(MILFItems.GRECALL_CONCOCTION_T1.get());
+        basicItem(MILFItems.GRECALL_CONCOCTION_T2.get());
 
 
         basicItem(MILFBlocks.UNFIRED_CLAY_MOLD_AXE.get().asItem());

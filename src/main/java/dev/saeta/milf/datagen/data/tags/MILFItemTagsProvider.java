@@ -50,6 +50,11 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                 MILFItems.FIRE_CLAY_BALL.get()
         );
 
+        tag(MILFItemTags.GRECALL_CONCOCTIONS).add(
+                MILFItems.GRECALL_CONCOCTION_T1.get(),
+                MILFItems.GRECALL_CONCOCTION_T2.get()
+        );
+
         tag(MILFItemTags.HAMMERS)
                 .add(MILFItems.STONE_HAMMER.get())
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "hammers"));

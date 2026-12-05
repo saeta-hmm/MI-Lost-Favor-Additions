@@ -73,7 +73,9 @@ public class GenericNumberTextWidget {
         } else if(onlyPercentages){
             numberString = numberString.substring(numberString.indexOf('.') + 1);
         } else if(stripDecimalPart){
-            numberString = numberString.substring(0, numberString.indexOf('.'));
+            if(numberString.contains(".")){
+                numberString = numberString.substring(0, numberString.indexOf('.'));
+            }
 
         }
 

@@ -99,6 +99,13 @@
   "item.milf.bound_spirit" : "Bound Spirit",
   "item.milf.recall_concoction" : "Recall Concoction",
 
+  "item.milf.grecall_concoction_t1" : "Grecall Concoction",
+  "item.milf.grecall_concoction_t2" : "Intercontinental Ballistic Missile Grecall Concoction",
+
+  "milf.grecall_concoction.no_grave" : "No suitable graves found!",
+  "milf.grecall_concoction.wrong_dimension" : "The grave's dimension does not match the dimension you are currently in!",
+  "milf.grecall_concoction.grave_too_far" : "You must be within 1000 blocks of the grave!",
+
   "block.milf.fire_pit" : "Fire Pit",
 
   "block.milf.kiln" : "Kiln",

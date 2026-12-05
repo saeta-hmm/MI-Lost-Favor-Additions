@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
 import dev.saeta.milf.client.items.bound_spirit.BoundSpirit;
 import dev.saeta.milf.client.items.drill.SteamDrillTooltipComponent;
+import dev.saeta.milf.client.items.grecall_concoction.GrecallConcoction;
 import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
 import dev.saeta.milf.client.notifications.NotificationManager;
 import dev.saeta.milf.client.blocks.anvil.AnvilMinigame;
@@ -69,6 +70,7 @@ public class MILostFavorClient {
         event.registerAboveAll(NotificationManager.ID, NotificationManager::render);
         event.registerAboveAll(MIUpgrader.ID, MIUpgrader::render);
 
+        event.registerBelow(VanillaGuiLayers.CROSSHAIR, GrecallConcoction.ID, GrecallConcoction::render);
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, BoundSpirit.ID, BoundSpirit::render);
 
     }

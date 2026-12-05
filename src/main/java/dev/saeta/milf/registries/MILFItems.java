@@ -2,6 +2,8 @@ package dev.saeta.milf.registries;
 
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.items.*;
+import dev.saeta.milf.items.grecall_concoction.GrecallConcoctionT1Item;
+import dev.saeta.milf.items.grecall_concoction.GrecallConcoctionT2Item;
 import dev.saeta.milf.items.mi.BigBulkyDrillItem;
 import dev.saeta.milf.items.mi.ClunkyDrillItem;
 import dev.saeta.milf.items.recall_concoction.RecallConcoctionItem;
@@ -69,6 +71,8 @@ public class MILFItems {
     public static final DeferredItem<Item> MI_UPGRADER = ITEMS.register("mi_upgrader", () -> new MIUpgraderItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> BOUND_SPIRIT = ITEMS.register("bound_spirit", () -> new Item(new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(6).saturationModifier(1f).alwaysEdible().build())));
     public static final DeferredItem<Item> RECALL_CONCOCTION = ITEMS.register("recall_concoction", () -> new RecallConcoctionItem(new Item.Properties().stacksTo(17)));
+    public static final DeferredItem<Item> GRECALL_CONCOCTION_T1 = ITEMS.register("grecall_concoction_t1", () -> new GrecallConcoctionT1Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> GRECALL_CONCOCTION_T2 = ITEMS.register("grecall_concoction_t2", () -> new GrecallConcoctionT2Item(new Item.Properties().stacksTo(1)));
 
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);

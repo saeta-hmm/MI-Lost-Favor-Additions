@@ -16,6 +16,7 @@ public class MILFItemTags {
     public static final TagKey<Item> MOLDS = milf("molds");
     public static final TagKey<Item> PLACEABLE_CLAY_BALLS = milf("placeable_clay_balls");
     public static final TagKey<Item> OFFHAND_SNEAK_IGNORED = milf("offhand_sneak_ignored");
+    public static final TagKey<Item> GRECALL_CONCOCTIONS = milf("grecall_concoctions");
 
 
     public static final TagKey<Item> BLOOMERY_COALS = milf("bloomery_coals");

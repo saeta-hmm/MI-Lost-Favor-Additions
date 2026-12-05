@@ -393,14 +393,18 @@ public class RenderUtil {
 
     }
 
-    private static float getFov(Minecraft minecraft){
+    public static boolean isInTheCenterOfScreen(Vec3 screenPos, float threshold){
+        if(screenPos == null) return false;
+        Minecraft minecraft = Minecraft.getInstance();
+        float centerX = (float) minecraft.getWindow().getGuiScaledWidth() / 2;
+        float centerY = (float) minecraft.getWindow().getGuiScaledHeight() / 2;
+        double dx = screenPos.x - centerX;
+        double dy = screenPos.y - centerY;
+        return dx * dx + dy * dy <= threshold * threshold;
 
-        LocalPlayer player = minecraft.player;;
 
-        if(player == null) return 90;
-
-        return minecraft.options.fov().get().floatValue() * player.getFieldOfViewModifier();
     }
+
 
     public static double toPolar(Vec3 point1, Vec3 point2){
         double dx = point1.x - point2.x;
