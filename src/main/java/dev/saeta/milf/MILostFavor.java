@@ -2,6 +2,7 @@ package dev.saeta.milf;
 
 import com.mojang.logging.LogUtils;
 import dev.saeta.milf.networking.MILFC2SPackets;
+import dev.saeta.milf.networking.MILFS2CPackets;
 import dev.saeta.milf.registries.*;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -36,8 +37,10 @@ public class MILostFavor {
         MILFEntityTypes.register(modEventBus);
         MILFSounds.register(modEventBus);
         MILFFeatures.register(modEventBus);
+        MILFAttachmentTypes.register(modEventBus);
 
         modEventBus.addListener(MILFC2SPackets::register);
+        modEventBus.addListener(MILFS2CPackets::register);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }

@@ -11,6 +11,7 @@ public class MILFBlockTags {
     public static final TagKey<Block> UNFIRED_MOLDS = milf("unfired_molds");
     public static final TagKey<Block> FIRE_PIT_CAN_PROCESS = milf("fire_pit_can_process");
     public static final TagKey<Block> POTTERY_CLAYS = milf("pottery_clays");
+    public static final TagKey<Block> RECALL_CONCOCTION_BLOCKS = milf("recall_concoction_block");
 
     private static TagKey<Block> milf(String id) {
         return TagKey.create(Registries.BLOCK, MILostFavor.locate(id));

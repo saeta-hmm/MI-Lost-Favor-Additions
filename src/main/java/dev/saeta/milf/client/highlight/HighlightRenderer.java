@@ -5,24 +5,17 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.blocks.anvils.AbstractAnvilBlockEntity;
-import dev.saeta.milf.registries.MILFBlockTags;
-import dev.saeta.milf.registries.MILFItemTags;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -35,13 +28,10 @@ import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.NotNull;
-import org.joml.Quaternionf;
 
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 
 
 @EventBusSubscriber(modid = MILostFavor.MOD_ID, value = Dist.CLIENT)
@@ -60,8 +50,18 @@ public class HighlightRenderer {
     private static int lastWidth = -1;
     private static int lastHeight = -1;
 
-    private static BlockPos targetBlockPos = null;
-    private static int targetBlockHighlightColor = 0xFFFFFF;
+    private static TargetBlock targetBlock = null;
+    public record TargetBlock(BlockPos pos, int color, int sourceId){}
+
+    public enum Sources{
+        MIUpgrader(0),
+        RecallConcoction(1);
+        public final int id;
+        Sources(int id) {
+            this.id = id;
+        }
+
+    }
 
     private static void ensureInitialized(Minecraft minecraft) {
         Window window = minecraft.getWindow();
@@ -100,12 +100,22 @@ public class HighlightRenderer {
         lastHeight = height;
     }
 
+    private static void closeChain(){
+        if(highlightPostChain != null){
+            highlightPostChain.close();
+            highlightPostChain = null;
+            highlightInput = null;
+            highlightOutput = null;
+            minecraftDepthInput = null;
+        }
+    }
+
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
             return;
         }
-        if (highlightedBlocks.isEmpty() && targetBlockPos == null) return;
+        if (highlightedBlocks.isEmpty() && targetBlock == null) return;
 
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel level = minecraft.level;
@@ -138,12 +148,12 @@ public class HighlightRenderer {
             handlePos(partialTick, level, pos, bufferSource, color, poseStack, cameraPos, minecraft, randomSource);
         }
 
-        if(targetBlockPos != null) {
+        if(targetBlock != null) {
 
             HitResult hitResult = minecraft.hitResult;
 
             if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
-                handlePos(partialTick, level, targetBlockPos, bufferSource, targetBlockHighlightColor, poseStack, cameraPos, minecraft, randomSource);
+                handlePos(partialTick, level, targetBlock.pos, bufferSource, targetBlock.color, poseStack, cameraPos, minecraft, randomSource);
             }
         }
 
@@ -194,7 +204,7 @@ public class HighlightRenderer {
     @SubscribeEvent
     public static void onRenderBlockHighlight(RenderHighlightEvent.Block event) {
 
-        if(highlightedBlocks.containsKey(event.getTarget().getBlockPos()) || targetBlockPos != null){
+        if(highlightedBlocks.containsKey(event.getTarget().getBlockPos()) || targetBlock != null){
             event.setCanceled(true);
         }
 
@@ -224,17 +234,15 @@ public class HighlightRenderer {
 
     }
 
-    public static void setTargetBlockPos(BlockPos blockPos) {
-        targetBlockPos = blockPos;
+    public static void setTargetBlock(TargetBlock targetBlock) {
+        HighlightRenderer.targetBlock = targetBlock;
     }
 
-    public static void setTargetBlockPos(BlockPos blockPos, int color) {
-        targetBlockPos = blockPos;
-        targetBlockHighlightColor = color;
-    }
-
-    public static void clearTargetBlockPos() {
-        targetBlockPos = null;
+    public static void clearTargetBlock(int sourceId) {
+        if(targetBlock != null && targetBlock.sourceId == sourceId){
+            targetBlock = null;
+            closeChain();
+        }
     }
 
     public static void highlightBlock(BlockPos pos, int color) {

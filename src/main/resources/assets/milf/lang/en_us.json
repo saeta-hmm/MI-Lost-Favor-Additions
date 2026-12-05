@@ -97,6 +97,7 @@
   "item.milf.big_bulky_drill" : "Big Bulky Drill",
   "item.milf.mi_upgrader" : "MI Upgrader",
   "item.milf.bound_spirit" : "Bound Spirit",
+  "item.milf.recall_concoction" : "Recall Concoction",
 
   "block.milf.fire_pit" : "Fire Pit",
 
@@ -136,6 +137,8 @@
   "milf.clunky_drill.mode":  "Drill mode changed!",
 
   "milf.mi_upgrader.missing_item" : "Requires %1$s x%2$s to upgrade!",
+
+  "milf.recall_concoction.new_pos" : "New recall position saved!",
 
 
 

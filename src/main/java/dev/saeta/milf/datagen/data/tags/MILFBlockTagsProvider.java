@@ -5,6 +5,8 @@ import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -18,6 +20,10 @@ public class MILFBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+
+
+        tag(MILFBlockTags.RECALL_CONCOCTION_BLOCKS).addTag(BlockTags.BEDS).addTag(BlockTags.CAMPFIRES);
+
         tag(MILFBlockTags.ANVILS)
                 .add(
                         MILFBlocks.STONE_ANVIL.get(),

@@ -15,7 +15,6 @@ import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.tooltip.TooltipRenderUtil;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -59,7 +58,7 @@ public class MIUpgrader {
 
     public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
         if(Minecraft.getInstance().player == null || !Minecraft.getInstance().player.getMainHandItem().is(MILFItems.MI_UPGRADER)) {
-            HighlightRenderer.clearTargetBlockPos();
+            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MIUpgrader.id);
             return;
         }
         BlockPos pos = getUpgradablePos();
@@ -69,7 +68,7 @@ public class MIUpgrader {
 
             if (screenPos == null) return;
 
-            HighlightRenderer.setTargetBlockPos(pos, 0xf8e0bb);
+            HighlightRenderer.setTargetBlock(new HighlightRenderer.TargetBlock(pos, 0xf8e0bb, HighlightRenderer.Sources.MIUpgrader.id ));
 
             BlockState blockState = Minecraft.getInstance().level.getBlockState(pos);
 
@@ -89,7 +88,7 @@ public class MIUpgrader {
 
 
         } else {
-            HighlightRenderer.clearTargetBlockPos();
+            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MIUpgrader.id);
         }
     }
 

@@ -131,6 +131,7 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.BIG_BULKY_DRILL);
                         output.accept(MILFItems.MI_UPGRADER);
                         output.accept(MILFItems.BOUND_SPIRIT);
+                        output.accept(MILFItems.RECALL_CONCOCTION);
 
 
                         output.accept(MILFBlocks.SAETA_PLUSH);
