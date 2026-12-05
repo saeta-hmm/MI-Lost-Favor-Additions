@@ -27,6 +27,8 @@ public class MILFC2SPackets {
 
         registrar.playToServer(GrecallConcoctionResponsePayload.TYPE, GrecallConcoctionResponsePayload.CODEC, GrecallConcoctionResponsePayload.getPayloadHandler());
 
+        registrar.playToServer(GravesUpdateRequestPayload.TYPE, GravesUpdateRequestPayload.CODEC, GravesUpdateRequestPayload.getPayloadHandler());
+
     }
 
 }

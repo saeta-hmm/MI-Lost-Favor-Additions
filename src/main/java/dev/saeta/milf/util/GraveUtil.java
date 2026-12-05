@@ -3,7 +3,9 @@ package dev.saeta.milf.util;
 import com.b1n_ry.yigd.components.GraveComponent;
 import com.b1n_ry.yigd.data.DeathInfoManager;
 import com.b1n_ry.yigd.data.GraveStatus;
+import dev.saeta.milf.networking.data.Grave;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -23,6 +25,20 @@ public class GraveUtil {
         if(graves.isEmpty()) return null;
 
         return graves.getLast();
+    }
+
+    public static List<Grave> getGravesFromServer(ServerPlayer player){
+
+        List<GraveComponent> graveComponents = getAllGraves(player);
+
+        List<Grave> graves = new ArrayList<>();
+
+        for(GraveComponent graveComponent : graveComponents){
+            graves.add(new Grave(graveComponent.getPos(), graveComponent.getWorldRegistryKey(), graveComponent.getCreationTime().getTime()));
+        }
+
+        return graves;
+
     }
 
     public static List<GraveComponent> getGravesInRange(Player player, int range) {

@@ -70,7 +70,7 @@ public record GrecallConcoctionResponsePayload(Optional<BlockPos> pos, GrecallCo
                     }
                 }
 
-
+                PacketDistributor.sendToPlayer(serverPlayer, new GravesUpdateResponsePayload(GraveUtil.getGravesFromServer(serverPlayer)));
             }
 
 

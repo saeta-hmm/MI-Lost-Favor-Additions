@@ -13,6 +13,7 @@ public class MILFS2CPackets {
 
         registrar.playToClient(GrecallConcoctionRequestPayload.TYPE, GrecallConcoctionRequestPayload.CODEC, GrecallConcoctionRequestPayload.getPayloadHandler());
 
+        registrar.playToClient(GravesUpdateResponsePayload.TYPE, GravesUpdateResponsePayload.CODEC, GravesUpdateResponsePayload.getPayloadHandler());
 
     }
 
