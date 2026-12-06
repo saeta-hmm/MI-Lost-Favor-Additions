@@ -5,10 +5,12 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
+import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.compat.emi.MILFEmiRecipeCategories;
 import dev.saeta.milf.compat.emi.widgets.*;
 import dev.saeta.milf.networking.data.StoredItem;
 import dev.saeta.milf.recipes.casting.CastingRecipe;
+import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFDataComponents;
 import dev.saeta.milf.registries.MILFItemTags;
 import net.minecraft.resources.ResourceLocation;
@@ -109,7 +111,15 @@ public class CastingEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiSlotWidget(getCatalysts().get(1), 79,31, EmiSlot.CRUCIBLE));
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 90,58, EmiSlot.CRUCIBLE).recipeContext(this));
+        var outputWidget = new MILFEmiSlotWidget(getOutputs().get(0), 90,58, EmiSlot.CRUCIBLE);
+
+        if(mold.test(MILFBlocks.CLAY_MOLD_ROD.toStack())) {
+            outputWidget.cycleAmount(1, 4);
+        } else if (mold.test(MILFBlocks.CLAY_MOLD_INGOT.toStack())) {
+            outputWidget.cycleAmount(1, 3);
+        }
+
+        widgets.add(outputWidget.recipeContext(this));
         widgets.add(new MILFEmiSlotWidget(getOutputs().get(1), 68,58, EmiSlot.CRUCIBLE).recipeContext(this));
 
         widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.CRUCIBLE, 45, 29, time));

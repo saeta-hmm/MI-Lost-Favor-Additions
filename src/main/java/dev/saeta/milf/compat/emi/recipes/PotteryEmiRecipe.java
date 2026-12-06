@@ -8,6 +8,8 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import dev.saeta.milf.compat.emi.MILFEmiRecipeCategories;
 import dev.saeta.milf.compat.emi.widgets.*;
 import dev.saeta.milf.recipes.shaping.PotteryRecipe;
+import dev.saeta.milf.registries.MILFBlocks;
+import dev.saeta.milf.registries.MILFItems;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -52,8 +54,38 @@ public class PotteryEmiRecipe implements EmiRecipe {
     @Override
     public List<EmiIngredient> getInputs() {
         List<EmiIngredient> inputs = new ArrayList<>();
-        inputs.add(EmiIngredient.of(input.ingredient()).setAmount(input.count()));
+        if(input.test(MILFBlocks.POTTERY_CLAY.toStack())){
+            if(topHits < 4){
+                inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 4));
+            } else if(topHits < 8){
+                inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 3));
+            }else if(topHits < 12){
+                inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 2));
+            }else if(topHits < 16){
+                inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 1));
+            }
+        } else if(input.test(MILFBlocks.FIRE_CLAY.toStack())){
+            if(topHits < 4){
+                inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 4));
+            } else if(topHits < 8){
+                inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 3));
+            }else if(topHits < 12){
+                inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 2));
+            }else if(topHits < 16){
+                inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 1));
+            }
+        } else {
+            inputs.add(EmiIngredient.of(input.ingredient()).setAmount(input.count()));
+        }
+
         return inputs;
+    }
+
+    @Override
+    public List<EmiIngredient> getCatalysts() {
+        List<EmiIngredient> catalysts = new ArrayList<>();
+        catalysts.add(EmiIngredient.of(input.ingredient()).setAmount(input.count()));
+        return catalysts;
     }
 
     @Override
@@ -78,7 +110,40 @@ public class PotteryEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.POTTERY, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 27,27, EmiSlot.CLAY).customSize(36,36).drawBack(false));
+        var inputIngredient = getCatalysts().get(0);
+
+        if(inputIngredient.getEmiStacks().getFirst().isEqual(EmiStack.of(MILFBlocks.POTTERY_CLAY))){
+            EmiIngredient clayIngredient;
+            if(topHits < 4){
+                clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 4);
+            } else if(topHits < 8){
+                clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 3);
+            }else if(topHits < 12){
+                clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 2);
+            }else{
+                clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 1);
+            }
+
+            widgets.add(new MILFEmiSlotWidget(clayIngredient, 67,45, EmiSlot.CLAY).withPointer(new EmiSlotPointer(EmiSlotPointer.Type.CLAY, EmiSlotPointer.Corner.TOP_LEFT)));
+
+        }
+
+        if(inputIngredient.getEmiStacks().getFirst().isEqual(EmiStack.of(MILFBlocks.FIRE_CLAY))){
+            EmiIngredient clayIngredient;
+            if(topHits < 4){
+                clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 4);
+            } else if(topHits < 8){
+                clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 3);
+            }else if(topHits < 12){
+                clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 2);
+            }else{
+                clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 1);
+            }
+            widgets.add(new MILFEmiSlotWidget(clayIngredient, 67,45, EmiSlot.CLAY).withPointer(new EmiSlotPointer(EmiSlotPointer.Type.CLAY, EmiSlotPointer.Corner.TOP_LEFT)));
+
+        }
+
+        widgets.add(new MILFEmiSlotWidget(inputIngredient, 27,27, EmiSlot.CLAY).customSize(36,36).drawBack(false));
 
         widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 67,5, EmiSlot.CLAY).drawBack(false).recipeContext(this));
 

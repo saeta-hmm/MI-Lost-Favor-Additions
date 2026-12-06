@@ -16,6 +16,9 @@ public class MILFEmiSlotWidget extends SlotWidget {
     private EmiSlotPointer pointer;
     private final EmiSlot slotType;
 
+    private int minAmount = -1;
+    private int maxAmount = -1;
+
     public MILFEmiSlotWidget(EmiIngredient stack, int x, int y, EmiSlot slotType) {
         super(stack, x, y);
         this.customBackground(SLOTS_TEXTURE, slotType.getU(), slotType.getV(), slotType.getWidth(), slotType.getHeight());
@@ -29,6 +32,12 @@ public class MILFEmiSlotWidget extends SlotWidget {
 
     public MILFEmiSlotWidget customSize(int x, int y){
         this.customBackground(SLOTS_TEXTURE, slotType.getU(), slotType.getV(), x, y);
+        return this;
+    }
+
+    public MILFEmiSlotWidget cycleAmount(int from, int to){
+        minAmount = from;
+        maxAmount = to;
         return this;
     }
 
@@ -90,5 +99,14 @@ public class MILFEmiSlotWidget extends SlotWidget {
         }
 
         super.render(draw, mouseX, mouseY, delta);
+    }
+
+    @Override
+    public EmiIngredient getStack() {
+        if(minAmount != -1 && maxAmount != -1){
+            int currentAmount = minAmount + (int) ((System.currentTimeMillis() / 1000) % (maxAmount - minAmount + 1));
+            return super.getStack().setAmount(currentAmount);
+        }
+        return super.getStack();
     }
 }
