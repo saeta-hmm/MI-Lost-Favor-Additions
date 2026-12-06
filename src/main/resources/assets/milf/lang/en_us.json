@@ -101,6 +101,8 @@
   "item.milf.bound_spirit" : "Bound Spirit",
   "item.milf.recall_concoction" : "Recall Concoction",
 
+  "item.milf.ms_s_second_order" : "Ms S's Second Order",
+
   "item.milf.grecall_concoction_t1" : "Grecall Concoction",
   "item.milf.grecall_concoction_t2" : "Intercontinental Ballistic Missile Grecall Concoction",
 
@@ -131,6 +133,7 @@
   "block.milf.everburning_roots_vine" : "Everburning Vines",
   "block.milf.everburning_roots_vine_block" : "Everburning Vines Block",
 
+  "block.milf.redacted_block" : "████████ Block",
 
 
   "block.milf.chiseled" : "Chiseled %s",

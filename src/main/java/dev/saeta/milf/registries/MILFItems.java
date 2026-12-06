@@ -74,6 +74,7 @@ public class MILFItems {
     public static final DeferredItem<Item> RECALL_CONCOCTION = ITEMS.register("recall_concoction", () -> new RecallConcoctionItem(new Item.Properties().stacksTo(17)));
     public static final DeferredItem<Item> GRECALL_CONCOCTION_T1 = ITEMS.register("grecall_concoction_t1", () -> new GrecallConcoctionT1Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> GRECALL_CONCOCTION_T2 = ITEMS.register("grecall_concoction_t2", () -> new GrecallConcoctionT2Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> MSSSecondOrder = ITEMS.register("ms_s_second_order", () -> new MSSSecondOrderItem(new Item.Properties().stacksTo(1)));
 
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);

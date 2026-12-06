@@ -7,6 +7,7 @@ import dev.saeta.milf.client.items.drill.SteamDrillTooltipComponent;
 import dev.saeta.milf.client.items.grecall_concoction.GrecallConcoction;
 import dev.saeta.milf.client.items.mi_replacer.MIReplacer;
 import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
+import dev.saeta.milf.client.items.ms_s_second_order.StaticEffectMultiBufferSource;
 import dev.saeta.milf.client.notifications.NotificationManager;
 import dev.saeta.milf.client.blocks.anvil.AnvilMinigame;
 import dev.saeta.milf.client.shaping.Chiseling;
@@ -84,6 +85,13 @@ public class MILostFavorClient {
                 MILostFavor.locate("highlight_rendertype"),
                 DefaultVertexFormat.POSITION_COLOR),
                 shaderInstance -> HighlightRenderer.highlightShader = shaderInstance
+        );
+
+        event.registerShader(new ShaderInstance(
+                        event.getResourceProvider(),
+                        MILostFavor.locate("static_rendertype"),
+                        DefaultVertexFormat.POSITION_COLOR),
+                shaderInstance -> StaticEffectMultiBufferSource.staticShader = shaderInstance
         );
     }
 

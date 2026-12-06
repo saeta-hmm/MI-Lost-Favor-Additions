@@ -127,6 +127,8 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFBlocks.EVERBURNING_ROOTS_VEINS);
                         output.accept(MILFBlocks.EVERBURNING_ROOTS_VINE);
 
+                        output.accept(MILFBlocks.REDACTED_BLOCK);
+
                         output.accept(MILFItems.CLUNKY_DRILL);
                         output.accept(MILFItems.BIG_BULKY_DRILL);
                         output.accept(MILFItems.MI_UPGRADER);
@@ -136,6 +138,7 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.RECALL_CONCOCTION);
                         output.accept(MILFItems.GRECALL_CONCOCTION_T1);
                         output.accept(MILFItems.GRECALL_CONCOCTION_T2);
+                        output.accept(MILFItems.MSSSecondOrder);
 
 
                         output.accept(MILFBlocks.SAETA_PLUSH);

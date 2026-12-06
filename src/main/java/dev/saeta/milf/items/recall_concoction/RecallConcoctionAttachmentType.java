@@ -13,6 +13,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.attachment.AttachmentType;
 
+import static dev.saeta.milf.networking.CommonCodecs.VEC3_STREAM_CODEC;
+
 public record RecallConcoctionAttachmentType(Vec3 returnPos, ResourceKey<Level> returnDim) {
 
     public static final String NAME = "recall_concoction";
@@ -21,13 +23,6 @@ public record RecallConcoctionAttachmentType(Vec3 returnPos, ResourceKey<Level> 
             Vec3.CODEC.fieldOf("return_pos").forGetter(RecallConcoctionAttachmentType::returnPos),
             ResourceKey.codec(Registries.DIMENSION).fieldOf("return_dim").forGetter(RecallConcoctionAttachmentType::returnDim)
     ).apply(i, RecallConcoctionAttachmentType::new));
-
-    public static final StreamCodec<ByteBuf, Vec3> VEC3_STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.DOUBLE, Vec3::x,
-            ByteBufCodecs.DOUBLE, Vec3::y,
-            ByteBufCodecs.DOUBLE, Vec3::z,
-            Vec3::new
-    );
 
     public static final StreamCodec<FriendlyByteBuf, RecallConcoctionAttachmentType> STREAM_CODEC = StreamCodec.composite(
             VEC3_STREAM_CODEC, RecallConcoctionAttachmentType::returnPos,

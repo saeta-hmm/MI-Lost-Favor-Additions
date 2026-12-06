@@ -96,6 +96,9 @@ public class MILFBlocks {
     public static final DeferredBlock<Block> BURNING_COAL = registerBlock("burning_coal_block", () -> new Block(BlockBehaviour.Properties.of()));
     public static final DeferredBlock<Block> POTTERY_CLAY = registerBlock("pottery_clay", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD)));
     public static final DeferredBlock<Block> FIRE_CLAY = registerBlock("fire_clay", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD)));
+    public static final DeferredBlock<Block> REDACTED_BLOCK = registerBlock("redacted_block", () -> new Block(
+            BlockBehaviour.Properties.of().noOcclusion()
+    ));
 
     public static final DeferredBlock<PlushieBlock> SAETA_PLUSH = registerBlock("saeta_plush",
             () -> new PlushieBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL)),

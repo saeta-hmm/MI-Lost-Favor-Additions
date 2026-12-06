@@ -92,6 +92,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
 
         handheldItem(MILFItems.STONE_HAMMER.get());
         handheldItem(MILFItems.FLINT_CHISEL.get());
+        handheldItem(MILFItems.MSSSecondOrder.get());
 
         simpleBlockItemModel(MILFBlocks.UNFIRED_BIG_POT);
         simpleBlockItemModel(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF);
@@ -105,6 +106,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         simpleBlockItemModel(MILFBlocks.SAETA_PLUSH);
         simpleBlockItemModel(MILFBlocks.KISUNY_PLUSH);
         simpleBlockItemModel(MILFBlocks.BRAZEN_BULL);
+        simpleBlockItemModel(MILFBlocks.REDACTED_BLOCK);
 
         moldBlockItem(MILFBlocks.CLAY_MOLD_AXE);
         moldBlockItem(MILFBlocks.CLAY_MOLD_PICKAXE);

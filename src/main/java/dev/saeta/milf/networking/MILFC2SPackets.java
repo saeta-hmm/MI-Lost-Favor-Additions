@@ -29,6 +29,8 @@ public class MILFC2SPackets {
 
         registrar.playToServer(GravesUpdateRequestPayload.TYPE, GravesUpdateRequestPayload.CODEC, GravesUpdateRequestPayload.getPayloadHandler());
 
+        registrar.playToServer(MSSSecondOrderPayload.TYPE, MSSSecondOrderPayload.CODEC, MSSSecondOrderPayload.getPayloadHandler());
+
     }
 
 }
