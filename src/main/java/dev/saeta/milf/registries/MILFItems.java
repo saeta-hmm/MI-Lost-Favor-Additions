@@ -69,6 +69,7 @@ public class MILFItems {
     public static final DeferredItem<Item> CLUNKY_DRILL = ITEMS.register("clunky_drill", () -> new ClunkyDrillItem(new Item.Properties().stacksTo(1).component(MILFDataComponents.IS_HORIZONTAL, true)));
     public static final DeferredItem<Item> BIG_BULKY_DRILL = ITEMS.register("big_bulky_drill", () -> new BigBulkyDrillItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> MI_UPGRADER = ITEMS.register("mi_upgrader", () -> new MIUpgraderItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> MI_REPLACER = ITEMS.register("mi_replacer", () -> new MIReplacerItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> BOUND_SPIRIT = ITEMS.register("bound_spirit", () -> new Item(new Item.Properties().stacksTo(1).food(new FoodProperties.Builder().nutrition(6).saturationModifier(1f).alwaysEdible().build())));
     public static final DeferredItem<Item> RECALL_CONCOCTION = ITEMS.register("recall_concoction", () -> new RecallConcoctionItem(new Item.Properties().stacksTo(17)));
     public static final DeferredItem<Item> GRECALL_CONCOCTION_T1 = ITEMS.register("grecall_concoction_t1", () -> new GrecallConcoctionT1Item(new Item.Properties().stacksTo(1)));

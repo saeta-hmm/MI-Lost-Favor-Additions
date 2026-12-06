@@ -56,6 +56,8 @@ public class MILFItemModelProvider extends ItemModelProvider {
 
         basicItem(MILFItems.STONE_ROD.get());
         basicItem(MILFItems.MI_UPGRADER.get());
+        basicItem(MILFItems.MI_REPLACER.get());
+
         basicItem(MILFItems.FIRE_STRIKER.get());
         basicItem(MILFItems.BOUND_SPIRIT.get());
         basicItem(MILFItems.RECALL_CONCOCTION.get());

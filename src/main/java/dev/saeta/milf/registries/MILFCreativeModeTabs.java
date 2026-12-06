@@ -130,6 +130,8 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.CLUNKY_DRILL);
                         output.accept(MILFItems.BIG_BULKY_DRILL);
                         output.accept(MILFItems.MI_UPGRADER);
+                        output.accept(MILFItems.MI_REPLACER);
+
                         output.accept(MILFItems.BOUND_SPIRIT);
                         output.accept(MILFItems.RECALL_CONCOCTION);
                         output.accept(MILFItems.GRECALL_CONCOCTION_T1);

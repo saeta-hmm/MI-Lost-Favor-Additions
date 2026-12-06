@@ -59,7 +59,7 @@ public class RecallConcoction {
         BlockPos pos = getBlockPos();
 
         if(pos != null){
-            HighlightRenderer.setTargetBlock(new HighlightRenderer.TargetBlock(pos, 0xc6b2db,  HighlightRenderer.Sources.RecallConcoction.id ));
+            HighlightRenderer.setTargetBlock(pos, 0xc6b2db, HighlightRenderer.Sources.RecallConcoction.id);
         } else {
             HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.RecallConcoction.id);
         }

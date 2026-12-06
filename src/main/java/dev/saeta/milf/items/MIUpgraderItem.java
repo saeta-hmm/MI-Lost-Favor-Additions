@@ -1,16 +1,25 @@
 package dev.saeta.milf.items;
 
 import aztech.modern_industrialization.machines.MachineBlockEntity;
+import dev.saeta.milf.client.notifications.Notification;
+import dev.saeta.milf.client.notifications.NotificationManager;
 import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipeInput;
+import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFRecipeTypes;
 import dev.saeta.milf.registries.MILFSounds;
 import dev.saeta.milf.util.CommonUtil;
+import dev.saeta.milf.util.NotificationUtil;
 import dev.saeta.milf.util.RecipeUtil;
+import dev.saeta.milf.util.ServerScheduler;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -20,6 +29,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
 public class MIUpgraderItem extends Item {
     public MIUpgraderItem(Properties properties) {
@@ -94,11 +105,27 @@ public class MIUpgraderItem extends Item {
 
             return InteractionResult.sidedSuccess(level.isClientSide);
         } else {
+
+            if(context.getPlayer() instanceof ServerPlayer serverPlayer){
+                int delay = 0;
+                for(ItemStack missingItem : checkResult.missingItems()){
+
+                    ServerScheduler.scheduleTask(delay, () -> {
+                        NotificationUtil.sendNotification(serverPlayer, Component.translatable("milf.mi_upgrader.missing_item", missingItem.getItem().getDescription(), missingItem.getCount()), 60);
+                    });
+
+                    delay+=5;
+
+                }
+            }
+
+
             return InteractionResult.FAIL;
         }
 
 
     }
+
 
     private <T extends BlockEntity> boolean setBlockAndTransferBEData(T blockEntity, Level level, BlockPos blockPos, BlockState newBlockState) {
         CompoundTag machineData = blockEntity.saveWithoutMetadata(level.registryAccess());

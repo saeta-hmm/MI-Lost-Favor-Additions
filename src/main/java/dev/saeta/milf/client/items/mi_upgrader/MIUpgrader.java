@@ -68,7 +68,7 @@ public class MIUpgrader {
 
             if (screenPos == null) return;
 
-            HighlightRenderer.setTargetBlock(new HighlightRenderer.TargetBlock(pos, 0xf8e0bb, HighlightRenderer.Sources.MIUpgrader.id ));
+            HighlightRenderer.setTargetBlock(pos, 0xf8e0bb, HighlightRenderer.Sources.MIUpgrader.id);
 
             BlockState blockState = Minecraft.getInstance().level.getBlockState(pos);
 
@@ -241,34 +241,6 @@ public class MIUpgrader {
                 }
             }
 
-
-        }
-
-
-    }
-
-    @SubscribeEvent
-    public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event){
-
-        if(event.getHand() != InteractionHand.MAIN_HAND || !event.getLevel().isClientSide()) return;
-
-        if( upgradableBlocks.contains(Minecraft.getInstance().level.getBlockState(event.getPos()).getBlock())) {
-
-            if(currentRecipe == null || Minecraft.getInstance().player == null || !Minecraft.getInstance().player.getMainHandItem().is(MILFItems.MI_UPGRADER)) return;
-
-            var checkResult = CommonUtil.checkAndRemoveItems(
-                    Minecraft.getInstance().player,
-                    currentRecipe.upgradeMaterials().stream().map(sizedIngredient -> sizedIngredient.getItems()[0]).toList(),
-                    true
-            );
-
-            if(!checkResult.isEnough()){
-                for(ItemStack missingItem : checkResult.missingItems()){
-                    NotificationManager.push(
-                            new Notification(Component.translatable("milf.mi_upgrader.missing_item", missingItem.getItem().getDescription(), missingItem.getCount()), 60)
-                    );
-                }
-            }
 
         }
 

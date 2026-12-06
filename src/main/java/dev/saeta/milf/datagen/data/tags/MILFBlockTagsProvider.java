@@ -1,11 +1,15 @@
 package dev.saeta.milf.datagen.data.tags;
 
+import aztech.modern_industrialization.MI;
+import aztech.modern_industrialization.MIBlock;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagEntry;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -20,6 +24,14 @@ public class MILFBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(MILFBlockTags.MI_REPLACER_BLOCKS)
+                .add(
+                        TagEntry.element(ResourceLocation.fromNamespaceAndPath(MI.ID, "cupronickel_coil"))
+                ).add(
+                        TagEntry.element(ResourceLocation.fromNamespaceAndPath(MI.ID, "kanthal_coil"))
+                ).add(
+                        TagEntry.element(ResourceLocation.fromNamespaceAndPath(MI.ID, "superconductor_coil"))
+                );
 
 
         tag(MILFBlockTags.RECALL_CONCOCTION_BLOCKS).addTag(BlockTags.BEDS).addTag(BlockTags.CAMPFIRES);
