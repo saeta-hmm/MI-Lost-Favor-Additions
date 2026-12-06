@@ -72,9 +72,9 @@ public class MILostFavorClient {
         event.registerAboveAll(NotificationManager.ID, NotificationManager::render);
         event.registerAboveAll(MIUpgrader.ID, MIUpgrader::render);
         event.registerAboveAll(MIReplacer.ID, MIReplacer::render);
+        event.registerAboveAll(BoundSpirit.ID, BoundSpirit::render);
 
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, GrecallConcoction.ID, GrecallConcoction::render);
-        event.registerBelow(VanillaGuiLayers.CROSSHAIR, BoundSpirit.ID, BoundSpirit::render);
 
     }
 

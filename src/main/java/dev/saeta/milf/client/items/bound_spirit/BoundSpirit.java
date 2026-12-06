@@ -55,7 +55,7 @@ public class BoundSpirit {
             pose.translate(
                     (float) guiGraphics.guiWidth() / 2 - 90 + selectedSlot* 20 + 2 - 24,
                     guiGraphics.guiHeight() - 16 - 3 - 14,
-                    200 * 15
+                    0
             );
 
             guiGraphics.blit(GUI_TEXTURE, 0,0,64,32,0,0, 64, 32, 64, 32);
