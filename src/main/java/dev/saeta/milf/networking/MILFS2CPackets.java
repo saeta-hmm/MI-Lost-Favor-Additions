@@ -15,6 +15,8 @@ public class MILFS2CPackets {
 
         registrar.playToClient(GravesUpdateResponsePayload.TYPE, GravesUpdateResponsePayload.CODEC, GravesUpdateResponsePayload.getPayloadHandler());
 
+        registrar.playToClient(DepositsScanPayload.TYPE, DepositsScanPayload.CODEC, DepositsScanPayload.getPayloadHandler());
+
     }
 
 

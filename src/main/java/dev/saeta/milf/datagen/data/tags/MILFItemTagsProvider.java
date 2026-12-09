@@ -55,6 +55,17 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                 MILFItems.GRECALL_CONCOCTION_T2.get()
         );
 
+        tag(MILFItemTags.HIDE_CROSSHAIR_ON_USE).add(
+                MILFItems.RECALL_CONCOCTION.get(),
+                MILFItems.NOSEAMINATION.get(),
+                MILFItems.STONE_NOSE.get()
+        );
+
+        tag(MILFItemTags.STONE_NOSES).add(
+                MILFItems.NOSEAMINATION.get(),
+                MILFItems.STONE_NOSE.get()
+        );
+
         tag(MILFItemTags.HAMMERS)
                 .add(MILFItems.STONE_HAMMER.get())
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "hammers"));

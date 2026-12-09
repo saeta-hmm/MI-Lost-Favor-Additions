@@ -25,6 +25,7 @@ sourceSets.main.resources {
     exclude("**/*.bbmodel") // BlockBench project files
     exclude("src/generated/**/.cache") // datagen cache files
     exclude("data/milf/recipe/test/**") // test recipes
+    exclude("data/milf/milf/deposits/**")
 }
 
 repositories {
@@ -146,12 +147,15 @@ dependencies {
 
     implementation("aztech:Modern-Industrialization:${modern_industrialization_version}")
     implementation("curse.maven:youre-in-grave-danger-544912:${project.yigd_file_id}")
+    implementation("curse.maven:large-ore-deposits-318833:${project.adlods_file_id}")
+    implementation("curse.maven:astages-1120180:${project.astages_file_id}")
 
     compileOnly("dev.emi:emi-neoforge:${emi_version}")
     runtimeOnly("dev.emi:emi-neoforge:${emi_version}")
 
     localRuntime compileOnly("curse.maven:jade-324717:${project.jade_file_id}")
     localRuntime compileOnly("curse.maven:cloth-config-348521:${project.cloth_config_file_id}")
+    localRuntime compileOnly("curse.maven:forgeendertech-244844:${project.forgeendertech_file_id}")
 
 
 }
@@ -171,6 +175,8 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             modern_industrialization_version : modern_industrialization_version,
             modern_industrialization_version_range : modern_industrialization_version_range,
             yigd_version_range : yigd_version_range,
+            adlods_version_range : adlods_version_range,
+            astages_version_range : astages_version_range,
 
     ]
     inputs.properties replaceProperties

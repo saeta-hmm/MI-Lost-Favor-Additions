@@ -57,7 +57,7 @@ public class GenericNumberTextWidget {
         return numberString.length() * 4;
     }
 
-    private String format(Number number){
+    protected String format(Number number){
 
         double value = number.doubleValue();
 

@@ -17,6 +17,9 @@ public class MILFItemTags {
     public static final TagKey<Item> PLACEABLE_CLAY_BALLS = milf("placeable_clay_balls");
     public static final TagKey<Item> OFFHAND_SNEAK_IGNORED = milf("offhand_sneak_ignored");
     public static final TagKey<Item> GRECALL_CONCOCTIONS = milf("grecall_concoctions");
+    public static final TagKey<Item> STONE_NOSES = milf("stone_noses");
+
+    public static final TagKey<Item> HIDE_CROSSHAIR_ON_USE = milf("hide_crosshair_on_use");
 
 
     public static final TagKey<Item> BLOOMERY_COALS = milf("bloomery_coals");

@@ -5,7 +5,9 @@ import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.saeta.milf.compat.emi.items.StoneNoseEmiItem;
 import dev.saeta.milf.compat.emi.recipes.*;
+import dev.saeta.milf.items.StoneNoseItem;
 import dev.saeta.milf.recipes.anvil.AnvilTier;
 import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFItems;
@@ -24,6 +26,7 @@ public class MILFEmiPlugin implements EmiPlugin {
     public void register(EmiRegistry registry) {
         registerCategories(registry);
         registerRecipes(registry);
+        registerDataDrivenItems(registry);
     }
 
     private void registerCategories(EmiRegistry registry){
@@ -123,6 +126,10 @@ public class MILFEmiPlugin implements EmiPlugin {
 
         });
 
+    }
+
+    private void registerDataDrivenItems(EmiRegistry registry){
+        StoneNoseEmiItem.register(registry);
     }
 
     public <C extends RecipeInput, T extends Recipe<C>> void addAll(EmiRegistry registry, RecipeType<T> type, Function<RecipeHolder<T>, EmiRecipe> constructor) {

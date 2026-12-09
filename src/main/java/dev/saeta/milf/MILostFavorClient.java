@@ -1,6 +1,7 @@
 package dev.saeta.milf;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import dev.saeta.milf.client.deposits.DepositsRenderer;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
 import dev.saeta.milf.client.items.bound_spirit.BoundSpirit;
 import dev.saeta.milf.client.items.drill.SteamDrillTooltipComponent;
@@ -8,12 +9,14 @@ import dev.saeta.milf.client.items.grecall_concoction.GrecallConcoction;
 import dev.saeta.milf.client.items.mi_replacer.MIReplacer;
 import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
 import dev.saeta.milf.client.items.ms_s_second_order.StaticEffectMultiBufferSource;
+import dev.saeta.milf.client.items.stone_nose.StoneNoseItemDecorator;
 import dev.saeta.milf.client.notifications.NotificationManager;
 import dev.saeta.milf.client.blocks.anvil.AnvilMinigame;
 import dev.saeta.milf.client.shaping.Chiseling;
 import dev.saeta.milf.client.shaping.Pottery;
 import dev.saeta.milf.items.mi.MILFSteamDrillTooltipData;
 import dev.saeta.milf.registries.MILFFluids;
+import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.client.MILFEntityRenderers;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -75,6 +78,7 @@ public class MILostFavorClient {
         event.registerAboveAll(BoundSpirit.ID, BoundSpirit::render);
 
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, GrecallConcoction.ID, GrecallConcoction::render);
+        event.registerBelow(VanillaGuiLayers.CROSSHAIR, DepositsRenderer.ID, DepositsRenderer::render);
 
     }
 
@@ -93,6 +97,11 @@ public class MILostFavorClient {
                         DefaultVertexFormat.POSITION_COLOR),
                 shaderInstance -> StaticEffectMultiBufferSource.staticShader = shaderInstance
         );
+    }
+
+    @SubscribeEvent
+    private static void onReloadClientResources(RegisterItemDecorationsEvent event) {
+        event.register(MILFItems.STONE_NOSE, new StoneNoseItemDecorator());
     }
 
 }

@@ -31,6 +31,8 @@ public class MILFC2SPackets {
 
         registrar.playToServer(MSSSecondOrderPayload.TYPE, MSSSecondOrderPayload.CODEC, MSSSecondOrderPayload.getPayloadHandler());
 
+        registrar.playToServer(StoneNoseUsePayload.TYPE, StoneNoseUsePayload.CODEC, StoneNoseUsePayload.getPayloadHandler());
+
     }
 
 }

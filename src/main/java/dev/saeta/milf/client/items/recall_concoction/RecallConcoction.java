@@ -43,7 +43,7 @@ public class RecallConcoction {
 
         Player player = Minecraft.getInstance().player;
         shaderProgressPrevTicks = shaderProgressTicks;
-        if(player == null || !player.getMainHandItem().is(MILFItems.RECALL_CONCOCTION)) {
+        if(player == null || !player.getUseItem().is(MILFItems.RECALL_CONCOCTION)) {
             HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.RecallConcoction.id);
             if(shaderProgressTicks > 0) {
                 shaderProgressTicks -= 4;
@@ -104,19 +104,6 @@ public class RecallConcoction {
             }
 
         }
-    }
-
-    @SubscribeEvent
-    public static void onRenderCrosshair(RenderGuiLayerEvent.Pre event) {
-
-        if(event.getName() == VanillaGuiLayers.CROSSHAIR &&
-                Minecraft.getInstance().player != null &&
-                Minecraft.getInstance().player.getMainHandItem().is(MILFItems.RECALL_CONCOCTION) &&
-                Minecraft.getInstance().player.isUsingItem()
-        ) {
-            event.setCanceled(true);
-        }
-
     }
 
     private static PostChain getOrLoadChain(Minecraft minecraft) {

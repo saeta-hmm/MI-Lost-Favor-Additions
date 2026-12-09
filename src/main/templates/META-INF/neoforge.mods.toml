@@ -48,3 +48,17 @@ file="META-INF/accesstransformer.cfg"
     versionRange = "${yigd_version_range}"
     ordering = "NONE"
     side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "adlods"
+    type = "required"
+    versionRange = "${adlods_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "astages"
+    type = "required"
+    versionRange = "${astages_version_range}"
+    ordering = "NONE"
+    side = "BOTH"
