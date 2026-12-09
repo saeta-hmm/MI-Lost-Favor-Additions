@@ -3,7 +3,6 @@ package dev.saeta.milf.blocks.brazen_bull;
 import com.mojang.serialization.MapCodec;
 import dev.saeta.milf.blocks.BaseDirectionalEntityBlock;
 import dev.saeta.milf.blocks.DirectionalItemHandlerBlock;
-import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlockEntity;
 import dev.saeta.milf.capabilities.CapabilityProvider;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import net.minecraft.core.BlockPos;

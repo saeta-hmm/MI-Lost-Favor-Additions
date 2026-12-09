@@ -1,9 +1,7 @@
 package dev.saeta.milf.recipes.mi_upgrader;
 
-import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.saeta.milf.recipes.shaping.PotteryRecipe;
 import dev.saeta.milf.registries.MILFRecipeSerializers;
 import dev.saeta.milf.registries.MILFRecipeTypes;
 import net.minecraft.core.HolderLookup;
@@ -18,7 +16,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public record MIUpgraderRecipe(

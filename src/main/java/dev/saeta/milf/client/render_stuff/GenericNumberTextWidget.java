@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Locale;
-import java.util.function.Supplier;
 
 public class GenericNumberTextWidget {
 

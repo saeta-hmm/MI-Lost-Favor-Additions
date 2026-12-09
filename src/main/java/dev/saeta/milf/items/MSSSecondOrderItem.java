@@ -2,7 +2,7 @@ package dev.saeta.milf.items;
 
 import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.SimpleTier;
 

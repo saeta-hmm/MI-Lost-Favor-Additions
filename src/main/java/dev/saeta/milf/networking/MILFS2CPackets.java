@@ -1,6 +1,9 @@
 package dev.saeta.milf.networking;
 
-import dev.saeta.milf.networking.payloads.*;
+import dev.saeta.milf.networking.payloads.DepositsScanPayload;
+import dev.saeta.milf.networking.payloads.GravesUpdateResponsePayload;
+import dev.saeta.milf.networking.payloads.GrecallConcoctionRequestPayload;
+import dev.saeta.milf.networking.payloads.NotificationPayload;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 

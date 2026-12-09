@@ -1,7 +1,6 @@
 package dev.saeta.milf.client.items.bound_spirit;
 
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
 import dev.saeta.milf.client.render_stuff.GenericNumberTextWidget;
 import dev.saeta.milf.registries.MILFDataComponents;
 import dev.saeta.milf.registries.MILFItems;
@@ -13,11 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.EventBusSubscriber;
 
 public class BoundSpirit {
 

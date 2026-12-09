@@ -1,13 +1,9 @@
 package dev.saeta.milf.networking.payloads;
 
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.blocks.shapeable_blocks.AbstractShapeableBlockEntity;
-import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlockEntity;
-import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
 import dev.saeta.milf.items.FireStartingItem;
 import dev.saeta.milf.registries.MILFItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -17,7 +13,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 
 public record FireStrikerUsePayload(BlockPos pos) implements CustomPacketPayload {

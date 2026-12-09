@@ -1,7 +1,6 @@
 package dev.saeta.milf.datagen.data.tags;
 
 import aztech.modern_industrialization.MI;
-import aztech.modern_industrialization.MIBlock;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFBlocks;
@@ -10,7 +9,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagEntry;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;

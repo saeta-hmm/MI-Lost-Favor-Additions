@@ -1,6 +1,5 @@
 package dev.saeta.milf.items;
 
-import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.data.Deposit;
 import dev.saeta.milf.networking.payloads.DepositsScanPayload;
 import dev.saeta.milf.registries.MILFDataComponents;
@@ -22,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.client.IItemDecorator;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public class StoneNoseItem extends Item {

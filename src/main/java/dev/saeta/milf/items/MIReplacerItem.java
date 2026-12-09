@@ -1,18 +1,13 @@
 package dev.saeta.milf.items;
 
-import aztech.modern_industrialization.machines.MachineBlockEntity;
-import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipeInput;
 import dev.saeta.milf.registries.MILFBlockTags;
-import dev.saeta.milf.registries.MILFRecipeTypes;
 import dev.saeta.milf.registries.MILFSounds;
 import dev.saeta.milf.util.CommonUtil;
 import dev.saeta.milf.util.NotificationUtil;
-import dev.saeta.milf.util.RecipeUtil;
 import dev.saeta.milf.util.ServerScheduler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,7 +21,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 

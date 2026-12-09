@@ -1,9 +1,7 @@
 package dev.saeta.milf.items.recall_concoction;
 
-import dev.saeta.milf.networking.payloads.NotificationPayload;
 import dev.saeta.milf.registries.MILFAttachmentTypes;
 import dev.saeta.milf.registries.MILFBlockTags;
-import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.util.NotificationUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -21,7 +19,6 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 public class RecallConcoctionItem extends Item {
     public RecallConcoctionItem(Properties properties) {

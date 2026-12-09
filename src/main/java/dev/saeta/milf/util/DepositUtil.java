@@ -2,13 +2,13 @@ package dev.saeta.milf.util;
 
 import com.endertech.minecraft.mods.adlods.target.TargetGenResult;
 import com.endertech.minecraft.mods.adlods.world.WorldTargets;
-import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.data.Deposit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
-import java.lang.reflect.Array;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class DepositUtil {
 

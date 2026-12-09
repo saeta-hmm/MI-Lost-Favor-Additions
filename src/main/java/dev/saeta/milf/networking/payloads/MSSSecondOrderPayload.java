@@ -1,14 +1,10 @@
 package dev.saeta.milf.networking.payloads;
 
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.blocks.shapeable_blocks.AbstractShapeableBlockEntity;
-import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlockEntity;
-import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
 import dev.saeta.milf.networking.CommonCodecs;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -16,7 +12,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 

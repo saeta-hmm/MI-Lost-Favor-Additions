@@ -1,6 +1,7 @@
 package dev.saeta.milf;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import dev.saeta.milf.client.blocks.anvil.AnvilMinigame;
 import dev.saeta.milf.client.deposits.DepositsRenderer;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
 import dev.saeta.milf.client.items.bound_spirit.BoundSpirit;
@@ -11,7 +12,6 @@ import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
 import dev.saeta.milf.client.items.ms_s_second_order.StaticEffectMultiBufferSource;
 import dev.saeta.milf.client.items.stone_nose.StoneNoseItemDecorator;
 import dev.saeta.milf.client.notifications.NotificationManager;
-import dev.saeta.milf.client.blocks.anvil.AnvilMinigame;
 import dev.saeta.milf.client.shaping.Chiseling;
 import dev.saeta.milf.client.shaping.Pottery;
 import dev.saeta.milf.items.mi.MILFSteamDrillTooltipData;

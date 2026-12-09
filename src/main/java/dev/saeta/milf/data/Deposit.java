@@ -12,11 +12,8 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Optional;
 
 public record Deposit(String name, int color, Item oreItem, int oreTier, Optional<String> stageName) {

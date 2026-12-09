@@ -6,7 +6,6 @@ import dev.saeta.milf.networking.data.Grave;
 import dev.saeta.milf.networking.payloads.GravesUpdateRequestPayload;
 import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.GraveUtil;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;

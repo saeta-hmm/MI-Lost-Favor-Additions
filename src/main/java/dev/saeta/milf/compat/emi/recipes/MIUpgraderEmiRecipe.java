@@ -11,8 +11,6 @@ import dev.saeta.milf.compat.emi.widgets.EmiTexture;
 import dev.saeta.milf.compat.emi.widgets.MILFEmiSlotWidget;
 import dev.saeta.milf.compat.emi.widgets.MILFEmiTextureWidget;
 import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
-import dev.saeta.milf.recipes.world.ChiselHitRecipe;
-import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;

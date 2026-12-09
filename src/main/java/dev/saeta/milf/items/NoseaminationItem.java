@@ -1,19 +1,11 @@
 package dev.saeta.milf.items;
 
-import com.alessandro.astages.AStages;
 import com.alessandro.astages.api.holder.AHolder;
 import com.alessandro.astages.api.util.AStagesUtils;
 import com.alessandro.astages.engine.server.MiscStorage;
-import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.data.Deposit;
 import dev.saeta.milf.networking.payloads.DepositsScanPayload;
-import dev.saeta.milf.registries.MILFDataComponents;
-import dev.saeta.milf.registries.MILFRegistryKeys;
 import dev.saeta.milf.util.DepositUtil;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -25,7 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
