@@ -1,0 +1,13 @@
+{
+  "targets": [
+    "milf:static_input",
+    "milf:static_output"
+  ],
+  "passes": [
+    {
+      "name": "milf:static",
+      "intarget": "milf:static_input",
+      "outtarget": "milf:static_output"
+    }
+  ]
+}
