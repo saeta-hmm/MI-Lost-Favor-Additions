@@ -116,61 +116,71 @@ public class HighlightRenderer {
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
-            return;
-        }
-        if (highlightedBlocks.isEmpty() && highlightTarget == null) return;
+        if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+            if (highlightedBlocks.isEmpty() && highlightTarget == null) return;
 
-        Minecraft minecraft = Minecraft.getInstance();
-        ClientLevel level = minecraft.level;
-        if (level == null || minecraft.player == null) return;
+            Minecraft minecraft = Minecraft.getInstance();
+            ClientLevel level = minecraft.level;
+            if (level == null || minecraft.player == null) return;
 
-        ensureInitialized(minecraft);
+            ensureInitialized(minecraft);
 
-        minecraftDepthInput.clear(Minecraft.ON_OSX);
-        minecraftDepthInput.copyDepthFrom(minecraft.getMainRenderTarget());
-        minecraft.getMainRenderTarget().bindWrite(false);
+            minecraftDepthInput.clear(Minecraft.ON_OSX);
+            minecraftDepthInput.copyDepthFrom(minecraft.getMainRenderTarget());
+            minecraft.getMainRenderTarget().bindWrite(false);
 
-        highlightInput.clear(Minecraft.ON_OSX);
+            highlightInput.clear(Minecraft.ON_OSX);
 
-        minecraft.renderBuffers().bufferSource().endBatch();
-        highlightInput.bindWrite(false);
+            minecraft.renderBuffers().bufferSource().endBatch();
+            highlightInput.bindWrite(false);
 
-        PoseStack poseStack = event.getPoseStack();
-        Vec3 cameraPos = event.getCamera().getPosition();
+            PoseStack poseStack = event.getPoseStack();
+            Vec3 cameraPos = event.getCamera().getPosition();
 
-        var bufferSource = new HighlightMultiBufferSource(minecraft.renderBuffers().bufferSource());
+            var bufferSource = new HighlightMultiBufferSource(minecraft.renderBuffers().bufferSource());
 
-        RandomSource randomSource = RandomSource.create(109);
-        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+            RandomSource randomSource = RandomSource.create(109);
+            float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
 
-        for (Map.Entry<BlockPos, Integer> entry : highlightedBlocks.entrySet()) {
+            for (Map.Entry<BlockPos, Integer> entry : highlightedBlocks.entrySet()) {
 
-            BlockPos pos = entry.getKey();
-            int color = entry.getValue();
+                BlockPos pos = entry.getKey();
+                int color = entry.getValue();
 
-            handlePos(partialTick, level, pos, bufferSource, color, poseStack, cameraPos, minecraft, randomSource);
-        }
+                handlePos(partialTick, level, pos, bufferSource, color, poseStack, cameraPos, minecraft, randomSource);
+            }
 
-        if(highlightTarget != null) {
+            if(highlightTarget != null) {
 
-            HitResult hitResult = minecraft.hitResult;
+                HitResult hitResult = minecraft.hitResult;
 
-            if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
+                if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
 
-                for(BlockPos blockPos : highlightTarget.toRender){
-                    handlePos(partialTick, level, blockPos, bufferSource, highlightTarget.color, poseStack, cameraPos, minecraft, randomSource);
+                    for(BlockPos blockPos : highlightTarget.toRender){
+                        handlePos(partialTick, level, blockPos, bufferSource, highlightTarget.color, poseStack, cameraPos, minecraft, randomSource);
+
+                    }
 
                 }
-
             }
+
+            minecraft.renderBuffers().bufferSource().endBatch();
+            minecraft.getMainRenderTarget().bindWrite(false);
+
+        } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL){
+            if (highlightedBlocks.isEmpty() && highlightTarget == null) return;
+
+            Minecraft minecraft = Minecraft.getInstance();
+            ClientLevel level = minecraft.level;
+            if (level == null || minecraft.player == null) return;
+
+            ensureInitialized(minecraft);
+
+            float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+
+            render(minecraft, partialTick);
+
         }
-
-        minecraft.renderBuffers().bufferSource().endBatch();
-        minecraft.getMainRenderTarget().bindWrite(false);
-
-        render(minecraft, partialTick);
-
 
     }
 

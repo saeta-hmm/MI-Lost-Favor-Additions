@@ -53,7 +53,6 @@ public class NoseaminationItem extends Item {
             var deposits = DepositUtil.getAllDepositsInRange(depositsToScan.toArray(new Deposit[0]), livingEntity.getOnPos(), serverLevel, 333);
 
             if(livingEntity instanceof ServerPlayer serverPlayer){
-                serverPlayer.getCooldowns().addCooldown(stack.getItem(), 100);
                 PacketDistributor.sendToPlayer(serverPlayer, new DepositsScanPayload(deposits));
 
             }

@@ -8,7 +8,10 @@ import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.networking.payloads.MSSSecondOrderPayload;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.util.RenderUtil;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.PostChain;
@@ -32,6 +35,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.joml.Quaternionf;
 
 import java.io.IOException;
 
@@ -43,7 +47,7 @@ public class MSSSecondOrder {
     private static int shaderProgressPrevTicks;
     private static PostChain postChain;
 
-    private final static int MAX_USE_TICKS = 10;
+    private final static int MAX_USE_TICKS = 32;
     private final static int MAX_SHADER_TICKS = 20;
 
     private static boolean isRenderingArms = false;
@@ -158,9 +162,9 @@ public class MSSSecondOrder {
 
         if(useTicks != 0){
             useTicks--;
-            if(useTicks == MAX_USE_TICKS / 2){
-                prepareAnimationProgress = 0.4f;
-            }
+//            if(useTicks == MAX_USE_TICKS / 2){
+//                prepareAnimationProgress = 0.6f;
+//            }
         } else if(isRecovering){
             isRecovering = false;
         }
@@ -279,7 +283,7 @@ public class MSSSecondOrder {
 
     @SubscribeEvent
     public static void onRenderLevelStage(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS || !isPrimed) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || !isPrimed) {
             return;
         }
 
@@ -305,38 +309,43 @@ public class MSSSecondOrder {
         float prevUseProgress = (float) prevUseTicks / MAX_USE_TICKS;
 
         float interpolatedUseProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevUseProgress, useProgress);
-        float easedUseProgress = - RenderUtil.EasingFunctions.easeInOutExpo(interpolatedUseProgress);
+        float easedUseProgress = RenderUtil.EasingFunctions.easeInOutSine(interpolatedUseProgress);
 
         float interpolatedPrepareAnimationProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevPrepareAnimationProgress, prepareAnimationProgress);
         float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(interpolatedPrepareAnimationProgress);
 
 
 
-        poseStack.translate(0.79 - 0.2 * easedPrepareAnimationProgress, -0.3 + 0.31 * easedPrepareAnimationProgress, 0.08);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(115* easedPrepareAnimationProgress));
+        poseStack.translate(0.79 - 0.2 * easedPrepareAnimationProgress, -0.84+ 0.31 * easedPrepareAnimationProgress, -0.08);
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(-180 + 60 * easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-65* easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-180 + 70 * easedPrepareAnimationProgress));
         poseStack.mulPose(Axis.YP.rotationDegrees(49 * easedPrepareAnimationProgress));
 
 
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-14 * easedUseProgress));
+        poseStack.mulPose(Axis.YP.rotationDegrees(-18 * easedUseProgress));
+        poseStack.mulPose(Axis.XP.rotationDegrees(85 * easedUseProgress));
+        poseStack.translate(easedUseProgress * -0.1, easedUseProgress * 0.24, easedUseProgress * 0.14);
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(-35 * easedUseProgress));
-        poseStack.translate(easedUseProgress * 0.1, easedUseProgress * 0.24, easedUseProgress * -0.14);
+        PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
 
-        playerRenderer.renderRightHand(
+        RenderUtil.renderHand(
+                playerRenderer,
                 poseStack,
                 multiBufferSource,
                 packedLight,
-                player
+                player,
+                model.rightArm,
+                model.rightSleeve
         );
 
 
         poseStack.mulPose(Axis.YP.rotationDegrees(-90));
 
-        poseStack.translate(0.2, 1, 0.4);
+        poseStack.translate(-0.13, 1, 0.33);
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-125));
-        poseStack.mulPose(Axis.YP.rotationDegrees(-180));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(105));
 
         poseStack.scale(1.5f, 1.5f, 1.5f);
 
@@ -360,7 +369,8 @@ public class MSSSecondOrder {
         Player player = Minecraft.getInstance().player;
 
         Vec3 position = getTargetPos(player, 8, 15);
-        Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        Camera camera = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Vec3 cameraPos = camera.getPosition();
 
         if(position == null) {
             if(currentTpPos != null) {
@@ -386,6 +396,8 @@ public class MSSSecondOrder {
         double renderX = position.x - cameraPos.x;
         double renderY = position.y - cameraPos.y;
         double renderZ = position.z - cameraPos.z;
+
+        poseStack.mulPose(camera.rotation().conjugate(new Quaternionf()));
 
         poseStack.translate(renderX, renderY, renderZ);
 

@@ -6,9 +6,17 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
@@ -390,6 +398,56 @@ public class RenderUtil {
 
         return new Vec3(screenX, screenY, 0);
 
+    }
+
+    public static void renderHand(
+            PlayerRenderer playerRenderer,
+            PoseStack poseStack,
+            MultiBufferSource multiBufferSource,
+            int packedLight,
+            AbstractClientPlayer player,
+            ModelPart rendererArm,
+            ModelPart rendererArmwear
+    ) {
+        PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
+        playerRenderer.setModelProperties(player);
+        ResourceLocation resourcelocation = player.getSkin().texture();
+
+        model.attackTime = 0;
+        model.crouching = false;
+        model.swimAmount = 0;
+
+        //model.setupAnim(player, 0,0,0,0,0);
+        rendererArm.xRot = 0;
+
+        poseStack.pushPose();
+
+        setupModelPose(poseStack, rendererArm);
+        for (ModelPart.Cube modelpart : rendererArm.cubes) {
+            modelpart.compile(poseStack.last(), multiBufferSource.getBuffer((RenderType.entitySolid(resourcelocation))), packedLight,OverlayTexture.NO_OVERLAY, -1 );
+        }
+
+        poseStack.popPose();
+
+        rendererArmwear.xRot = 0;
+        poseStack.pushPose();
+
+        setupModelPose(poseStack, rendererArmwear);
+
+        for (ModelPart.Cube modelpart : rendererArmwear.cubes) {
+            modelpart.compile(poseStack.last(), multiBufferSource.getBuffer((RenderType.entityTranslucent(resourcelocation))), packedLight,OverlayTexture.NO_OVERLAY, -1 );
+        }
+
+        poseStack.popPose();
+
+    }
+
+    private static void setupModelPose(PoseStack poseStack, ModelPart modelPart) {
+        poseStack.translate(modelPart.x / 16f, modelPart.y / 16f, modelPart.z / 16f);
+
+        if (modelPart.xScale != 1f || modelPart.yScale != 1f || modelPart.zScale != 1f) {
+            poseStack.scale(modelPart.xScale, modelPart.yScale, modelPart.zScale);
+        }
     }
 
     public static boolean isInTheCenterOfScreen(Vec3 screenPos, float threshold){

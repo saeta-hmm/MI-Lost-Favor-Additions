@@ -49,7 +49,6 @@ public class StoneNoseItem extends Item {
             var deposits = DepositUtil.getAllDepositsInRange(new Deposit[]{deposit}, livingEntity.getOnPos(), serverLevel, 666);
 
             if(livingEntity instanceof ServerPlayer serverPlayer){
-                serverPlayer.getCooldowns().addCooldown(stack.getItem(), 100);
                 PacketDistributor.sendToPlayer(serverPlayer, new DepositsScanPayload(deposits));
 
             }

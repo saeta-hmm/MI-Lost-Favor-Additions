@@ -10,12 +10,17 @@ import dev.saeta.milf.networking.payloads.StoneNoseUsePayload;
 import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.PostChain;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -299,33 +304,40 @@ public class StoneNose {
 
         poseStack.pushPose();
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-10 * easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-5 * easedPrepareAnimationProgress));
         if(easedUseProgress > 0.6){
             poseStack.mulPose(Axis.ZP.rotationDegrees((float) (5 * (easedUseProgress-0.5)*2)));
         }
 
+        PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
 
-        playerRenderer.renderRightHand(
+        RenderUtil.renderHand(
+                playerRenderer,
                 poseStack,
                 multiBufferSource,
                 packedLight,
-                player
+                player,
+                model.rightArm,
+                model.rightSleeve
         );
 
         poseStack.popPose();
 
         poseStack.pushPose();
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(10 * easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(5 * easedPrepareAnimationProgress));
         if(easedUseProgress > 0.6){
             poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress-0.5)*2)));
         }
 
-        playerRenderer.renderLeftHand(
+        RenderUtil.renderHand(
+                playerRenderer,
                 poseStack,
                 multiBufferSource,
                 packedLight,
-                player
+                player,
+                model.leftArm,
+                model.leftSleeve
         );
 
         poseStack.popPose();

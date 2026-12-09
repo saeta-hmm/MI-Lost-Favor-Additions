@@ -8,6 +8,8 @@ import dev.saeta.milf.networking.payloads.ThrowPayload;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.PlayerModel;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -180,19 +182,26 @@ public class Throw {
         float interpolatedPrepareAnimationProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevPrepareAnimationProgress, prepareAnimationProgress);
         float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(interpolatedPrepareAnimationProgress);
 
-        poseStack.translate(0.74 - 0.2 * easedPrepareAnimationProgress, -0.3 + 0.3 * easedPrepareAnimationProgress, -0.18);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(45* easedPrepareAnimationProgress));
+        poseStack.translate(0.3 - 0.16 * easedPrepareAnimationProgress, -0.9 + 0.35 * easedPrepareAnimationProgress, -0.18);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(235* easedPrepareAnimationProgress));
 
         poseStack.mulPose(Axis.XP.rotationDegrees(-180 + 90 * easedPrepareAnimationProgress));
 
-        poseStack.mulPose(Axis.XP.rotationDegrees(35 * easedUseProgress));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(25 * easedUseProgress));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-35 * easedUseProgress));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-25 * easedUseProgress));
 
-        playerRenderer.renderRightHand(
+
+
+        PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
+
+        RenderUtil.renderHand(
+                playerRenderer,
                 poseStack,
                 multiBufferSource,
                 packedLight,
-                player
+                player,
+                model.rightArm,
+                model.rightSleeve
         );
 
         if(useTicks != 0) {
@@ -200,10 +209,10 @@ public class Throw {
             return;
         };
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(-90));
-        poseStack.translate(0.1, 0.6, 0.4);
+        poseStack.mulPose(Axis.YP.rotationDegrees(90));
+        poseStack.translate(0.1, 0.6, -0.35);
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-35));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-65));
 
         itemRenderer.renderStatic(
                 stack,
