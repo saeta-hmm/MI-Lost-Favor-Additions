@@ -43,7 +43,7 @@ public class MIReplacer {
 
     public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
         if(Minecraft.getInstance().player == null || !Minecraft.getInstance().player.getMainHandItem().is(MILFItems.MI_REPLACER)) {
-            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MIReplacer.id);
+            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MI_REPLACER.id);
             return;
         }
         BlockPos pos = getUpgradablePos();
@@ -69,14 +69,14 @@ public class MIReplacer {
                 currentlyConnectedBlocks = getConnectedBlocks(Minecraft.getInstance().level, pos, 109*5);
             }
 
-            HighlightRenderer.setTargetBlocks(currentlyConnectedBlocks, 0xbeaddf, HighlightRenderer.Sources.MIReplacer.id);
+            HighlightRenderer.setTargetBlocks(currentlyConnectedBlocks, 0xbeaddf, HighlightRenderer.Sources.MI_REPLACER.id);
 
             renderOutput(guiGraphics, deltaTracker, screenPos, blockState, pos);
 
 
 
         } else {
-            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MIReplacer.id);
+            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MI_REPLACER.id);
         }
     }
 

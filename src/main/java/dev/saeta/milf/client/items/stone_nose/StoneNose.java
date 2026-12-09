@@ -119,6 +119,7 @@ public class StoneNose {
             } else if (event.getAction() == InputConstants.RELEASE) {
                 if (isPrimed) {
                     isPrimed = false;
+                    isHolding = false;
                     prepareAnimationProgress = 0;
 
                 }

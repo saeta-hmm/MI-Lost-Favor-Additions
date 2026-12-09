@@ -9,7 +9,7 @@ import java.util.Locale;
 
 public class GenericNumberTextWidget {
 
-    protected final static ResourceLocation NUMBERS_TEXTURE = MILostFavor.locate("textures/gui/numbers.png");
+    protected final static ResourceLocation NUMBERS_SPRITE = MILostFavor.locate("numbers_sprite");
 
     protected final int color;
 
@@ -120,7 +120,7 @@ public class GenericNumberTextWidget {
             poseStack.translate(drawX, y, 0);
 
             int u = 1 + index * 4;
-            guiGraphics.blit(NUMBERS_TEXTURE, 0, 0, 3, 7, u, 1, 3, 7, 45, 7);
+            guiGraphics.blitSprite(NUMBERS_SPRITE, 45, 7, u, 1, x, 0, 3, 5);
             drawX += (c == '.') ? 3 : 4;
 
             poseStack.popPose();

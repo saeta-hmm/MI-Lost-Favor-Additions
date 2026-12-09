@@ -13,6 +13,7 @@ public class MILFBlockTags {
     public static final TagKey<Block> POTTERY_CLAYS = milf("pottery_clays");
     public static final TagKey<Block> RECALL_CONCOCTION_BLOCKS = milf("recall_concoction_block");
     public static final TagKey<Block> MI_REPLACER_BLOCKS = milf("mi_replacer_blocks");
+    public static final TagKey<Block> ORE_SAMPLES = milf("ore_samples");
 
     private static TagKey<Block> milf(String id) {
         return TagKey.create(Registries.BLOCK, MILostFavor.locate(id));

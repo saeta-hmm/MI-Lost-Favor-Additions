@@ -53,9 +53,12 @@ public class HighlightRenderer {
     private static HighlightTarget highlightTarget = null;
 
     public enum Sources{
-        MIUpgrader(0),
-        RecallConcoction(1),
-        MIReplacer(2);
+
+        MI_UPGRADER(0),
+        RECALL_CONCOCTION(1),
+        MI_REPLACER(2),
+        ORE_SAMPLE(3)
+        ;
 
         public final int id;
         Sources(int id) {

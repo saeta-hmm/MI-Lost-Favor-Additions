@@ -14,6 +14,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Optional;
 
 public record Deposit(String name, int color, Item oreItem, int oreTier, Optional<String> stageName) {
@@ -55,6 +56,19 @@ public record Deposit(String name, int color, Item oreItem, int oreTier, Optiona
         }
 
         return map;
+    }
+
+    public static HashSet<Deposit> getAllDeposits(RegistryAccess registryAccess){
+
+        Registry<Deposit> depositRegistry = registryAccess.registryOrThrow(MILFRegistryKeys.DEPOSITS);
+
+        HashSet<Deposit> deposits = new HashSet<>();
+
+        for(Deposit deposit : depositRegistry){
+            deposits.add(deposit);
+        }
+
+        return deposits;
     }
 
 

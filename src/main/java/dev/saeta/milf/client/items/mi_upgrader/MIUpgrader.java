@@ -52,7 +52,7 @@ public class MIUpgrader {
 
     public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
         if(Minecraft.getInstance().player == null || !Minecraft.getInstance().player.getMainHandItem().is(MILFItems.MI_UPGRADER)) {
-            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MIUpgrader.id);
+            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MI_UPGRADER.id);
             return;
         }
         BlockPos pos = getUpgradablePos();
@@ -62,7 +62,7 @@ public class MIUpgrader {
 
             if (screenPos == null) return;
 
-            HighlightRenderer.setTargetBlock(pos, 0xf8e0bb, HighlightRenderer.Sources.MIUpgrader.id);
+            HighlightRenderer.setTargetBlock(pos, 0xf8e0bb, HighlightRenderer.Sources.MI_UPGRADER.id);
 
             BlockState blockState = Minecraft.getInstance().level.getBlockState(pos);
 
@@ -82,7 +82,7 @@ public class MIUpgrader {
 
 
         } else {
-            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MIUpgrader.id);
+            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.MI_UPGRADER.id);
         }
     }
 

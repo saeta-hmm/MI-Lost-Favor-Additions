@@ -41,8 +41,7 @@ public class RecallConcoction {
 
         Player player = Minecraft.getInstance().player;
         shaderProgressPrevTicks = shaderProgressTicks;
-        if(player == null || !player.getUseItem().is(MILFItems.RECALL_CONCOCTION)) {
-            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.RecallConcoction.id);
+        if(player == null || !(player.getMainHandItem().is(MILFItems.RECALL_CONCOCTION) || player.getOffhandItem().is(MILFItems.RECALL_CONCOCTION))) {
             if(shaderProgressTicks > 0) {
                 shaderProgressTicks -= 4;
                 if(shaderProgressTicks <= 0) {
@@ -57,9 +56,9 @@ public class RecallConcoction {
         BlockPos pos = getBlockPos();
 
         if(pos != null){
-            HighlightRenderer.setTargetBlock(pos, 0xc6b2db, HighlightRenderer.Sources.RecallConcoction.id);
+            HighlightRenderer.setTargetBlock(pos, 0xc6b2db, HighlightRenderer.Sources.RECALL_CONCOCTION.id);
         } else {
-            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.RecallConcoction.id);
+            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.RECALL_CONCOCTION.id);
         }
 
         if(player.isUsingItem()) {
