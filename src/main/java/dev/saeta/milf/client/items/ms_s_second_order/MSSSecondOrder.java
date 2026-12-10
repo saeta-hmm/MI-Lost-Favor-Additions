@@ -55,7 +55,7 @@ public class MSSSecondOrder {
     private static RenderTarget staticInput;
     private static RenderTarget staticOutput;
 
-    private final static int MAX_USE_TICKS = 32;
+    private final static int MAX_USE_TICKS = 18;
     private final static int MAX_SHADER_TICKS = 20;
 
     private static boolean isRenderingArms = false;

@@ -49,7 +49,7 @@ public record MSSSecondOrderPayload(Vec3 pos) implements CustomPacketPayload {
 
             player.teleportTo(level, tpPos.x, tpPos.y, tpPos.z, player.getYRot(), player.getXRot());
 
-            player.getCooldowns().addCooldown(itemStack.getItem(), 30);
+            player.getCooldowns().addCooldown(itemStack.getItem(), 15);
 
             level.playSound(null, BlockPos.containing(tpPos), MILFSounds.STATIC, SoundSource.MASTER);
 
