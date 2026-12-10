@@ -11,7 +11,7 @@ public class MILFBlockTags {
     public static final TagKey<Block> UNFIRED_MOLDS = milf("unfired_molds");
     public static final TagKey<Block> FIRE_PIT_CAN_PROCESS = milf("fire_pit_can_process");
     public static final TagKey<Block> POTTERY_CLAYS = milf("pottery_clays");
-    public static final TagKey<Block> RECALL_CONCOCTION_BLOCKS = milf("recall_concoction_block");
+    public static final TagKey<Block> RECALL_CONCOCTION_BLOCKS = milf("recall_concoction_blocks");
     public static final TagKey<Block> MI_REPLACER_BLOCKS = milf("mi_replacer_blocks");
     public static final TagKey<Block> ORE_SAMPLES = milf("ore_samples");
 

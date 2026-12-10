@@ -20,6 +20,7 @@ import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.client.MILFEntityRenderers;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
 import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -87,7 +88,7 @@ public class MILostFavorClient {
         event.registerShader(new ShaderInstance(
                 event.getResourceProvider(),
                 MILostFavor.locate("highlight_rendertype"),
-                DefaultVertexFormat.POSITION_COLOR),
+                DefaultVertexFormat.POSITION_TEX_COLOR),
                 shaderInstance -> HighlightRenderer.highlightShader = shaderInstance
         );
 
@@ -100,8 +101,15 @@ public class MILostFavorClient {
     }
 
     @SubscribeEvent
-    private static void onReloadClientResources(RegisterItemDecorationsEvent event) {
+    private static void registerItemDecorations(RegisterItemDecorationsEvent event) {
         event.register(MILFItems.STONE_NOSE, new StoneNoseItemDecorator());
+    }
+
+    @SubscribeEvent
+    private static void onReloadClientResources(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener( (ResourceManagerReloadListener) resourceManager -> {
+            HighlightRenderer.onReload();
+        });
     }
 
 }

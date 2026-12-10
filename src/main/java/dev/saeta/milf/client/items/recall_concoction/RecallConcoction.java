@@ -53,13 +53,13 @@ public class RecallConcoction {
             return;
         }
 
-        BlockPos pos = getBlockPos();
-
-        if(pos != null){
-            HighlightRenderer.setTargetBlock(pos, 0xc6b2db, HighlightRenderer.Sources.RECALL_CONCOCTION.id);
-        } else {
-            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.RECALL_CONCOCTION.id);
-        }
+//        BlockPos pos = getBlockPos();
+//
+//        if(pos != null){
+//            HighlightRenderer.setTargetBlock(pos, 0xc6b2db, HighlightRenderer.Sources.RECALL_CONCOCTION.id);
+//        } else {
+//            HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.RECALL_CONCOCTION.id);
+//        }
 
         if(player.isUsingItem()) {
             if(shaderProgressTicks < MAX_USE_TICKS) {
@@ -140,23 +140,23 @@ public class RecallConcoction {
         }
     }
 
-    private static BlockPos getBlockPos(){
-        Minecraft minecraft = Minecraft.getInstance();
-
-        if(minecraft.level == null || minecraft.screen != null ) return null;
-
-        HitResult hitResult = minecraft.hitResult;
-
-        if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
-            Level level= minecraft.level;
-            BlockPos pos = blockHitResult.getBlockPos();
-            BlockState blockState = level.getBlockState(pos);
-
-            if (blockState.is(MILFBlockTags.RECALL_CONCOCTION_BLOCKS)) {
-                return pos;
-            }
-        }
-
-        return null;
-    }
+//    private static BlockPos getBlockPos(){
+//        Minecraft minecraft = Minecraft.getInstance();
+//
+//        if(minecraft.level == null || minecraft.screen != null ) return null;
+//
+//        HitResult hitResult = minecraft.hitResult;
+//
+//        if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
+//            Level level= minecraft.level;
+//            BlockPos pos = blockHitResult.getBlockPos();
+//            BlockState blockState = level.getBlockState(pos);
+//
+//            if (blockState.is(MILFBlockTags.RECALL_CONCOCTION_BLOCKS)) {
+//                return pos;
+//            }
+//        }
+//
+//        return null;
+//    }
 }

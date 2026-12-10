@@ -44,6 +44,8 @@ public class MILostFavor {
 
         modEventBus.addListener(MILFRegistries::registerDynamicRegistries);
 
+        modEventBus.addListener(MILFDataMaps::register);
+
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
 
