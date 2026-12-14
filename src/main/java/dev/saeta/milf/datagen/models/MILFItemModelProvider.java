@@ -109,6 +109,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         simpleBlockItemModel(MILFBlocks.KISUNY_PLUSH);
         simpleBlockItemModel(MILFBlocks.BRAZEN_BULL);
         simpleBlockItemModel(MILFBlocks.REDACTED_BLOCK);
+        simpleBlockItemModel(MILFBlocks.IMPROVED_WORKBENCH);
 
         moldBlockItem(MILFBlocks.CLAY_MOLD_AXE);
         moldBlockItem(MILFBlocks.CLAY_MOLD_PICKAXE);

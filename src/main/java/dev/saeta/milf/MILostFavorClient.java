@@ -17,6 +17,7 @@ import dev.saeta.milf.client.shaping.Pottery;
 import dev.saeta.milf.items.mi.MILFSteamDrillTooltipData;
 import dev.saeta.milf.registries.MILFFluids;
 import dev.saeta.milf.registries.MILFItems;
+import dev.saeta.milf.registries.MILFMenuTypes;
 import dev.saeta.milf.registries.client.MILFEntityRenderers;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -81,6 +82,11 @@ public class MILostFavorClient {
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, GrecallConcoction.ID, GrecallConcoction::render);
         event.registerBelow(VanillaGuiLayers.CROSSHAIR, DepositsRenderer.ID, DepositsRenderer::render);
 
+    }
+
+    @SubscribeEvent
+    public static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        MILFMenuTypes.registerClient(event);
     }
 
     @SubscribeEvent

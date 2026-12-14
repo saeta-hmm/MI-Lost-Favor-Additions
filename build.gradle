@@ -149,6 +149,7 @@ dependencies {
     implementation("curse.maven:youre-in-grave-danger-544912:${project.yigd_file_id}")
     implementation("curse.maven:large-ore-deposits-318833:${project.adlods_file_id}")
     implementation("curse.maven:astages-1120180:${project.astages_file_id}")
+    implementation("curse.maven:immersive-engineering-231951:${project.immersiveengineering_file_id}")
 
     compileOnly("dev.emi:emi-neoforge:${emi_version}")
     runtimeOnly("dev.emi:emi-neoforge:${emi_version}")
@@ -172,11 +173,18 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_name : mod_name,
             mod_license : mod_license,
             mod_version : mod_version,
+
             modern_industrialization_version : modern_industrialization_version,
             modern_industrialization_version_range : modern_industrialization_version_range,
+
             yigd_version_range : yigd_version_range,
+
             adlods_version_range : adlods_version_range,
+
             astages_version_range : astages_version_range,
+
+            imemrsiveengineering_file_id : immersiveengineering_file_id,
+            immersiveengineering_version_range : immersiveengineering_version_range
 
     ]
     inputs.properties replaceProperties

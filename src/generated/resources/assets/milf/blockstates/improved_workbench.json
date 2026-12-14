@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,multiblock_slave=false": {
+      "model": "milf:block/improved_workbench",
+      "y": 90
+    },
+    "facing=east,multiblock_slave=true": {
+      "model": "milf:block/improved_workbench",
+      "y": 90
+    },
+    "facing=north,multiblock_slave=false": {
+      "model": "milf:block/improved_workbench"
+    },
+    "facing=north,multiblock_slave=true": {
+      "model": "milf:block/improved_workbench"
+    },
+    "facing=south,multiblock_slave=false": {
+      "model": "milf:block/improved_workbench",
+      "y": 180
+    },
+    "facing=south,multiblock_slave=true": {
+      "model": "milf:block/improved_workbench",
+      "y": 180
+    },
+    "facing=west,multiblock_slave=false": {
+      "model": "milf:block/improved_workbench",
+      "y": 270
+    },
+    "facing=west,multiblock_slave=true": {
+      "model": "milf:block/improved_workbench",
+      "y": 270
+    }
+  }
+}

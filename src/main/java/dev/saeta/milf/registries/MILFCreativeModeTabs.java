@@ -147,6 +147,7 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFBlocks.SAETA_PLUSH);
                         output.accept(MILFBlocks.KISUNY_PLUSH);
                         output.accept(MILFBlocks.BRAZEN_BULL);
+                        output.accept(MILFBlocks.IMPROVED_WORKBENCH);
 
                     })).build());
 

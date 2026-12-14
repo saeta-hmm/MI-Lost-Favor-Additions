@@ -62,3 +62,10 @@ file="META-INF/accesstransformer.cfg"
     versionRange = "${astages_version_range}"
     ordering = "NONE"
     side = "BOTH"
+
+[[dependencies."${mod_id}"]]
+    modId = "immersiveengineering"
+    type = "required"
+    versionRange = "${immersiveengineering_version_range}"
+    ordering = "NONE"
+    side = "BOTH"

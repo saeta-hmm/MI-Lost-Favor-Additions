@@ -27,6 +27,7 @@ import dev.saeta.milf.blocks.pot_bellows.PotBellowsBlockEntity;
 import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlockEntity;
 import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlockEntity;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
+import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -169,6 +170,10 @@ public class MILFBlockEntities {
 
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<RoastingContraptionBlockEntity>> ROASTING_CONTRAPTION = BLOCK_ENTITIES.register(
             "roasting_contraption", () -> BlockEntityType.Builder.of(RoastingContraptionBlockEntity::new, MILFBlocks.ROASTING_CONTRAPTION.get()).build(null)
+    );
+
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<ImprovedWorkbenchBlockEntity>> IMPROVED_WORKBENCH = BLOCK_ENTITIES.register(
+            "improved_workbench", () -> BlockEntityType.Builder.of(ImprovedWorkbenchBlockEntity::new, MILFBlocks.IMPROVED_WORKBENCH.get()).build(null)
     );
 
     public static void register(IEventBus eventBus){

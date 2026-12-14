@@ -38,6 +38,7 @@ import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlock;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlock;
 import dev.saeta.milf.blocks.small_pot.UnfiredSmallPotBlock;
 import dev.saeta.milf.blocks.stone_pole.StonePoleBlock;
+import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlock;
 import dev.saeta.milf.items.ClayBucketItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -116,6 +117,15 @@ public class MILFBlocks {
                     .forceSolidOn()
             )
     );
+
+    public static final DeferredBlock<ImprovedWorkbenchBlock> IMPROVED_WORKBENCH = registerBlock("improved_workbench",
+            () -> new ImprovedWorkbenchBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.WOOD)
+                    .strength(1F,0.8f)
+                    .forceSolidOn()
+            )
+    );
+
 
     public static final DeferredBlock<FirePitBlock> FIRE_PIT = registerBlock("fire_pit",
             () -> new FirePitBlock(BlockBehaviour.Properties.of()

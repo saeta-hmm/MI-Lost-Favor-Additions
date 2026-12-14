@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -98,6 +99,18 @@ public class CommonUtil {
         }
 
         return new ItemsCheckResult(isEnough, missingItems);
+    }
+
+    public static void removeSizedIngredients(Player player, List<SizedIngredient> toRemove){
+        if(player.isCreative()) return;
+
+        for(SizedIngredient ingredient : toRemove){
+            player.getInventory().clearOrCountMatchingItems(
+                    ingredient::test,
+                    ingredient.count(),
+                    player.inventoryMenu.getCraftSlots()
+            );
+        }
     }
 
     public static BlockPos[] getConnectedBlocks(Level level, BlockPos pos, int maxBlocks){

@@ -120,7 +120,7 @@ public class GenericNumberTextWidget {
             poseStack.translate(drawX, y, 0);
 
             int u = 1 + index * 4;
-            guiGraphics.blitSprite(NUMBERS_SPRITE, 45, 7, u, 1, x, 0, 3, 5);
+            guiGraphics.blitSprite(NUMBERS_SPRITE, 45, 7, u, 1, 0, 0, 3, 5);
             drawX += (c == '.') ? 3 : 4;
 
             poseStack.popPose();

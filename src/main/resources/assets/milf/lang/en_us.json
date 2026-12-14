@@ -139,7 +139,7 @@
   "block.milf.everburning_roots_vine_block" : "Everburning Vines Block",
 
   "block.milf.redacted_block" : "████████ Block",
-
+  "block.milf.improved_workbench" : "Improved Workbench",
 
   "block.milf.chiseled" : "Chiseled %s",
   "block.milf.molded" : "Molded %s",
@@ -158,6 +158,7 @@
   "milf.recall_concoction.new_pos" : "New recall position saved!",
 
 
+  "milf.improved_workbench.ui.search": "search",
 
   "emi.category.milf.clay_crucible":  "Clay Crucible",
   "emi.category.milf.clay_crucible.seconds_tooltip":  "%s Seconds",

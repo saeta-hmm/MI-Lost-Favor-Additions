@@ -33,6 +33,8 @@ public class MILFC2SPackets {
 
         registrar.playToServer(StoneNoseUsePayload.TYPE, StoneNoseUsePayload.CODEC, StoneNoseUsePayload.getPayloadHandler());
 
+        registrar.playToServer(ImprovedWorkbenchCraftPayload.TYPE, ImprovedWorkbenchCraftPayload.CODEC, ImprovedWorkbenchCraftPayload.getPayloadHandler());
+
     }
 
 }

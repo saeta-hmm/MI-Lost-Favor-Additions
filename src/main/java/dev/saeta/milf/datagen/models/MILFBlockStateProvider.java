@@ -10,6 +10,7 @@ import dev.saeta.milf.blocks.clay_molds.medium.mold_base.AbstractMoldBaseBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.mold_base.fired.AbstractFiredMoldBaseBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.mold_base.unfired.UnfiredMoldBaseBlock;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlock;
+import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlock;
 import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
@@ -83,7 +84,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
 
         horizontalBlock(MILFBlocks.KISUNY_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/kisuny_plush")));
         horizontalBlock(MILFBlocks.SAETA_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/saeta_plush")));
-        //horizontalBlock(MILFBlocks.BRAZEN_BULL.get(), models().getExistingFile(MILostFavor.locate("block/brazen_bull")));
+        horizontalBlock(MILFBlocks.IMPROVED_WORKBENCH.get(), models().getExistingFile(MILostFavor.locate("block/improved_workbench")));
 
         simpleBlockWithItem(MILFBlocks.BURNING_COAL.get(),
                 models().withExistingParent(MILFBlocks.BURNING_COAL.getId().getPath(), mcLoc("block/cube_all"))
