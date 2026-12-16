@@ -24,12 +24,14 @@ import dev.saeta.milf.blocks.clay_molds.small.fire_pit.FirePitPlateBlock;
 import dev.saeta.milf.blocks.clay_molds.small.fired.ClayMoldBlock;
 import dev.saeta.milf.blocks.clay_molds.small.fired.ClayPlateBlock;
 import dev.saeta.milf.blocks.clay_molds.small.unfired.UnfiredClayPlateBlock;
+import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlock;
 import dev.saeta.milf.blocks.everburning.EverburningRootsBlock;
 import dev.saeta.milf.blocks.everburning.EverburningRootsVineMultifaceBlock;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlock;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlockItem;
 import dev.saeta.milf.blocks.kiln.fired.KilnBlock;
 import dev.saeta.milf.blocks.kiln.unfired.UnfiredKilnBlock;
+import dev.saeta.milf.blocks.plushies.KisuPlushieBlock;
 import dev.saeta.milf.blocks.plushies.PlushieBlock;
 import dev.saeta.milf.blocks.pot_bellows.PotBellowsBlock;
 import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlock;
@@ -102,11 +104,11 @@ public class MILFBlocks {
     ));
 
     public static final DeferredBlock<PlushieBlock> SAETA_PLUSH = registerBlock("saeta_plush",
-            () -> new PlushieBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL)),
+            () -> new PlushieBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL).strength(0.6F,0.8f)),
             (block) -> new BlockItem(block.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
     );
     public static final DeferredBlock<PlushieBlock> KISUNY_PLUSH = registerBlock("kisuny_plush",
-            () -> new PlushieBlock(BlockBehaviour.Properties.of().sound(SoundType.WOOL)),
+            () -> new KisuPlushieBlock(BlockBehaviour.Properties.of().sound(SoundType.NETHER_WART).strength(0.6F,0.8f)),
             (block) -> new BlockItem(block.get(), new Item.Properties().stacksTo(1).rarity(Rarity.EPIC))
     );
 
@@ -123,6 +125,14 @@ public class MILFBlocks {
                     .sound(SoundType.WOOD)
                     .strength(1F,0.8f)
                     .forceSolidOn()
+            )
+    );
+
+    public static final DeferredBlock<CraftingPlatformBlock> CRAFTING_PLATFORM = registerBlock("crafting_platform",
+            () -> new CraftingPlatformBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.WOOD)
+                    .strength(0.7F,0.8f)
+                    .noOcclusion()
             )
     );
 

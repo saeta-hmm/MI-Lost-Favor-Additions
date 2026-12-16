@@ -35,6 +35,10 @@ public class MILFC2SPackets {
 
         registrar.playToServer(ImprovedWorkbenchCraftPayload.TYPE, ImprovedWorkbenchCraftPayload.CODEC, ImprovedWorkbenchCraftPayload.getPayloadHandler());
 
+        registrar.playToServer(SetCraftingPlatformItemPayload.TYPE, SetCraftingPlatformItemPayload.CODEC, SetCraftingPlatformItemPayload.getPayloadHandler());
+
+        registrar.playToServer(FillCraftingPlatformPayload.TYPE, FillCraftingPlatformPayload.CODEC, FillCraftingPlatformPayload.getPayloadHandler());
+
     }
 
 }

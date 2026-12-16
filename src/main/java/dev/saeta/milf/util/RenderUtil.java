@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -24,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import org.joml.Vector4f;
 
 public class RenderUtil {
@@ -398,6 +400,75 @@ public class RenderUtil {
 
         return new Vec3(screenX, screenY, 0);
 
+    }
+
+    public static Vec3 projectScreenToWorld(Vec3 screenPos){
+        Minecraft minecraft = Minecraft.getInstance();
+        GameRenderer gameRenderer = minecraft.gameRenderer;
+        Window window = minecraft.getWindow();
+        float partialTick = minecraft.getTimer().getGameTimeDeltaPartialTick(true);
+        Camera camera = gameRenderer.getMainCamera();
+        PoseStack poseStack = new PoseStack();
+
+        gameRenderer.bobHurt(poseStack, partialTick);
+        if(minecraft.options.bobView().get()) {
+            gameRenderer.bobView(poseStack, partialTick);
+        }
+
+        Matrix4f modelViewMatrix = poseStack.last().pose();
+
+        modelViewMatrix.rotate(camera.rotation().conjugate(new Quaternionf()));
+        modelViewMatrix.translate(
+                (float) -camera.getPosition().x,
+                (float) -camera.getPosition().y,
+                (float) -camera.getPosition().z
+        );
+
+        Matrix4f projectionMatrix = gameRenderer.getProjectionMatrix(
+                gameRenderer.getFov(camera, partialTick, true)
+        );
+
+        float ndcX = (float) ((screenPos.x / window.getGuiScaledWidth()) * 2 - 1f );
+        float ndcY = (float) (1f - (screenPos.y / window.getGuiScaledHeight()) * 2 );
+
+        Vector4f rayNdc = new Vector4f(ndcX, ndcY, (float) -1, 1f);
+
+        Matrix4f viewProjectionMatrix = new Matrix4f(projectionMatrix).mul(modelViewMatrix);
+        Matrix4f inverseViewProjection = new Matrix4f(viewProjectionMatrix).invert();
+
+        rayNdc.mul(inverseViewProjection);
+
+        Vector3f worldPoint = new Vector3f(
+                rayNdc.x / rayNdc.w,
+                rayNdc.y / rayNdc.w,
+                rayNdc.z / rayNdc.w
+        );
+
+        Vec3 cameraPos = camera.getPosition();
+
+        Vector3f direction = new Vector3f(
+                worldPoint.x - (float) cameraPos.x,
+                worldPoint.y - (float) cameraPos.y,
+                worldPoint.z - (float) cameraPos.z
+        );
+
+        direction.normalize();
+
+        return new Vec3(direction.x, direction.y, direction.z);
+    }
+
+    public static void fillHorizontalUIGradient(GuiGraphics guiGraphics, int x1, int y1, int x2, int y2, int color1, int color2, boolean fromLeftToRight){
+
+        int leftColor = fromLeftToRight ? color1 : color2;
+        int rightColor = fromLeftToRight ? color2 : color1;
+
+        Matrix4f matrix = guiGraphics.pose().last().pose();
+        VertexConsumer consumer = guiGraphics.bufferSource().getBuffer(RenderType.guiOverlay());
+
+        consumer.addVertex(matrix, (float) x1, (float) y1, 0).setColor(leftColor);
+        consumer.addVertex(matrix, (float) x1, (float) y2, 0).setColor(leftColor);
+        consumer.addVertex(matrix, (float) x2, (float) y2, 0).setColor(rightColor);
+        consumer.addVertex(matrix, (float) x2, (float) y1, 0).setColor(rightColor);
     }
 
     public static void renderHand(

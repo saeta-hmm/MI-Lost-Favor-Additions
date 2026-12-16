@@ -20,6 +20,7 @@ import dev.saeta.milf.blocks.clay_molds.small.fire_pit.FirePitPlateBlockEntity;
 import dev.saeta.milf.blocks.clay_molds.small.fired.ClayMoldBlockEntity;
 import dev.saeta.milf.blocks.clay_molds.small.fired.ClayPlateBlockEntity;
 import dev.saeta.milf.blocks.clay_molds.small.unfired.UnfiredClayPlateBlockEntity;
+import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntity;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlockEntity;
 import dev.saeta.milf.blocks.kiln.fired.KilnBlockEntity;
 import dev.saeta.milf.blocks.kiln.unfired.UnfiredKilnBlockEntity;
@@ -174,6 +175,10 @@ public class MILFBlockEntities {
 
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<ImprovedWorkbenchBlockEntity>> IMPROVED_WORKBENCH = BLOCK_ENTITIES.register(
             "improved_workbench", () -> BlockEntityType.Builder.of(ImprovedWorkbenchBlockEntity::new, MILFBlocks.IMPROVED_WORKBENCH.get()).build(null)
+    );
+
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingPlatformBlockEntity>> CRAFTING_PLATFORM = BLOCK_ENTITIES.register(
+            "crafting_platform", () -> BlockEntityType.Builder.of(CraftingPlatformBlockEntity::new, MILFBlocks.CRAFTING_PLATFORM.get()).build(null)
     );
 
     public static void register(IEventBus eventBus){

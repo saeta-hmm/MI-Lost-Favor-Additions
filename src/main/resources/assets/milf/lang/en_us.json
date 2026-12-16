@@ -140,6 +140,7 @@
 
   "block.milf.redacted_block" : "████████ Block",
   "block.milf.improved_workbench" : "Improved Workbench",
+  "block.milf.crafting_platform" : "Crafting Platform",
 
   "block.milf.chiseled" : "Chiseled %s",
   "block.milf.molded" : "Molded %s",
@@ -195,6 +196,8 @@
 
   "emi.category.milf.chisel_hit" : "Chisel Hit",
 
-  "emi.category.milf.mi_upgrader" : "MI Upgrader"
+  "emi.category.milf.mi_upgrader" : "MI Upgrader",
+
+  "emi.category.milf.crafting_platform" : "Crafting Platform"
 
 }

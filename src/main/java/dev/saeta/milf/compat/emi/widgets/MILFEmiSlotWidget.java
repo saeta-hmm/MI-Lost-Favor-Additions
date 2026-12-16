@@ -25,6 +25,13 @@ public class MILFEmiSlotWidget extends SlotWidget {
         this.slotType = slotType;
     }
 
+    public MILFEmiSlotWidget(EmiIngredient stack, int x, int y) {
+        super(stack, x, y);
+        this.slotType = EmiSlot.GENERIC;
+        this.customBackground(SLOTS_TEXTURE, slotType.getU(), slotType.getV(), slotType.getWidth(), slotType.getHeight());
+        drawBack(false);
+    }
+
     public MILFEmiSlotWidget withPointer(EmiSlotPointer pointer){
         this.pointer = pointer;
         return this;

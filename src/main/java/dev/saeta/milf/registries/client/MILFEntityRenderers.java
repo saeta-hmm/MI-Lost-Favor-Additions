@@ -12,6 +12,8 @@ import dev.saeta.milf.blocks.clay_molds.medium.mold_base.unfired.UnfiredMoldBase
 import dev.saeta.milf.blocks.clay_molds.small.fire_pit.FirePitPlateBlockEntityRenderer;
 import dev.saeta.milf.blocks.clay_molds.small.fired.ClayMoldBlockEntityRenderer;
 import dev.saeta.milf.blocks.clay_molds.small.unfired.UnfiredClayPlateBlockEntityRenderer;
+import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntity;
+import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntityRenderer;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlockEntityRenderer;
 import dev.saeta.milf.blocks.kiln.fired.KilnBlockEntityRenderer;
 import dev.saeta.milf.blocks.pot_bellows.PotBellowsBlockEntityRenderer;
@@ -61,11 +63,11 @@ public class MILFEntityRenderers {
 
         event.registerBlockEntityRenderer(MILFBlockEntities.STONE_BASIN.get(), StoneBasinBlockEntityRenderer::new);
 
-       // event.registerBlockEntityRenderer(MILFBlockEntities.CLAY_MOLD_BASE.get(), AbstractMultislotMoldBaseBlockEntityRenderer::new);
-
         event.registerBlockEntityRenderer(MILFBlockEntities.CLAY_MOLD_INGOT.get(), IngotMoldBlockEntityRenderer::new);
+
         event.registerBlockEntityRenderer(MILFBlockEntities.CLAY_MOLD_ROD.get(), RoeMoldBlockEntityRenderer::new);
 
+        event.registerBlockEntityRenderer(MILFBlockEntities.CRAFTING_PLATFORM.get(), CraftingPlatformBlockEntityRenderer::new);
 
 
         //#endregion

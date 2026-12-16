@@ -20,7 +20,10 @@ public enum EmiTexture {
     WORLD_PLACEMENT(64, 64, MILostFavor.locate("textures/gui/world_placement_emi.png")),
     CHISEL_HIT(80, 48, MILostFavor.locate("textures/gui/chisel_hit_emi.png")),
     CHISEL_HIT_BLOCK(80, 48, MILostFavor.locate("textures/gui/chisel_hit_block_emi.png")),
-    MI_UPGRADER(151, 80, MILostFavor.locate("textures/gui/mi_upgrader_emi.png"))
+    MI_UPGRADER(151, 80, MILostFavor.locate("textures/gui/mi_upgrader_emi.png")),
+    CRAFTING_PLATFORM(112, 96, MILostFavor.locate("textures/gui/crafting_platform_emi.png")),
+    CRAFTING_PLATFORM_OVERLAY(64, 80, MILostFavor.locate("textures/gui/crafting_platform_emi_overlay.png")),
+    CRAFTING_PLATFORM_GRID(72, 64, MILostFavor.locate("textures/gui/crafting_platform_emi_grid.png"))
 
     ;
 

@@ -5,11 +5,15 @@ import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipe;
 import dev.emi.emi.api.stack.EmiStack;
+import dev.emi.emi.api.widget.Bounds;
+import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreen;
+import dev.saeta.milf.compat.emi.handlers.CraftingPlatformEmiRecipeHandler;
 import dev.saeta.milf.compat.emi.items.StoneNoseEmiItem;
 import dev.saeta.milf.compat.emi.recipes.*;
 import dev.saeta.milf.recipes.anvil.AnvilTier;
 import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFItems;
+import dev.saeta.milf.registries.MILFMenuTypes;
 import dev.saeta.milf.registries.MILFRecipeTypes;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -26,6 +30,8 @@ public class MILFEmiPlugin implements EmiPlugin {
         registerCategories(registry);
         registerRecipes(registry);
         registerDataDrivenItems(registry);
+        registerExclusionAreas(registry);
+        registerRecipeHandlers(registry);
     }
 
     private void registerCategories(EmiRegistry registry){
@@ -33,6 +39,8 @@ public class MILFEmiPlugin implements EmiPlugin {
         registry.addCategory(MILFEmiRecipeCategories.PIT_FIRING);
         registry.addCategory(MILFEmiRecipeCategories.FIRE_PIT_COOKING);
         registry.addCategory(MILFEmiRecipeCategories.WORLD_PLACEMENT);
+
+        registry.addCategory(MILFEmiRecipeCategories.CRAFTING_PLATFORM);
 
 
         registry.addCategory(MILFEmiRecipeCategories.POTTERY);
@@ -87,6 +95,7 @@ public class MILFEmiPlugin implements EmiPlugin {
         registry.addWorkstation(MILFEmiRecipeCategories.STONE_BASIN, EmiStack.of(MILFBlocks.STONE_BASIN));
 
         registry.addWorkstation(MILFEmiRecipeCategories.MI_UPGRADER, EmiStack.of(MILFItems.MI_UPGRADER));
+        registry.addWorkstation(MILFEmiRecipeCategories.CRAFTING_PLATFORM, EmiStack.of(MILFBlocks.CRAFTING_PLATFORM));
 
 
     }
@@ -113,6 +122,8 @@ public class MILFEmiPlugin implements EmiPlugin {
         addAll(registry, MILFRecipeTypes.CHISEL_HIT, ChiselHitEmiRecipe::new);
         addAll(registry, MILFRecipeTypes.MI_UPGRADER, MIUpgraderEmiRecipe::new);
 
+        addAll(registry, MILFRecipeTypes.CRAFTING_PLATFORM, CraftingPlatformEmiRecipe::new);
+
         FirePitCookingEmiRecipe.parseCampfireRecipes(registry);
         KilnSmeltingEmiRecipe.parseFurnaceRecipes(registry);
 
@@ -129,6 +140,24 @@ public class MILFEmiPlugin implements EmiPlugin {
 
     private void registerDataDrivenItems(EmiRegistry registry){
         StoneNoseEmiItem.register(registry);
+    }
+
+    private void registerRecipeHandlers(EmiRegistry registry){
+        registry.addRecipeHandler(MILFMenuTypes.CRAFTING_PLATFORM, new CraftingPlatformEmiRecipeHandler());
+    }
+
+    private void registerExclusionAreas(EmiRegistry registry){
+        registry.addExclusionArea(CraftingPlatformScreen.class, ((screen, consumer) -> {
+
+            if(!screen.shouldShowRightEmiPanel()){
+                consumer.accept(new Bounds((int) (screen.width - screen.width*0.3), 0, screen.width, screen.height));
+            }
+            if(!screen.shouldShowLeftEmiPanel()){
+                consumer.accept(new Bounds(0, 0, (int) (screen.width*0.3), screen.height));
+            }
+
+        }));
+
     }
 
     public <C extends RecipeInput, T extends Recipe<C>> void addAll(EmiRegistry registry, RecipeType<T> type, Function<RecipeHolder<T>, EmiRecipe> constructor) {
