@@ -397,7 +397,7 @@ public class CraftingPlatform {
                     LevelRenderer.getLightColor(minecraft.level, BlockPos.containing(targetPlatformPos)),
                     OverlayTexture.NO_OVERLAY,
                     poseStack,
-                    renderType -> new AlphaMultiBufferSource(bufferSource, 0.35f).getBuffer(RenderType.translucent()),
+                    renderType -> new AlphaMultiBufferSource(bufferSource, 0.35f).getBuffer(renderType),
                     minecraft.level,
                     0
             );

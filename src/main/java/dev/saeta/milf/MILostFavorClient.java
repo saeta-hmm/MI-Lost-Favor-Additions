@@ -20,6 +20,7 @@ import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFMenuTypes;
 import dev.saeta.milf.registries.client.MILFEntityRenderers;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
+import dev.saeta.milf.registries.client.MILFShaders;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
@@ -91,19 +92,7 @@ public class MILostFavorClient {
 
     @SubscribeEvent
     public static void registerShaders(RegisterShadersEvent event) throws IOException {
-        event.registerShader(new ShaderInstance(
-                event.getResourceProvider(),
-                MILostFavor.locate("highlight_rendertype"),
-                DefaultVertexFormat.POSITION_TEX_COLOR),
-                shaderInstance -> HighlightRenderer.highlightShader = shaderInstance
-        );
-
-        event.registerShader(new ShaderInstance(
-                        event.getResourceProvider(),
-                        MILostFavor.locate("static_rendertype"),
-                        DefaultVertexFormat.POSITION_COLOR),
-                shaderInstance -> StaticEffectMultiBufferSource.staticShader = shaderInstance
-        );
+        MILFShaders.register(event);
     }
 
     @SubscribeEvent
