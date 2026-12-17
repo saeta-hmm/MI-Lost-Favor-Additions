@@ -100,11 +100,6 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        //ItemStack carried = menu.getCarried().isEmpty() ? currentlyCarried : menu.getCarried();
-
-//        if(carried.isEmpty()){
-//            return super.mouseClicked(mouseX, mouseY, button);
-//        }
 
         if(button == 1) return super.mouseClicked(mouseX, mouseY, button);
 
@@ -120,11 +115,11 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
         if(!Objects.equals(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()), menu.getBlockEntity())) return super.mouseClicked(mouseX, mouseY, button);
 
         if(CraftingPlatform.currentlySelectedGridPos != null) {
-            PacketDistributor.sendToServer(new SetCraftingPlatformItemPayload(blockHitResult.getBlockPos(), craftingPlatformBlockEntity.gentIndexFromGridPos(CraftingPlatform.currentlySelectedGridPos)));
+            PacketDistributor.sendToServer(new SetCraftingPlatformItemPayload(blockHitResult.getBlockPos(), craftingPlatformBlockEntity.gentIndexFromGridPos(CraftingPlatform.currentlySelectedGridPos), 0));
 
         } else {
             Vec3i gridPos = CraftingPlatform.getPlaceGridPos(blockHitResult, blockHitResult.getBlockPos());
-            PacketDistributor.sendToServer(new SetCraftingPlatformItemPayload(blockHitResult.getBlockPos(), craftingPlatformBlockEntity.gentIndexFromGridPos(gridPos)));
+            PacketDistributor.sendToServer(new SetCraftingPlatformItemPayload(blockHitResult.getBlockPos(), craftingPlatformBlockEntity.gentIndexFromGridPos(gridPos), CraftingPlatform.getLastItemRotation()));
         }
 
         return super.mouseClicked(mouseX, mouseY, button);

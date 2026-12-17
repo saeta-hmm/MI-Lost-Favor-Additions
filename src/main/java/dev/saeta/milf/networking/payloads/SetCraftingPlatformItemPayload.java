@@ -17,13 +17,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 
-public record SetCraftingPlatformItemPayload(BlockPos pos, int index) implements CustomPacketPayload {
+public record SetCraftingPlatformItemPayload(BlockPos pos, int index, float rotation) implements CustomPacketPayload {
 
     public final static Type<SetCraftingPlatformItemPayload> TYPE = new Type<>(MILostFavor.locate("set_crafting_platform_item"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SetCraftingPlatformItemPayload> CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, SetCraftingPlatformItemPayload::pos,
             ByteBufCodecs.INT, SetCraftingPlatformItemPayload::index,
+            ByteBufCodecs.FLOAT, SetCraftingPlatformItemPayload::rotation,
             SetCraftingPlatformItemPayload::new
     );
 
@@ -72,6 +73,7 @@ public record SetCraftingPlatformItemPayload(BlockPos pos, int index) implements
 
             if(craftingPlatformBlockEntity.getItem(index).isEmpty()) {
                 craftingPlatformBlockEntity.setItem(index, carried.copyWithCount(1));
+                craftingPlatformBlockEntity.setItemRotation(index, payload.rotation);
 
                 SoundEvent soundEvent = SoundEvents.CHISELED_BOOKSHELF_PICKUP;
 

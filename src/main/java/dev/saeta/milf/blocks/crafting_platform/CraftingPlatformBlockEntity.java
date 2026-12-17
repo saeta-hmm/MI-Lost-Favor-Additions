@@ -7,6 +7,7 @@ import dev.saeta.milf.registries.MILFRecipeTypes;
 import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -26,6 +27,7 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,6 +52,8 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
     private Direction lastDirection = Direction.NORTH;
 
     private int toolHits = 0;
+
+    private HashMap<Integer, Float> indexToItemRotationMap = new HashMap<>();
 
     public CraftingPlatformBlockEntity(BlockPos pos, BlockState blockState) {
         super(MILFBlockEntities.CRAFTING_PLATFORM.get(), pos, blockState);
@@ -268,6 +272,22 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         return currentOutput;
     }
 
+    public void setItemRotation(int index, float rotation){
+        indexToItemRotationMap.put(index, rotation);
+        setChanged();
+    }
+
+    public Float getItemRotation(int index) {
+        return indexToItemRotationMap.get(index);
+    }
+
+    public void setItemRotationsFromDirection(Direction direction){
+        for (int i = 0; i < 27; i++) {
+            indexToItemRotationMap.put(i, direction.toYRot() * Mth.DEG_TO_RAD);
+        }
+        setChanged();
+    }
+
     @Override
     public boolean canOpen(Player player) {
         return currentOutput.isEmpty();
@@ -302,7 +322,7 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        ContainerHelper.saveAllItems(tag, craftingGrid, true, registries);
+        saveAllItems(tag, craftingGrid, true, registries);
 
         if(!currentOutput.isEmpty()){
             tag.put("currentOutputItem",currentOutput.save(registries));
@@ -310,17 +330,57 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
 
     }
 
+    //same as ContainerHelper.saveAllItems
+    private CompoundTag saveAllItems(CompoundTag tag, NonNullList<ItemStack> items, boolean alwaysPutTag, HolderLookup.Provider levelRegistry) {
+        ListTag listtag = new ListTag();
+
+        for (int i = 0; i < items.size(); i++) {
+            ItemStack itemstack = items.get(i);
+            if (!itemstack.isEmpty()) {
+                CompoundTag compoundtag = new CompoundTag();
+                compoundtag.putByte("Slot", (byte)i);
+                if(indexToItemRotationMap.containsKey(i)){
+                    compoundtag.putFloat("Rotation", indexToItemRotationMap.get(i));
+                }
+                listtag.add(itemstack.save(levelRegistry, compoundtag));
+            }
+        }
+
+        if (!listtag.isEmpty() || alwaysPutTag) {
+            tag.put("Items", listtag);
+        }
+
+        return tag;
+    }
+
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         craftingGrid.clear();
-        ContainerHelper.loadAllItems(tag, craftingGrid, registries);
+        loadAllItems(tag, craftingGrid, registries);
         computeSlotsMask();
 
         if(tag.contains("currentOutputItem")){
             currentOutput = ItemStack.parseOptional(registries, tag.getCompound("currentOutputItem"));
         } else {
             currentOutput = ItemStack.EMPTY;
+        }
+    }
+
+    //same as ContainerHelper.loadAllItems
+    public void loadAllItems(CompoundTag tag, NonNullList<ItemStack> items, HolderLookup.Provider levelRegistry) {
+        ListTag listtag = tag.getList("Items", 10);
+
+        for (int i = 0; i < listtag.size(); i++) {
+            CompoundTag compoundtag = listtag.getCompound(i);
+            int j = compoundtag.getByte("Slot") & 255;
+            if (j >= 0 && j < items.size()) {
+                items.set(j, ItemStack.parse(levelRegistry, compoundtag).orElse(ItemStack.EMPTY));
+                if(compoundtag.contains("Rotation")){
+                    indexToItemRotationMap.put(j,  compoundtag.getFloat("Rotation"));
+                }
+            }
+
         }
     }
 
@@ -343,4 +403,6 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
+
+
 }

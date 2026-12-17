@@ -66,6 +66,8 @@ public class CraftingPlatform {
     private static float currentPitchOffset = 0;
     private static float zoomProgress  = 0;
 
+    private static float lastItemRotation = 0;
+
     private final static HashSet<ResourceLocation> LAYERS = new HashSet<>(List.of(new ResourceLocation[]{
             VanillaGuiLayers.HOTBAR, VanillaGuiLayers.PLAYER_HEALTH, VanillaGuiLayers.FOOD_LEVEL, VanillaGuiLayers.CROSSHAIR
     }));
@@ -216,6 +218,10 @@ public class CraftingPlatform {
 
     }
 
+    public static float getLastItemRotation() {
+        return lastItemRotation;
+    }
+
     public static BlockHitResult getCurrentHitResult(){
 
 
@@ -307,7 +313,6 @@ public class CraftingPlatform {
         return new Vec3i(gridX, gridY, gridZ);
     }
 
-
     @SubscribeEvent
     public static void onRenderStage(RenderLevelStageEvent event){
         if(event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
@@ -381,11 +386,12 @@ public class CraftingPlatform {
 
             float yaw = (float) Math.atan2(-(targetPlatformPos.x - cameraPos.x), -(targetPlatformPos.z - cameraPos.z));
             if(!minecraft.getItemRenderer().getModel(carriedItem, minecraft.level, minecraft.player, 0).isGui3d()){
-                poseStack.mulPose(Axis.YP.rotation( yaw));
+                lastItemRotation = yaw;
             } else {
-                poseStack.mulPose(Axis.YP.rotation((float) (Math.round(yaw / Mth.HALF_PI) * Mth.HALF_PI + Math.PI)));
-
+                lastItemRotation = (float) (Math.round(yaw / Mth.HALF_PI) * Mth.HALF_PI + Math.PI);
             }
+
+            poseStack.mulPose(Axis.YP.rotation(lastItemRotation));
 
 
             poseStack.scale(0.32f, 0.32f, 0.32f);

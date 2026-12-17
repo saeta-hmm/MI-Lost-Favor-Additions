@@ -106,6 +106,7 @@ public record FillCraftingPlatformPayload(BlockPos pos, ResourceLocation recipeI
                         craftingPlatformBlockEntity.setItem(CraftingPlatformBlockEntity.rotateSlotIndex(slot, direction), foundStack);
                     }
                 }
+                craftingPlatformBlockEntity.setItemRotationsFromDirection(player.getDirection().getOpposite());
 
                 craftingPlatformBlockEntity.setChanged();
                 player.containerMenu.broadcastChanges();

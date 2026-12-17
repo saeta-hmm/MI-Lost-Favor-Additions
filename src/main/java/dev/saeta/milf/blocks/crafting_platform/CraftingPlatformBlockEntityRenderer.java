@@ -112,6 +112,10 @@ public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<
                     poseStack.scale(0.7f + 0.22f * sizeFloat, 0.7f + 0.22f * sizeFloat, 0.7f + 0.22f * sizeFloat);
                 }
 
+                if(blockEntity.getItemRotation(i) != null){
+                    poseStack.mulPose(Axis.YP.rotation(blockEntity.getItemRotation(i)));
+                }
+
                 itemRenderer.renderStatic(
                         stack,
                         ItemDisplayContext.NONE,
