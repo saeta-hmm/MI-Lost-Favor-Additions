@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.networking.payloads.MSSSecondOrderPayload;
+import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Camera;
@@ -220,7 +221,7 @@ public class MSSSecondOrder {
                 Minecraft minecraft = Minecraft.getInstance();
 
                 Player player = minecraft.player;
-                if (player != null && minecraft.screen == null && player.getMainHandItem().is(MILFItems.MSSSecondOrder)) {
+                if (player != null && minecraft.screen == null && player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) {
                     isPrimed = true;
                     validPosTicks = 0;
                     lastValidPos = null;
@@ -244,7 +245,7 @@ public class MSSSecondOrder {
 
             if (player == null) return;
 
-            if(!player.getMainHandItem().is(MILFItems.MSSSecondOrder)) {
+            if(!player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) {
                 isPrimed = false;
                 prepareAnimationProgress = 0;
                 currentAlpha = 0;
@@ -293,7 +294,7 @@ public class MSSSecondOrder {
 
         if(player == null) return;
 
-        if(!player.getMainHandItem().is(MILFItems.MSSSecondOrder)) {
+        if(!player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) {
             isPrimed = false;
             prepareAnimationProgress = 0;
             currentAlpha = 0;
@@ -306,16 +307,31 @@ public class MSSSecondOrder {
 
         isRenderingArms = true;
 
-        try{
-            renderHands(
-                    event.getItemStack(),
-                    event.getPoseStack(),
-                    event.getMultiBufferSource(),
-                    event.getPackedLight()
-            );
-        } finally {
-            isRenderingArms = false;
+        if(player.getMainHandItem().is(MILFItems.MS_S_SECOND_ORDER)){
+            try{
+                renderRapierHands(
+                        event.getItemStack(),
+                        event.getPoseStack(),
+                        event.getMultiBufferSource(),
+                        event.getPackedLight()
+                );
+            } finally {
+                isRenderingArms = false;
+            }
+        } else {
+            try{
+                renderItemHands(
+                        event.getItemStack(),
+                        event.getPoseStack(),
+                        event.getMultiBufferSource(),
+                        event.getPackedLight()
+                );
+            } finally {
+                isRenderingArms = false;
+            }
         }
+
+
 
 
     }
@@ -339,7 +355,7 @@ public class MSSSecondOrder {
 
     }
 
-    private static void renderHands(ItemStack stack, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight){
+    private static void renderRapierHands(ItemStack stack, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight){
 
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -412,9 +428,91 @@ public class MSSSecondOrder {
 
     }
 
+    private static void renderItemHands(ItemStack stack, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight){
+
+        Minecraft minecraft = Minecraft.getInstance();
+        LocalPlayer player = minecraft.player;
+
+        EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
+
+
+        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        ItemRenderer itemRenderer = minecraft.getItemRenderer();
+
+        poseStack.pushPose();
+
+
+        float useProgress = (float) useTicks / MAX_USE_TICKS;
+        float prevUseProgress = (float) prevUseTicks / MAX_USE_TICKS;
+
+        float interpolatedUseProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevUseProgress, useProgress);
+        float easedUseProgress = RenderUtil.EasingFunctions.easeInOutExpo(interpolatedUseProgress);
+
+        float interpolatedPrepareAnimationProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevPrepareAnimationProgress, prepareAnimationProgress);
+        float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(interpolatedPrepareAnimationProgress);
+
+
+
+        poseStack.translate(0.69 - 0.2 * easedPrepareAnimationProgress, -0.5+ 0.31 * easedPrepareAnimationProgress, 0.9 + (-0.18-0.9)* easedPrepareAnimationProgress);
+
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-65* easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.XP.rotationDegrees(-180 + 60 * easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.YP.rotationDegrees(112 * easedPrepareAnimationProgress));
+
+
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-69 * easedUseProgress));
+        poseStack.mulPose(Axis.YP.rotationDegrees(-18 * easedUseProgress));
+        poseStack.mulPose(Axis.XP.rotationDegrees(12 * easedUseProgress));
+
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-69 * RenderUtil.mapProgressTo010(easedUseProgress)));
+
+
+        poseStack.translate(easedUseProgress * -0.17, easedUseProgress * 0.14, easedUseProgress * 0.54);
+
+        PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
+
+        RenderUtil.renderHand(
+                playerRenderer,
+                poseStack,
+                multiBufferSource,
+                packedLight,
+                player,
+                model.rightArm,
+                model.rightSleeve
+        );
+
+
+        poseStack.mulPose(Axis.YP.rotationDegrees(-90));
+
+        poseStack.translate(0.20, 1, 0.33);
+
+        poseStack.mulPose(Axis.ZP.rotationDegrees(130));
+
+        poseStack.scale(1.5f, 1.5f, 1.5f);
+
+        itemRenderer.renderStatic(
+                stack,
+                ItemDisplayContext.GROUND,
+                packedLight,
+                109,
+                poseStack,
+                multiBufferSource,
+                player.level(),
+                0
+        );
+
+        poseStack.popPose();
+
+    }
+
     private static void updateTpDestination() {
         Minecraft minecraft = Minecraft.getInstance();
-        Player player = minecraft.player;
+        LocalPlayer player = minecraft.player;
+
+        EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
+
+
+        if(player == null || !(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
 
         Vec3 position = getTargetPos(player, 8, 15);
         Camera camera = minecraft.gameRenderer.getMainCamera();
@@ -437,16 +535,15 @@ public class MSSSecondOrder {
         }
 
         ensureInitialized(minecraft);
+        minecraft.renderBuffers().bufferSource().endBatch();
 
         minecraft.getMainRenderTarget().bindWrite(false);
 
         staticInput.clear(Minecraft.ON_OSX);
-        minecraft.renderBuffers().bufferSource().endBatch();
         staticInput.bindWrite(false);
 
         PoseStack poseStack = new PoseStack();
 
-        var renderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(player);
         MultiBufferSource.BufferSource bufferSource = Minecraft.getInstance().renderBuffers().bufferSource();
 
         StaticEffectMultiBufferSource wrappedBufferSource = new StaticEffectMultiBufferSource(bufferSource, currentAlpha);
@@ -459,7 +556,7 @@ public class MSSSecondOrder {
         poseStack.translate(- cameraPos.x, - cameraPos.y, - cameraPos.z);
 
         if(minecraft.options.getCameraType() != CameraType.FIRST_PERSON) {
-            renderer.render(
+            playerRenderer.render(
                     player,
                     rotation,
                     Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false),
@@ -471,9 +568,7 @@ public class MSSSecondOrder {
 
         poseStack.translate( position.x, position.y, position.z);
 
-
-
-        renderer.render(
+        playerRenderer.render(
                 player,
                 rotation,
                 Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false),

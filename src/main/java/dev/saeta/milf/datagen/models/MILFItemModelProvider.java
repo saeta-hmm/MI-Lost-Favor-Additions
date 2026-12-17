@@ -82,6 +82,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFBlocks.CLAY_PLATE.get().asItem());
         basicItem(MILFBlocks.ROASTING_CONTRAPTION.get().asItem());
         basicItem(MILFBlocks.UNFIRED_SMALL_POT.get().asItem());
+        basicItem(MILFItems.REALITY_DESTABILIZER.get());
 
 
         withExistingParent(MILFBlocks.UNFIRED_CLAY_CRUCIBLE.getId().toString(), mcLoc("item/generated")).texture("layer0", MILostFavor.locate("item/unfired_clay_bucket"));
@@ -94,7 +95,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
 
         handheldItem(MILFItems.STONE_HAMMER.get());
         handheldItem(MILFItems.FLINT_CHISEL.get());
-        handheldItem(MILFItems.MSSSecondOrder.get());
+        handheldItem(MILFItems.MS_S_SECOND_ORDER.get());
 
         simpleBlockItemModel(MILFBlocks.UNFIRED_BIG_POT);
         simpleBlockItemModel(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF);

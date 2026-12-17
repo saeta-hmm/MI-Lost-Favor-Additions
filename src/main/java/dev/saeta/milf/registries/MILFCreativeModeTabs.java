@@ -142,7 +142,8 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.RECALL_CONCOCTION);
                         output.accept(MILFItems.GRECALL_CONCOCTION_T1);
                         output.accept(MILFItems.GRECALL_CONCOCTION_T2);
-                        output.accept(MILFItems.MSSSecondOrder);
+                        output.accept(MILFItems.MS_S_SECOND_ORDER);
+                        output.accept(MILFItems.REALITY_DESTABILIZER);
 
 
                         output.accept(MILFBlocks.SAETA_PLUSH);

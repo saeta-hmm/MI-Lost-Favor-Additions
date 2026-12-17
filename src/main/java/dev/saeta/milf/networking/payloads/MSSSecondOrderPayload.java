@@ -2,6 +2,7 @@ package dev.saeta.milf.networking.payloads;
 
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.networking.CommonCodecs;
+import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFSounds;
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
@@ -37,7 +39,7 @@ public record MSSSecondOrderPayload(Vec3 pos) implements CustomPacketPayload {
             ServerLevel level = (ServerLevel) player.level();
 
 
-            if(!player.getMainHandItem().is(MILFItems.MSSSecondOrder)) return;
+            if(!player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) return;
 
             ItemStack itemStack = player.getMainHandItem();
 
@@ -50,6 +52,7 @@ public record MSSSecondOrderPayload(Vec3 pos) implements CustomPacketPayload {
             player.teleportTo(level, tpPos.x, tpPos.y, tpPos.z, player.getYRot(), player.getXRot());
 
             player.getCooldowns().addCooldown(itemStack.getItem(), 15);
+            itemStack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 
             level.playSound(null, BlockPos.containing(tpPos), MILFSounds.STATIC, SoundSource.MASTER);
 
