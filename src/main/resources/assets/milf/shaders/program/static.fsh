@@ -5,8 +5,6 @@ uniform vec2 ScreenSize;
 uniform float Time;
 
 in vec2 texCoord;
-in vec2 sampleStep;
-in vec2 ScreenPosition;
 
 out vec4 fragColor;
 
