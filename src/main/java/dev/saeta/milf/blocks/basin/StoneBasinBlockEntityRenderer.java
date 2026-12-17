@@ -8,6 +8,7 @@ import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -16,6 +17,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.NeoForgeRenderTypes;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
@@ -40,11 +42,7 @@ public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneB
     public void render(StoneBasinBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         FluidTank fluidTank = blockEntity.getFluidTank();
 
-
-
         ItemStackHandler itemHandler = blockEntity.getItemHandler();
-
-        boolean hasItems = false;
 
         for (int i = 0; i < itemHandler.getSlots(); i++) {
             ItemStack stack = itemHandler.getStackInSlot(i);
@@ -52,23 +50,10 @@ public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneB
             if(!stack.isEmpty()) {
                 int seed = stack.getOrDefault(MILFDataComponents.RANDOM_SEED, 109);
                 renderSingleItem(stack, i, seed, partialTick, poseStack, packedLight, packedOverlay, bufferSource, blockEntity);
-                hasItems = true;
             }
         }
 
-
-        //this gal has no idea what she's talking about \/, this definitely positively absolutely DOES lead to severe performance losses (┬┬﹏┬┬)
-//        //surely this will not lead to severe performance losses for sure sure ( ⓛ ω ⓛ *)
-//        if(hasItems && bufferSource instanceof MultiBufferSource.BufferSource bSource) {
-//            bSource.endBatch();
-//        }
-
         if(!fluidTank.isEmpty()){
-
-            //Ugh, I'm too tired to figure this out so I don't care
-            if(hasItems&& bufferSource instanceof MultiBufferSource.BufferSource bSource) {
-                    bSource.endBatch();
-            }
 
             FluidStack fluidStack = fluidTank.getFluid().copy();
 
@@ -82,8 +67,10 @@ public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneB
 
             int color = extensions.getTintColor(fluidStack);
 
+            color = RenderUtil.modifyAlpha(color, 0.8f);
 
-            VertexConsumer consumer = bufferSource.getBuffer(RenderType.translucent());
+
+            VertexConsumer consumer = bufferSource.getBuffer(Sheets.translucentCullBlockSheet());
             Matrix4f matrix = poseStack.last().pose();
 
             RenderUtil.renderUpFaceWithSprite(
@@ -110,46 +97,34 @@ public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneB
         if(stack.getItem() instanceof BlockItem) poseStack.scale(0.8f, 0.8f, 0.8f);
         poseStack.translate(0, 1.5 / 16 * index * 0.5, 0);
 
-        //float offset = blockEntity.getInterpolatedOffset(partialTick);
-        //speed = RenderUtil.EasingFunctions.easeInOutSine(speed);
-
         float offsetProgress = RenderUtil.EasingFunctions.easeInOutQuad(blockEntity.getInterpolatedOffset(partialTick));
 
         float stackRotation = RenderUtil.getInterpolatedProgress(15 + seed % 15) * offsetProgress;
         stackRotation = RenderUtil.EasingFunctions.easeInOutSine(stackRotation);
         stackRotation =RenderUtil.mapProgressTo010(stackRotation);
 
-        //float rotationProgress = RenderUtil.mapProgressTo010(RenderUtil.EasingFunctions.easeInQuadOutExpo(speed));
-
-        //poseStack.translate(0, 1.5 / 16 * (3 - index) * 0.25 * offsetProgress, 0);
-
 
         poseStack.mulPose(Axis.XN.rotationDegrees(90));
         poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.abs(Math.sin(seed + index * 109109) % 1) * 360)));
         poseStack.mulPose(Axis.ZP.rotationDegrees(blockEntity.getInterpolatedStirAngle(partialTick) ));
 
-        //poseStack.translate(offsetProgress*0.11, 0, 0);
         poseStack.translate(offsetProgress*0.162, 0, 0);
         poseStack.mulPose(Axis.XP.rotationDegrees(offsetProgress * 35));
-
-
 
         poseStack.mulPose(Axis.YP.rotationDegrees(stackRotation * 17));
         poseStack.mulPose(Axis.XP.rotationDegrees(stackRotation * 14));
 
 
-
-
-
-        itemRenderer.renderStatic(
+        itemRenderer.render(
                 stack,
                 ItemDisplayContext.GROUND,
+                false,
+                poseStack,
+                renderType -> bufferSource.getBuffer(Sheets.cutoutBlockSheet()),
                 packedLight,
                 packedOverlay,
-                poseStack,
-                bufferSource,
-                blockEntity.getLevel(),
-                0
+                itemRenderer.getModel(stack, blockEntity.getLevel(), null, 109)
+
         );
 
         poseStack.popPose();
