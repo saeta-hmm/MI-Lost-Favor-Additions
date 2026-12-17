@@ -4,8 +4,6 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.blocks.pot_bellows.PotBellowsBlockEntity;
-import dev.saeta.milf.client.render_stuff.AlphaMultiBufferSource;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.model.geom.ModelPart;

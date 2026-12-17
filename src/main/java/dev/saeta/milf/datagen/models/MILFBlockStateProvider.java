@@ -10,7 +10,6 @@ import dev.saeta.milf.blocks.clay_molds.medium.mold_base.AbstractMoldBaseBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.mold_base.fired.AbstractFiredMoldBaseBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.mold_base.unfired.UnfiredMoldBaseBlock;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlock;
-import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlock;
 import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;

@@ -1,9 +1,6 @@
 package dev.saeta.milf.compat.emi.widgets;
 
 import dev.emi.emi.api.stack.EmiIngredient;
-import dev.emi.emi.api.widget.Bounds;
-import dev.emi.emi.api.widget.TextureWidget;
-import dev.emi.emi.api.widget.Widget;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 

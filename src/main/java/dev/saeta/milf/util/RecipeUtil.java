@@ -1,6 +1,5 @@
 package dev.saeta.milf.util;
 
-import blusunrize.immersiveengineering.api.crafting.IngredientWithSize;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;

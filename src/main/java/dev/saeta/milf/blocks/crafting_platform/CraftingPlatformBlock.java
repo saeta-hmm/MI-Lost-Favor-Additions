@@ -1,29 +1,17 @@
 package dev.saeta.milf.blocks.crafting_platform;
 
-import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.MapCodec;
-import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlock;
-import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlockEntity;
-import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlock;
-import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlockEntity;
 import dev.saeta.milf.registries.MILFBlockEntities;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -35,7 +23,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
-import java.util.function.Function;
 
 public class CraftingPlatformBlock extends BaseEntityBlock {
 
