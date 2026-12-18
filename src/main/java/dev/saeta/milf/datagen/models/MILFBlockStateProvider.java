@@ -74,6 +74,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
 
         simpleBlock(MILFBlocks.REDACTED_BLOCK.get(), models().getExistingFile(MILostFavor.locate("block/redacted_block")));
         simpleBlock(MILFBlocks.CRAFTING_PLATFORM.get(), models().getExistingFile(MILostFavor.locate("block/crafting_platform")));
+        simpleBlock(MILFBlocks.CHOPPING_BLOCK.get(), models().getExistingFile(MILostFavor.locate("block/chopping_block")));
 
         horizontalBlock(MILFBlocks.BRONZE_ANVIL.get(), models().getExistingFile(MILostFavor.locate("block/bronze_anvil")));
         horizontalBlock(MILFBlocks.STONE_ANVIL.get(), models().getExistingFile(MILostFavor.locate("block/stone_anvil")));

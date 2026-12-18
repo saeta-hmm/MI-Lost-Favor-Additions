@@ -109,6 +109,7 @@ public class MILFCreativeModeTabs {
 
                         output.accept(MILFBlocks.KILN);
                         output.accept(MILFBlocks.CRAFTING_PLATFORM);
+                        output.accept(MILFBlocks.CHOPPING_BLOCK);
 
                         output.accept(MILFBlocks.UNFIRED_BLOOMERY_BASE);
                         output.accept(MILFBlocks.BLOOMERY_BASE);

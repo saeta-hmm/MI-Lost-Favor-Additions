@@ -39,6 +39,10 @@ public class MILFC2SPackets {
 
         registrar.playToServer(FillCraftingPlatformPayload.TYPE, FillCraftingPlatformPayload.CODEC, FillCraftingPlatformPayload.getPayloadHandler());
 
+        registrar.playToServer(ChoppingBlockHitPayload.TYPE, ChoppingBlockHitPayload.CODEC, ChoppingBlockHitPayload.getPayloadHandler());
+
+        registrar.playToServer(ChoppingBlockRefillPayload.TYPE, ChoppingBlockRefillPayload.CODEC, ChoppingBlockRefillPayload.getPayloadHandler());
+
     }
 
 }

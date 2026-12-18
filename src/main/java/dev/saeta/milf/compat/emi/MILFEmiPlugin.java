@@ -11,6 +11,7 @@ import dev.saeta.milf.compat.emi.handlers.CraftingPlatformEmiRecipeHandler;
 import dev.saeta.milf.compat.emi.items.StoneNoseEmiItem;
 import dev.saeta.milf.compat.emi.recipes.*;
 import dev.saeta.milf.recipes.anvil.AnvilTier;
+import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFMenuTypes;
@@ -41,7 +42,7 @@ public class MILFEmiPlugin implements EmiPlugin {
         registry.addCategory(MILFEmiRecipeCategories.WORLD_PLACEMENT);
 
         registry.addCategory(MILFEmiRecipeCategories.CRAFTING_PLATFORM);
-
+        registry.addCategory(MILFEmiRecipeCategories.CHOPPING_BLOCK);
 
         registry.addCategory(MILFEmiRecipeCategories.POTTERY);
         registry.addCategory(MILFEmiRecipeCategories.CHISEL);
@@ -96,6 +97,7 @@ public class MILFEmiPlugin implements EmiPlugin {
 
         registry.addWorkstation(MILFEmiRecipeCategories.MI_UPGRADER, EmiStack.of(MILFItems.MI_UPGRADER));
         registry.addWorkstation(MILFEmiRecipeCategories.CRAFTING_PLATFORM, EmiStack.of(MILFBlocks.CRAFTING_PLATFORM));
+        registry.addWorkstation(MILFEmiRecipeCategories.CHOPPING_BLOCK, EmiStack.of(MILFBlocks.CHOPPING_BLOCK));
 
 
     }
@@ -123,6 +125,7 @@ public class MILFEmiPlugin implements EmiPlugin {
         addAll(registry, MILFRecipeTypes.MI_UPGRADER, MIUpgraderEmiRecipe::new);
 
         addAll(registry, MILFRecipeTypes.CRAFTING_PLATFORM, CraftingPlatformEmiRecipe::new);
+        addAll(registry, MILFRecipeTypes.CHOPPING_BLOCK, ChoppingBlockEmiRecipe::new);
 
         FirePitCookingEmiRecipe.parseCampfireRecipes(registry);
         KilnSmeltingEmiRecipe.parseFurnaceRecipes(registry);

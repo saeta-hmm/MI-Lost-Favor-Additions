@@ -31,6 +31,7 @@ public class MILFEmiRecipeCategories {
     public static final EmiRecipeCategory CHISEL_HIT = new MILFCategory(MILostFavor.locate("chisel_hit"), EmiStack.of(MILFItems.FLINT_CHISEL));
     public static final EmiRecipeCategory MI_UPGRADER = new MILFCategory(MILostFavor.locate("mi_upgrader"), EmiStack.of(MILFItems.MI_UPGRADER));
     public static final EmiRecipeCategory CRAFTING_PLATFORM = new MILFCategory(MILostFavor.locate("crafting_platform"), EmiStack.of(MILFBlocks.CRAFTING_PLATFORM));
+    public static final EmiRecipeCategory CHOPPING_BLOCK = new MILFCategory(MILostFavor.locate("chopping_block"), EmiStack.of(MILFBlocks.CHOPPING_BLOCK));
 
     private static class MILFCategory extends EmiRecipeCategory {
 

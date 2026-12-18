@@ -4,6 +4,7 @@ import dev.saeta.milf.blocks.anvils.bronze_anvil.BronzeAnvilBlockEntityRenderer;
 import dev.saeta.milf.blocks.anvils.stone_anvil.StoneAnvilBlockEntityRenderer;
 import dev.saeta.milf.blocks.basin.StoneBasinBlockEntityRenderer;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlockEntityRenderer;
+import dev.saeta.milf.blocks.chopping_block.ChoppingBlockBlockEntityRenderer;
 import dev.saeta.milf.blocks.clay_crucible.ClayCrucibleBlockEntityRenderer;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.fired.AnvilMoldBlockEntityRenderer;
 import dev.saeta.milf.blocks.clay_molds.medium.mold_base.fired.ingot.IngotMoldBlockEntityRenderer;
@@ -68,6 +69,7 @@ public class MILFEntityRenderers {
 
         event.registerBlockEntityRenderer(MILFBlockEntities.CRAFTING_PLATFORM.get(), CraftingPlatformBlockEntityRenderer::new);
 
+        event.registerBlockEntityRenderer(MILFBlockEntities.CHOPPING_BLOCK.get(), ChoppingBlockBlockEntityRenderer::new);
 
         //#endregion
 

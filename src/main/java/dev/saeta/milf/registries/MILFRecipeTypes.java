@@ -5,6 +5,7 @@ import dev.saeta.milf.recipes.anvil.AnvilRecipe;
 import dev.saeta.milf.recipes.basin.StoneBasinRecipe;
 import dev.saeta.milf.recipes.bloomery.BloomeryRecipe;
 import dev.saeta.milf.recipes.casting.CastingRecipe;
+import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleKilnRecipe;
 import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleRecipe;
 import dev.saeta.milf.recipes.crafting_platform.CraftingPlatformRecipe;
@@ -57,6 +58,8 @@ public class MILFRecipeTypes {
     public static final RecipeType<MIUpgraderRecipe> MI_UPGRADER = register("mi_upgrader");
 
     public static final RecipeType<CraftingPlatformRecipe> CRAFTING_PLATFORM = register("crafting_platform");
+
+    public static final RecipeType<ChoppingBlockRecipe> CHOPPING_BLOCK = register("chopping_block");
 
     private static <T extends Recipe<?>> RecipeType<T> register(String id) {
         RecipeType<T> type = new RecipeType<>() {

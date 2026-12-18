@@ -23,7 +23,8 @@ public enum EmiTexture {
     MI_UPGRADER(151, 80, MILostFavor.locate("textures/gui/mi_upgrader_emi.png")),
     CRAFTING_PLATFORM(112, 96, MILostFavor.locate("textures/gui/crafting_platform_emi.png")),
     CRAFTING_PLATFORM_OVERLAY(64, 80, MILostFavor.locate("textures/gui/crafting_platform_emi_overlay.png")),
-    CRAFTING_PLATFORM_GRID(72, 64, MILostFavor.locate("textures/gui/crafting_platform_emi_grid.png"))
+    CRAFTING_PLATFORM_GRID(72, 64, MILostFavor.locate("textures/gui/crafting_platform_emi_grid.png")),
+    CHOPPING_BLOCK(64, 80, MILostFavor.locate("textures/gui/chopping_block_emi.png"))
 
     ;
 

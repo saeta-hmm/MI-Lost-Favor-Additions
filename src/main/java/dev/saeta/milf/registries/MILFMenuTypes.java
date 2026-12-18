@@ -1,6 +1,8 @@
 package dev.saeta.milf.registries;
 
 import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.blocks.chopping_block.ChoppingBlockScreen;
+import dev.saeta.milf.blocks.chopping_block.ChoppingBlockScreenHandler;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreen;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreenHandler;
 import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchScreen;
@@ -22,6 +24,7 @@ public class MILFMenuTypes {
 
     public static MenuType<ImprovedWorkbenchScreenHandler> IMPROVED_WORKBENCH = registerExtended(MILostFavor.locate("improved_workbench"), ImprovedWorkbenchScreenHandler::new);
     public static MenuType<CraftingPlatformScreenHandler> CRAFTING_PLATFORM = registerExtended(MILostFavor.locate("crafting_platform"), CraftingPlatformScreenHandler::new);
+    public static MenuType<ChoppingBlockScreenHandler> CHOPPING_BLOCK = registerExtended(MILostFavor.locate("chopping_block"), ChoppingBlockScreenHandler::new);
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(ResourceLocation id, MenuType.MenuSupplier<T> factory) {
         MenuType<T> type = new MenuType<>(factory, FeatureFlags.VANILLA_SET);
@@ -42,6 +45,7 @@ public class MILFMenuTypes {
     public static void registerClient(RegisterMenuScreensEvent event){
         event.register(MILFMenuTypes.IMPROVED_WORKBENCH, ImprovedWorkbenchScreen::new);
         event.register(MILFMenuTypes.CRAFTING_PLATFORM, CraftingPlatformScreen::new);
+        event.register(MILFMenuTypes.CHOPPING_BLOCK, ChoppingBlockScreen::new);
 
     }
 

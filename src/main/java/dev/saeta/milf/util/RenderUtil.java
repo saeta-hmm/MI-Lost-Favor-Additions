@@ -55,6 +55,14 @@ public class RenderUtil {
         return -1f + progress * 2f;
     }
 
+    public static float mirrorProgressToNegativeValues(float interpolatedProgress, float progress){
+        if(interpolatedProgress < 0.5f){
+            return -mapProgressTo010(progress);
+        } else {
+            return mapProgressTo010(progress);
+        }
+    }
+
     public static int modifyAlpha(int color, float alphaPercent) {
         int a = (int) (((color >> 24) & 0xFF) * alphaPercent);
         int r = (color >> 16) & 0xFF;

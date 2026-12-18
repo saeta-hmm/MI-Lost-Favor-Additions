@@ -5,6 +5,7 @@ import dev.saeta.milf.recipes.anvil.AnvilRecipe;
 import dev.saeta.milf.recipes.basin.StoneBasinRecipe;
 import dev.saeta.milf.recipes.bloomery.BloomeryRecipe;
 import dev.saeta.milf.recipes.casting.CastingRecipe;
+import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleKilnRecipe;
 import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleRecipe;
 import dev.saeta.milf.recipes.crafting_platform.CraftingPlatformRecipe;
@@ -58,6 +59,8 @@ public class MILFRecipeSerializers {
     public static final RecipeSerializer<MIUpgraderRecipe> MI_UPGRADER = register("mi_upgrader", new MIUpgraderRecipe.Serializer());
 
     public static final RecipeSerializer<CraftingPlatformRecipe> CRAFTING_PLATFORM = register("crafting_platform", new CraftingPlatformRecipe.Serializer());
+
+    public static final RecipeSerializer<ChoppingBlockRecipe> CHOPPING_BLOCK = register("chopping_block", new ChoppingBlockRecipe.Serializer());
 
     private static <S extends RecipeSerializer<T>, T extends Recipe<?>> S register(String id, S serializer) {
         RECIPE_SERIALIZERS.register(id, () -> serializer);

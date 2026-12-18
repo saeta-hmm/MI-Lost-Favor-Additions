@@ -9,6 +9,7 @@ import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlock;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlockItem;
 import dev.saeta.milf.blocks.bloomery.unfired.UnfiredBloomeryBaseBlock;
 import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlock;
+import dev.saeta.milf.blocks.chopping_block.ChoppingBlockBlock;
 import dev.saeta.milf.blocks.clay_crucible.ClayCrucibleBlock;
 import dev.saeta.milf.blocks.clay_crucible.UnfiredClayCrucibleBlock;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.fired.AnvilMoldBlock;
@@ -133,6 +134,15 @@ public class MILFBlocks {
                     .sound(SoundType.WOOD)
                     .strength(0.7F,0.8f)
                     .noOcclusion()
+            )
+    );
+
+    public static final DeferredBlock<ChoppingBlockBlock> CHOPPING_BLOCK = registerBlock("chopping_block",
+            () -> new ChoppingBlockBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.WOOD)
+                    .strength(0.7F,0.8f)
+                    .noOcclusion()
+                    .forceSolidOn()
             )
     );
 

@@ -9,6 +9,7 @@ import dev.saeta.milf.blocks.big_pot.UnfiredBigPotBlockEntity;
 import dev.saeta.milf.blocks.bloomery.fired.BloomeryBaseBlockEntity;
 import dev.saeta.milf.blocks.bloomery.unfired.UnfiredBloomeryBaseBlockEntity;
 import dev.saeta.milf.blocks.brazen_bull.BrazenBullBlockEntity;
+import dev.saeta.milf.blocks.chopping_block.ChoppingBlockBlockEntity;
 import dev.saeta.milf.blocks.clay_crucible.ClayCrucibleBlockEntity;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.fired.AnvilMoldBlockEntity;
 import dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.unfired.UnfiredAnvilMoldBlockEntity;
@@ -180,6 +181,11 @@ public class MILFBlockEntities {
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingPlatformBlockEntity>> CRAFTING_PLATFORM = BLOCK_ENTITIES.register(
             "crafting_platform", () -> BlockEntityType.Builder.of(CraftingPlatformBlockEntity::new, MILFBlocks.CRAFTING_PLATFORM.get()).build(null)
     );
+
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<ChoppingBlockBlockEntity>> CHOPPING_BLOCK = BLOCK_ENTITIES.register(
+            "chopping_block", () -> BlockEntityType.Builder.of(ChoppingBlockBlockEntity::new, MILFBlocks.CHOPPING_BLOCK.get()).build(null)
+    );
+
 
     public static void register(IEventBus eventBus){
         BLOCK_ENTITIES.register(eventBus);
