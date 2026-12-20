@@ -1,6 +1,7 @@
 package dev.saeta.milf.blocks.chopping_block;
 
 import com.mojang.serialization.MapCodec;
+import dev.saeta.milf.blocks.SingleSlotContainerBlock;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlock;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntity;
 import dev.saeta.milf.registries.MILFBlockEntities;
@@ -25,7 +26,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class ChoppingBlockBlock extends BaseEntityBlock {
+public class ChoppingBlockBlock extends SingleSlotContainerBlock {
 
     public static final MapCodec<ChoppingBlockBlock> CODEC = simpleCodec(ChoppingBlockBlock::new);
 
@@ -67,58 +68,4 @@ public class ChoppingBlockBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        var blockEntity = level.getBlockEntity(pos);
-        if(blockEntity instanceof ChoppingBlockBlockEntity choppingBlockBlockEntity) {
-
-            if(player.isShiftKeyDown() && stack.isEmpty() && choppingBlockBlockEntity.tryExtract()){
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
-            }
-
-            if(choppingBlockBlockEntity.tryInsert(stack.copyWithCount(1))){
-                if(!level.isClientSide){
-                    stack.shrink(1);
-                }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
-            }
-
-            if(choppingBlockBlockEntity.tryInsert(player.getOffhandItem().copyWithCount(1))){
-                if(!level.isClientSide){
-                    player.getOffhandItem().shrink(1);
-                }
-                return ItemInteractionResult.sidedSuccess(level.isClientSide);
-            }
-
-            if (!level.isClientSide()) {
-
-
-
-                if(choppingBlockBlockEntity.canOpen(player)) {
-                    player.openMenu(choppingBlockBlockEntity, pos);
-
-                }
-            }
-
-            return ItemInteractionResult.CONSUME;
-        }
-
-
-
-        return ItemInteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-
-        if(!state.is(newState.getBlock())) {
-
-            if (level.getBlockEntity(pos) instanceof ChoppingBlockBlockEntity choppingBlockBlockEntity) {
-                Containers.dropContents(level, pos, choppingBlockBlockEntity);
-            }
-
-        }
-
-        super.onRemove(state, level, pos, newState, movedByPiston);
-    }
 }

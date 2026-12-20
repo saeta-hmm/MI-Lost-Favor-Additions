@@ -41,7 +41,9 @@ public class MILFC2SPackets {
 
         registrar.playToServer(ChoppingBlockHitPayload.TYPE, ChoppingBlockHitPayload.CODEC, ChoppingBlockHitPayload.getPayloadHandler());
 
-        registrar.playToServer(ChoppingBlockRefillPayload.TYPE, ChoppingBlockRefillPayload.CODEC, ChoppingBlockRefillPayload.getPayloadHandler());
+        registrar.playToServer(WorldInteractionBlockRefillPayload.TYPE, WorldInteractionBlockRefillPayload.CODEC, WorldInteractionBlockRefillPayload.getPayloadHandler());
+
+        registrar.playToServer(TanningRackHandleSegmentPayload.TYPE, TanningRackHandleSegmentPayload.CODEC, TanningRackHandleSegmentPayload.getPayloadHandler());
 
     }
 

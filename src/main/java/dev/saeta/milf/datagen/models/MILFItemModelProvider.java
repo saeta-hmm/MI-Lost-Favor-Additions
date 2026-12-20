@@ -57,6 +57,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFItems.STONE_ROD.get());
         basicItem(MILFItems.MI_UPGRADER.get());
         basicItem(MILFItems.MI_REPLACER.get());
+        basicItem(MILFItems.RAW_HIDE.get());
 
         basicItem(MILFItems.FIRE_STRIKER.get());
         basicItem(MILFItems.BOUND_SPIRIT.get());
@@ -97,6 +98,10 @@ public class MILFItemModelProvider extends ItemModelProvider {
         handheldItem(MILFItems.FLINT_CHISEL.get());
         handheldItem(MILFItems.MS_S_SECOND_ORDER.get());
 
+        handheldItem(MILFItems.FLINT_KNIFE.get());
+        handheldItem(MILFItems.LEAD_KNIFE.get());
+        handheldItem(MILFItems.BRONZE_KNIFE.get());
+
         simpleBlockItemModel(MILFBlocks.UNFIRED_BIG_POT);
         simpleBlockItemModel(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF);
         simpleBlockItemModel(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_FULL);
@@ -113,6 +118,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         simpleBlockItemModel(MILFBlocks.IMPROVED_WORKBENCH);
         simpleBlockItemModel(MILFBlocks.CRAFTING_PLATFORM);
         simpleBlockItemModel(MILFBlocks.CHOPPING_BLOCK);
+        simpleBlockItemModel(MILFBlocks.TANNING_RACK);
 
         moldBlockItem(MILFBlocks.CLAY_MOLD_AXE);
         moldBlockItem(MILFBlocks.CLAY_MOLD_PICKAXE);

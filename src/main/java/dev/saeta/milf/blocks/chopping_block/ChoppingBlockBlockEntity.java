@@ -1,5 +1,6 @@
 package dev.saeta.milf.blocks.chopping_block;
 
+import dev.saeta.milf.blocks.SingleSlotContainerBlockEntity;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntity;
 import dev.saeta.milf.recipes.SingleRecipeInput;
 import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
@@ -35,9 +36,8 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public class ChoppingBlockBlockEntity extends BaseContainerBlockEntity {
+public class ChoppingBlockBlockEntity extends SingleSlotContainerBlockEntity {
 
-    private NonNullList<ItemStack> item = NonNullList.withSize(1, ItemStack.EMPTY);
     private Optional<ResourceLocation> currentRecipeId = Optional.empty();
 
     private float recipeProgress = 0;
@@ -53,32 +53,17 @@ public class ChoppingBlockBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    protected NonNullList<ItemStack> getItems() {
-        return item;
-    }
-
-    @Override
-    protected void setItems(NonNullList<ItemStack> items) {
-        item =  items;
-    }
-
-    @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
         return new ChoppingBlockScreenHandler(containerId, inventory, this);
     }
 
-    @Override
-    public int getContainerSize() {
-        return 1;
-    }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        ContainerHelper.saveAllItems(tag, item, registries);
+
         currentRecipeId.ifPresent(resourceLocation -> tag.putString("currentRecipeId", resourceLocation.toString()));
         tag.putFloat("recipeProgress", recipeProgress);
-
         tag.putFloat("speedMultiplier", speedMultiplier);
 
     }
@@ -86,8 +71,7 @@ public class ChoppingBlockBlockEntity extends BaseContainerBlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        item = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag, item, registries);
+
         if(tag.contains("currentRecipeId")){
             currentRecipeId = Optional.ofNullable(ResourceLocation.tryParse(tag.getString("currentRecipeId")));
         } else {
@@ -117,24 +101,11 @@ public class ChoppingBlockBlockEntity extends BaseContainerBlockEntity {
     }
 
     @Override
-    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
-    }
-
-    @Override
     public void setChanged() {
         super.setChanged();
-        if(level != null && !level.isClientSide() && level.isLoaded(worldPosition)){
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-        }
+
         var holder = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.CHOPPING_BLOCK, new SingleRecipeInput(getItem(0)));
         currentRecipeId = holder.map(RecipeHolder::id);
-
     }
 
     @Override
@@ -165,7 +136,6 @@ public class ChoppingBlockBlockEntity extends BaseContainerBlockEntity {
     public boolean canOpen(Player player) {
         if(currentRecipeId.isEmpty()){return false;}
 
-
         var currentRecipe = level.getRecipeManager().byKey(currentRecipeId.get());
         if(currentRecipe.isEmpty())return false;
 
@@ -185,42 +155,28 @@ public class ChoppingBlockBlockEntity extends BaseContainerBlockEntity {
 
     public Optional<ResourceLocation> getCurrentRecipeId(){ return currentRecipeId; }
 
-    public boolean tryInsert(ItemStack toInsert){
-        if(item.getFirst().isEmpty() && !toInsert.isEmpty() && canPlaceItem(0, toInsert)) {
-            if(!level.isClientSide){
-                setItem(0, toInsert);
-                level.playSound(
-                        null,
-                        worldPosition,
-                        SoundEvents.BAMBOO_WOOD_PLACE,
-                        SoundSource.BLOCKS,
-                        1.2f,
-                        0.8f
-                );
-            }
-
-            return true;
-        }
-        return false;
+    @Override
+    protected void onInsert(ItemStack toInsert) {
+        level.playSound(
+                null,
+                worldPosition,
+                SoundEvents.BAMBOO_WOOD_PLACE,
+                SoundSource.BLOCKS,
+                1.2f,
+                0.8f
+        );
     }
 
-    public boolean tryExtract(){
-        if(!item.getFirst().isEmpty()){
-            if(!level.isClientSide){
-                Block.popResourceFromFace(level, worldPosition, Direction.UP, removeItem(0, 1));
-                level.playSound(
-                        null,
-                        worldPosition,
-                        SoundEvents.BAMBOO_WOOD_BREAK,
-                        SoundSource.BLOCKS,
-                        1.2f,
-                        0.8f
-                );
-            }
-
-            return true;
-        }
-        return false;
+    @Override
+    protected void onExtract(ItemStack toExtract) {
+        level.playSound(
+                null,
+                worldPosition,
+                SoundEvents.BAMBOO_WOOD_BREAK,
+                SoundSource.BLOCKS,
+                1.2f,
+                0.8f
+        );
     }
 
     public void craft(){

@@ -1,5 +1,6 @@
 package dev.saeta.milf.util;
 
+import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -11,6 +12,7 @@ import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -20,6 +22,7 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.model.data.ModelData;
@@ -85,6 +88,40 @@ public class RenderUtil {
     public static void applyItemArmTransform(PoseStack poseStack, HumanoidArm hand, float equippedProg) {
         int i = hand == HumanoidArm.RIGHT ? 1 : -1;
         poseStack.translate((float)i * 0.56F, -0.52F, -0.72F);
+    }
+
+    public static void renderGuiStack(
+            GuiGraphics guiGraphics,
+            ItemStack stackToRender,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource
+    ){
+        poseStack.pushPose();
+        poseStack.translate(0, 31, 150);
+        poseStack.scale(16, -16, 16);
+
+        BakedModel model = Minecraft.getInstance().getItemRenderer().getModel(
+                stackToRender, Minecraft.getInstance().level, Minecraft.getInstance().player, 109
+        );
+
+        if (!model.usesBlockLight()) {
+            Lighting.setupForFlatItems();
+        }
+
+        Minecraft.getInstance().getItemRenderer().renderStatic(
+                stackToRender,
+                ItemDisplayContext.GUI,
+                LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY,
+                poseStack,
+                bufferSource,
+                Minecraft.getInstance().level,
+                0
+        );
+
+        guiGraphics.flush();
+
+        poseStack.popPose();
     }
 
     public static void renderCuboidFromBlockItemStack(

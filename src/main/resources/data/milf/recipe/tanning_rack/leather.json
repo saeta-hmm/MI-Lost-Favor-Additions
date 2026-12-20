@@ -1,0 +1,14 @@
+{
+  "type" : "milf:tanning_rack",
+  "input" : {
+    "item": "milf:raw_hide",
+    "count": 1
+  },
+  "output": {
+    "id": "minecraft:leather",
+    "count": 1
+  },
+  "tool": {
+    "tag": "milf:knives"
+  }
+}

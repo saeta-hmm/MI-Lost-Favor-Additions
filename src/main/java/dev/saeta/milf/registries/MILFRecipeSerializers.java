@@ -16,6 +16,7 @@ import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
 import dev.saeta.milf.recipes.molding.ImpressionMoldingRecipe;
 import dev.saeta.milf.recipes.shaping.ChiselRecipe;
 import dev.saeta.milf.recipes.shaping.PotteryRecipe;
+import dev.saeta.milf.recipes.tanning_rack.TanningRackRecipe;
 import dev.saeta.milf.recipes.world.ChiselHitRecipe;
 import dev.saeta.milf.recipes.world.WorldPlacementRecipe;
 import net.minecraft.core.registries.Registries;
@@ -61,6 +62,8 @@ public class MILFRecipeSerializers {
     public static final RecipeSerializer<CraftingPlatformRecipe> CRAFTING_PLATFORM = register("crafting_platform", new CraftingPlatformRecipe.Serializer());
 
     public static final RecipeSerializer<ChoppingBlockRecipe> CHOPPING_BLOCK = register("chopping_block", new ChoppingBlockRecipe.Serializer());
+
+    public static final RecipeSerializer<TanningRackRecipe> TANNING_RACK = register("tanning_rack", new TanningRackRecipe.Serializer());
 
     private static <S extends RecipeSerializer<T>, T extends Recipe<?>> S register(String id, S serializer) {
         RECIPE_SERIALIZERS.register(id, () -> serializer);

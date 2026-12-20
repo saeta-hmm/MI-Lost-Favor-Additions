@@ -16,6 +16,7 @@ import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
 import dev.saeta.milf.recipes.molding.ImpressionMoldingRecipe;
 import dev.saeta.milf.recipes.shaping.ChiselRecipe;
 import dev.saeta.milf.recipes.shaping.PotteryRecipe;
+import dev.saeta.milf.recipes.tanning_rack.TanningRackRecipe;
 import dev.saeta.milf.recipes.world.ChiselHitRecipe;
 import dev.saeta.milf.recipes.world.WorldPlacementRecipe;
 import net.minecraft.core.registries.Registries;
@@ -60,6 +61,8 @@ public class MILFRecipeTypes {
     public static final RecipeType<CraftingPlatformRecipe> CRAFTING_PLATFORM = register("crafting_platform");
 
     public static final RecipeType<ChoppingBlockRecipe> CHOPPING_BLOCK = register("chopping_block");
+
+    public static final RecipeType<TanningRackRecipe> TANNING_RACK = register("tanning_rack");
 
     private static <T extends Recipe<?>> RecipeType<T> register(String id) {
         RecipeType<T> type = new RecipeType<>() {

@@ -1,6 +1,6 @@
 package dev.saeta.milf.recipes.fire_pit;
 
-import dev.saeta.milf.recipes.SingleInputSingleOutputRecipe;
+import dev.saeta.milf.recipes.SingleInputRecipe;
 import dev.saeta.milf.registries.MILFRecipeSerializers;
 import dev.saeta.milf.registries.MILFRecipeTypes;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 public record PitFiringRecipe(
         SizedIngredient input,
         ItemStack output
-) implements SingleInputSingleOutputRecipe {
+) implements SingleInputRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
@@ -23,7 +23,7 @@ public record PitFiringRecipe(
         return MILFRecipeTypes.PIT_FIRING;
     }
 
-    public static class Serializer extends SingleInputSingleOutputRecipe.Serializer<PitFiringRecipe>{
+    public static class Serializer extends SingleInputRecipe.Serializer<PitFiringRecipe>{
         public Serializer(){
             super(PitFiringRecipe::new);
         }

@@ -29,6 +29,7 @@ import dev.saeta.milf.blocks.pot_bellows.PotBellowsBlockEntity;
 import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlockEntity;
 import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlockEntity;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
+import dev.saeta.milf.blocks.tanning_rack.TanningRackBlockEntity;
 import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -186,7 +187,9 @@ public class MILFBlockEntities {
             "chopping_block", () -> BlockEntityType.Builder.of(ChoppingBlockBlockEntity::new, MILFBlocks.CHOPPING_BLOCK.get()).build(null)
     );
 
-
+    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TanningRackBlockEntity>> TANNING_RACK = BLOCK_ENTITIES.register(
+            "tanning_rack", () -> BlockEntityType.Builder.of(TanningRackBlockEntity::new, MILFBlocks.TANNING_RACK.get()).build(null)
+    );
     public static void register(IEventBus eventBus){
         BLOCK_ENTITIES.register(eventBus);
     }

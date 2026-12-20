@@ -43,6 +43,7 @@ public class MILFEmiPlugin implements EmiPlugin {
 
         registry.addCategory(MILFEmiRecipeCategories.CRAFTING_PLATFORM);
         registry.addCategory(MILFEmiRecipeCategories.CHOPPING_BLOCK);
+        registry.addCategory(MILFEmiRecipeCategories.TANNING_RACK);
 
         registry.addCategory(MILFEmiRecipeCategories.POTTERY);
         registry.addCategory(MILFEmiRecipeCategories.CHISEL);
@@ -98,6 +99,7 @@ public class MILFEmiPlugin implements EmiPlugin {
         registry.addWorkstation(MILFEmiRecipeCategories.MI_UPGRADER, EmiStack.of(MILFItems.MI_UPGRADER));
         registry.addWorkstation(MILFEmiRecipeCategories.CRAFTING_PLATFORM, EmiStack.of(MILFBlocks.CRAFTING_PLATFORM));
         registry.addWorkstation(MILFEmiRecipeCategories.CHOPPING_BLOCK, EmiStack.of(MILFBlocks.CHOPPING_BLOCK));
+        registry.addWorkstation(MILFEmiRecipeCategories.TANNING_RACK, EmiStack.of(MILFBlocks.TANNING_RACK));
 
 
     }
@@ -111,9 +113,6 @@ public class MILFEmiPlugin implements EmiPlugin {
 
         addAll(registry, MILFRecipeTypes.PIT_FIRING, PitFiringEmiRecipe::new);
 
-//        addAll(registry, MILFRecipeTypes.BRONZE_ANVIL, BronzeAnvilEmiRecipe::new);
-//        addAll(registry, MILFRecipeTypes.STONE_ANVIL, StoneAnvilEmiRecipe::new);
-
         addAll(registry, MILFRecipeTypes.BLOOMERY, BloomeryEmiRecipe::new);
         addAll(registry, MILFRecipeTypes.CHISEL, ChiselEmiRecipe::new);
         addAll(registry, MILFRecipeTypes.POTTERY, PotteryEmiRecipe::new);
@@ -126,6 +125,7 @@ public class MILFEmiPlugin implements EmiPlugin {
 
         addAll(registry, MILFRecipeTypes.CRAFTING_PLATFORM, CraftingPlatformEmiRecipe::new);
         addAll(registry, MILFRecipeTypes.CHOPPING_BLOCK, ChoppingBlockEmiRecipe::new);
+        addAll(registry, MILFRecipeTypes.TANNING_RACK, TanningRackEmiRecipe::new);
 
         FirePitCookingEmiRecipe.parseCampfireRecipes(registry);
         KilnSmeltingEmiRecipe.parseFurnaceRecipes(registry);

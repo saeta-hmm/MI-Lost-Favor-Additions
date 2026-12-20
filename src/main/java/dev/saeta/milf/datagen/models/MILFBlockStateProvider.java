@@ -82,6 +82,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
         horizontalBlock(MILFBlocks.UNFIRED_KILN.get(), models().getExistingFile(MILostFavor.locate("block/unfired_kiln")));
         horizontalBlock(MILFBlocks.POT_BELLOWS.get(), models().getExistingFile(MILostFavor.locate("block/pot_bellows")));
         horizontalBlock(MILFBlocks.ROASTING_CONTRAPTION.get(), models().getExistingFile(MILostFavor.locate("block/roasting_contraption")));
+        horizontalBlock(MILFBlocks.TANNING_RACK.get(), models().getExistingFile(MILostFavor.locate("block/tanning_rack")));
 
         horizontalBlock(MILFBlocks.KISUNY_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/kisuny_plush")));
         horizontalBlock(MILFBlocks.SAETA_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/saeta_plush")));

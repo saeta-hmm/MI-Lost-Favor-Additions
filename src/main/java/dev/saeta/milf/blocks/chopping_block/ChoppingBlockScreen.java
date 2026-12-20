@@ -1,38 +1,37 @@
 package dev.saeta.milf.blocks.chopping_block;
 
-import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.blocks.chopping_block.ChoppingBlock;
+import dev.saeta.milf.blocks.AbstractWorldInteractionScreen;
+import dev.saeta.milf.client.blocks.world_interaction.AbstractWorldInteractionScreenController;
 import dev.saeta.milf.client.render_stuff.AlphaMultiBufferSource;
+import dev.saeta.milf.networking.payloads.ChoppingBlockHitPayload;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 
-public class ChoppingBlockScreen extends AbstractContainerScreen<ChoppingBlockScreenHandler> {
+public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<ChoppingBlockScreenHandler> {
 
     private final static ResourceLocation GUI_TEXTURE = MILostFavor.locate("textures/gui/chopping_block_gui.png");
+    public final static int MAX_USE_TICKS = 10;
 
     private float barProgress = 0;
     private float prevBarProgress = 0;
 
     private int barFreezeTicks = 0;
-    private final static int MAX_BAR_FREEZE_TICKS = ChoppingBlock.MAX_USE_TICKS + 4;
+    private final static int MAX_BAR_FREEZE_TICKS = MAX_USE_TICKS + 4;
 
     private int prevRefillStackTicks = 0;
     private int refillStackTicks = 0;
-    private final static int MAX_REFILL_STACK_TICKS = ChoppingBlock.MAX_USE_TICKS * 2;
+    private final static int MAX_REFILL_STACK_TICKS = MAX_USE_TICKS * 2;
 
     private float prevCurrentRecipeProgress = 0;
     private float currentRecipeProgress = 0;
@@ -44,8 +43,21 @@ public class ChoppingBlockScreen extends AbstractContainerScreen<ChoppingBlockSc
 
     private boolean shouldResetProgress = false;
 
+    private final ChoppingBlockScreenController controller = new ChoppingBlockScreenController(this);
+
     public ChoppingBlockScreen(ChoppingBlockScreenHandler menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
+    }
+
+    @Override
+    public Vec3 getCameraTargetPos() {
+        BlockPos blockPos = getMenu().getBlockEntity().getBlockPos();
+        return blockPos.getCenter().add(0,0.5,0);
+    }
+
+    @Override
+    public AbstractWorldInteractionScreenController<?> getWorldInteractionScreenController() {
+        return controller;
     }
 
     @Override
@@ -90,21 +102,6 @@ public class ChoppingBlockScreen extends AbstractContainerScreen<ChoppingBlockSc
             if(currentRecipeProgress== 0)shouldResetProgress = false;
 
         }
-    }
-
-    @Override
-    protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
-
-    }
-
-    @Override
-    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
-
-    }
-
-    @Override
-    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-
     }
 
     @Override
@@ -154,72 +151,26 @@ public class ChoppingBlockScreen extends AbstractContainerScreen<ChoppingBlockSc
 
             float finalRefillProgress = Mth.clamp(1-refillProgress, 0.35f, 1) ;
 
-            poseStack.pushPose();
-            poseStack.translate(0, 31, 150);
-            poseStack.scale(16, -16, 16);
-
             ItemStack stackToRender = offhandItem.isEmpty() ? toChopStack : offhandItem;
 
-            BakedModel model = Minecraft.getInstance().getItemRenderer().getModel(
-                    stackToRender, Minecraft.getInstance().level, Minecraft.getInstance().player, 109
-            );
-
-            if (!model.usesBlockLight()) {
-                Lighting.setupForFlatItems();
-            }
-
-            Minecraft.getInstance().getItemRenderer().renderStatic(
+            RenderUtil.renderGuiStack(
+                    guiGraphics,
                     stackToRender,
-                    ItemDisplayContext.GUI,
-                    LightTexture.FULL_BRIGHT,
-                    OverlayTexture.NO_OVERLAY,
                     poseStack,
-                    renderType -> new AlphaMultiBufferSource(guiGraphics.bufferSource(), finalRefillProgress).getBuffer(renderType),
-                    Minecraft.getInstance().level,
-                    0
+                    renderType -> new AlphaMultiBufferSource(guiGraphics.bufferSource(), finalRefillProgress).getBuffer(renderType)
             );
-
-            guiGraphics.flush();
-
-            poseStack.popPose();
-
-            //guiGraphics.renderFakeItem((offhandItem.isEmpty() ? toChopStack : offhandItem), -8, 23);
-
-
-
 
             poseStack.popPose();
 
         } else {
             if(!toChopStack.isEmpty()){
 
-                poseStack.pushPose();
-                poseStack.translate(0, 31, 150);
-                poseStack.scale(16, -16, 16);
-
-                BakedModel model = Minecraft.getInstance().getItemRenderer().getModel(
-                        toChopStack, Minecraft.getInstance().level, Minecraft.getInstance().player, 109
-                );
-
-                if (!model.usesBlockLight()) {
-                    Lighting.setupForFlatItems();
-                }
-
-                Minecraft.getInstance().getItemRenderer().renderStatic(
+                RenderUtil.renderGuiStack(
+                        guiGraphics,
                         toChopStack,
-                        ItemDisplayContext.GUI,
-                        LightTexture.FULL_BRIGHT,
-                        OverlayTexture.NO_OVERLAY,
                         poseStack,
-                        guiGraphics.bufferSource(),
-                        Minecraft.getInstance().level,
-                        0
+                        guiGraphics.bufferSource()
                 );
-
-                guiGraphics.flush();
-
-                poseStack.popPose();
-                //guiGraphics.renderFakeItem(toChopStack, -8, 23);
             }
         }
 
@@ -290,5 +241,46 @@ public class ChoppingBlockScreen extends AbstractContainerScreen<ChoppingBlockSc
         }
     }
 
+    public class ChoppingBlockScreenController extends AbstractWorldInteractionScreenController<ChoppingBlockScreen> {
+
+        protected ChoppingBlockScreenController(ChoppingBlockScreen screen) {
+            super(screen);
+            this.maxUseTicks = MAX_USE_TICKS;
+        }
+
+
+        @Override
+        protected void onUse() {
+            useTicks = maxUseTicks;
+
+            if(getMenu().getBlockEntity().getCurrentRecipeId().isEmpty()) {
+                return;
+            }
+            onToolHit();
+
+            float hitAccuracy = getHitAccuracy();
+
+
+
+            PacketDistributor.sendToServer(new ChoppingBlockHitPayload(getMenu().getBlockEntity().getBlockPos(), hitAccuracy));
+
+            if(minecraft.player != null && !minecraft.player.getOffhandItem().isEmpty()) {
+                renderRefillStack();
+                shouldTryRefill = true;
+                shouldRenderOffhandItem = true;
+            }
+
+            if(getMenu().getBlockEntity().canNextHitCraft(hitAccuracy)){
+                shouldRenderLeftHand = true;
+            } else {
+                shouldRenderLeftHand = false;
+            }
+        }
+
+        @Override
+        protected boolean canUse() {
+            return itemPrepareAnimationProgress < 0.5;
+        }
+    }
 
 }

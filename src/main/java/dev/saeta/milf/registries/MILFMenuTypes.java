@@ -5,6 +5,8 @@ import dev.saeta.milf.blocks.chopping_block.ChoppingBlockScreen;
 import dev.saeta.milf.blocks.chopping_block.ChoppingBlockScreenHandler;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreen;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreenHandler;
+import dev.saeta.milf.blocks.tanning_rack.TanningRackScreen;
+import dev.saeta.milf.blocks.tanning_rack.TanningRackScreenHandler;
 import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchScreen;
 import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchScreenHandler;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +27,7 @@ public class MILFMenuTypes {
     public static MenuType<ImprovedWorkbenchScreenHandler> IMPROVED_WORKBENCH = registerExtended(MILostFavor.locate("improved_workbench"), ImprovedWorkbenchScreenHandler::new);
     public static MenuType<CraftingPlatformScreenHandler> CRAFTING_PLATFORM = registerExtended(MILostFavor.locate("crafting_platform"), CraftingPlatformScreenHandler::new);
     public static MenuType<ChoppingBlockScreenHandler> CHOPPING_BLOCK = registerExtended(MILostFavor.locate("chopping_block"), ChoppingBlockScreenHandler::new);
+    public static MenuType<TanningRackScreenHandler> TANNING_RACK = registerExtended(MILostFavor.locate("tanning_rack"), TanningRackScreenHandler::new);
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(ResourceLocation id, MenuType.MenuSupplier<T> factory) {
         MenuType<T> type = new MenuType<>(factory, FeatureFlags.VANILLA_SET);
@@ -46,6 +49,7 @@ public class MILFMenuTypes {
         event.register(MILFMenuTypes.IMPROVED_WORKBENCH, ImprovedWorkbenchScreen::new);
         event.register(MILFMenuTypes.CRAFTING_PLATFORM, CraftingPlatformScreen::new);
         event.register(MILFMenuTypes.CHOPPING_BLOCK, ChoppingBlockScreen::new);
+        event.register(MILFMenuTypes.TANNING_RACK, TanningRackScreen::new);
 
     }
 

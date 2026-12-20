@@ -13,7 +13,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 import java.util.function.BiFunction;
 
-public interface SingleInputSingleOutputRecipe extends Recipe<SingleRecipeInput> {
+public interface SingleInputRecipe extends Recipe<SingleRecipeInput> {
 
     SizedIngredient input();
     ItemStack output();
@@ -34,15 +34,15 @@ public interface SingleInputSingleOutputRecipe extends Recipe<SingleRecipeInput>
         return output();
     }
 
-    class Serializer<T extends SingleInputSingleOutputRecipe> implements RecipeSerializer<T>{
+    class Serializer<T extends SingleInputRecipe> implements RecipeSerializer<T>{
 
         private final MapCodec<T> CODEC;
         private final StreamCodec<RegistryFriendlyByteBuf, T> STREAM_CODEC;
 
         protected Serializer(BiFunction<SizedIngredient, ItemStack, T> factory) {
             this.CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                    SizedIngredient.FLAT_CODEC.fieldOf("input").forGetter(SingleInputSingleOutputRecipe::input),
-                    ItemStack.CODEC.fieldOf("output").forGetter(SingleInputSingleOutputRecipe::output)
+                    SizedIngredient.FLAT_CODEC.fieldOf("input").forGetter(SingleInputRecipe::input),
+                    ItemStack.CODEC.fieldOf("output").forGetter(SingleInputRecipe::output)
             ).apply(instance, factory));
 
             this.STREAM_CODEC = StreamCodec.of(

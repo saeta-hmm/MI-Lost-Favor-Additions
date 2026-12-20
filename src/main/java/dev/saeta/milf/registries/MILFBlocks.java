@@ -41,6 +41,7 @@ import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlock;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlock;
 import dev.saeta.milf.blocks.small_pot.UnfiredSmallPotBlock;
 import dev.saeta.milf.blocks.stone_pole.StonePoleBlock;
+import dev.saeta.milf.blocks.tanning_rack.TanningRackBlock;
 import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlock;
 import dev.saeta.milf.items.ClayBucketItem;
 import net.minecraft.core.component.DataComponents;
@@ -69,6 +70,8 @@ public class MILFBlocks {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MILostFavor.MOD_ID);
 
+    //#region everburning
+
     public static final DeferredBlock<EverburningRootsBlock> EVERBURNING_ROOTS = registerBlock("everburning_roots", () ->
             new EverburningRootsBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.MANGROVE_ROOTS)
@@ -96,6 +99,8 @@ public class MILFBlocks {
     public static final DeferredBlock<EverburningRootsVineMultifaceBlock> EVERBURNING_ROOTS_VINE = registerBlock("everburning_roots_vine", () ->
             new EverburningRootsVineMultifaceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLOW_LICHEN))
     );
+
+    //#endregion
 
     public static final DeferredBlock<Block> BURNING_COAL = registerBlock("burning_coal_block", () -> new Block(BlockBehaviour.Properties.of()));
     public static final DeferredBlock<Block> POTTERY_CLAY = registerBlock("pottery_clay", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD)));
@@ -139,6 +144,15 @@ public class MILFBlocks {
 
     public static final DeferredBlock<ChoppingBlockBlock> CHOPPING_BLOCK = registerBlock("chopping_block",
             () -> new ChoppingBlockBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.WOOD)
+                    .strength(0.7F,0.8f)
+                    .noOcclusion()
+                    .forceSolidOn()
+            )
+    );
+
+    public static final DeferredBlock<TanningRackBlock> TANNING_RACK = registerBlock("tanning_rack",
+            () -> new TanningRackBlock(BlockBehaviour.Properties.of()
                     .sound(SoundType.WOOD)
                     .strength(0.7F,0.8f)
                     .noOcclusion()
@@ -206,6 +220,16 @@ public class MILFBlocks {
             () -> new FirePitPlateBlock(BlockBehaviour.Properties.of().strength(0.3f,2)
     ));
 
+    public static final DeferredBlock<UnfiredKilnBlock> UNFIRED_KILN = registerBlock("unfired_kiln",
+            () -> new UnfiredKilnBlock(BlockBehaviour.Properties.of()
+                    .strength(0.9f,2)
+                    .sound(SoundType.MUD)
+                    .noOcclusion())
+
+    );
+
+    //#region unfired molds
+
     public static final DeferredBlock<UnfiredClayPlateBlock> UNFIRED_CLAY_PLATE = registerBlock("unfired_clay_plate",
             () -> new UnfiredClayPlateBlock(BlockBehaviour.Properties.of()),
             (block) -> new UnfiredClayPlateBlock.UnfiredClayPlateItem(block.get(), new Item.Properties())
@@ -254,6 +278,24 @@ public class MILFBlocks {
                     .sound(SoundType.MUD))
     );
 
+    public static final DeferredBlock<UnfiredAnvilMoldHalfBlock> UNFIRED_CLAY_MOLD_ANVIL_HALF = registerBlock("unfired_clay_mold_anvil_half",
+            () -> new UnfiredAnvilMoldHalfBlock(BlockBehaviour.Properties.of()
+                    .strength(0.6f,2)
+                    .sound(SoundType.MUD)),
+            (block) -> new UnfiredAnvilMoldHalfBlock.UnfiredAnvilMoldHalfBlockItem(block.get(), new Item.Properties())
+    );
+
+
+    public static final DeferredBlock<UnfiredAnvilMoldBlock> UNFIRED_CLAY_MOLD_ANVIL_FULL = registerBlock("unfired_clay_mold_anvil_full",
+            () -> new UnfiredAnvilMoldBlock(BlockBehaviour.Properties.of()
+                    .strength(0.6f,2)
+                    .sound(SoundType.MUD))
+    );
+
+    //#endregion
+
+    //#region molds
+
     public static final DeferredBlock<MoldBaseBlock> CLAY_MOLD_BASE = registerBlock("clay_mold_base",
             () -> new MoldBaseBlock(BlockBehaviour.Properties.of()
                     .strength(1f,2)
@@ -275,35 +317,13 @@ public class MILFBlocks {
             (block) -> new MultislotMoldBlockItem(block.get(), new Item.Properties(), 125, 4)
     );
 
-    public static final DeferredBlock<UnfiredAnvilMoldHalfBlock> UNFIRED_CLAY_MOLD_ANVIL_HALF = registerBlock("unfired_clay_mold_anvil_half",
-            () -> new UnfiredAnvilMoldHalfBlock(BlockBehaviour.Properties.of()
-                    .strength(0.6f,2)
-                    .sound(SoundType.MUD)),
-            (block) -> new UnfiredAnvilMoldHalfBlock.UnfiredAnvilMoldHalfBlockItem(block.get(), new Item.Properties())
-    );
 
-
-    public static final DeferredBlock<UnfiredAnvilMoldBlock> UNFIRED_CLAY_MOLD_ANVIL_FULL = registerBlock("unfired_clay_mold_anvil_full",
-            () -> new UnfiredAnvilMoldBlock(BlockBehaviour.Properties.of()
-                    .strength(0.6f,2)
-                    .sound(SoundType.MUD))
-    );
     public static final DeferredBlock<AnvilMoldBlock> CLAY_MOLD_ANVIL_FULL = registerBlock("clay_mold_anvil_full",
             () -> new AnvilMoldBlock(BlockBehaviour.Properties.of()
                     .strength(1,2)
                     .sound(SoundType.DECORATED_POT)),
             (block) -> new AnvilMoldBlock.AnvilMoldBlockItem(block.get(), new Item.Properties())
     );
-
-    public static final DeferredBlock<UnfiredKilnBlock> UNFIRED_KILN = registerBlock("unfired_kiln",
-            () -> new UnfiredKilnBlock(BlockBehaviour.Properties.of()
-                    .strength(0.9f,2)
-                    .sound(SoundType.MUD)
-                    .noOcclusion())
-
-    );
-
-
 
     public static final DeferredBlock<ClayPlateBlock> CLAY_PLATE = registerBlock("clay_plate",
             () -> new ClayPlateBlock(BlockBehaviour.Properties.of()),
@@ -339,6 +359,8 @@ public class MILFBlocks {
             () -> new ClayMoldBlock(BlockBehaviour.Properties.of()),
             (block) -> new ClayMoldBlock.ClayMoldItem(block.get(), new Item.Properties(), 175)
     );
+
+    //#endregion
 
     public static final DeferredBlock<ClayCrucibleBlock> CLAY_CRUCIBLE = registerBlock("clay_crucible", () -> new ClayCrucibleBlock(BlockBehaviour.Properties.of()
             .strength(1,2)

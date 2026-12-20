@@ -1,5 +1,6 @@
 package dev.saeta.milf.blocks.chopping_block;
 
+import dev.saeta.milf.blocks.AbstractWorldInteractionScreenHandler;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntity;
 import dev.saeta.milf.registries.MILFMenuTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -12,40 +13,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jspecify.annotations.Nullable;
 
-public class ChoppingBlockScreenHandler extends AbstractContainerMenu {
-    private ChoppingBlockBlockEntity blockEntity;
+public class ChoppingBlockScreenHandler extends AbstractWorldInteractionScreenHandler<ChoppingBlockBlockEntity> {
 
     public ChoppingBlockScreenHandler(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
-        this(containerId, playerInventory, getBlockEntity(playerInventory, buf));
+        super(MILFMenuTypes.CHOPPING_BLOCK, containerId, playerInventory, buf, ChoppingBlockBlockEntity.class);
     }
 
     public ChoppingBlockScreenHandler(int containerId, Inventory playerInventory, ChoppingBlockBlockEntity blockEntity) {
-        super(MILFMenuTypes.CHOPPING_BLOCK, containerId);
-
-        this.blockEntity = blockEntity;
-
+        super(MILFMenuTypes.CHOPPING_BLOCK, containerId, playerInventory, blockEntity);
     }
 
-
-    public static ChoppingBlockBlockEntity getBlockEntity(Inventory playerInventory, RegistryFriendlyByteBuf buf){
-        BlockEntity blockEntity = playerInventory.player.level().getBlockEntity(buf.readBlockPos());
-        if(blockEntity instanceof ChoppingBlockBlockEntity choppingBlockBlockEntity) {
-            return choppingBlockBlockEntity;
-        }
-        return null;
-    }
-
-    public ChoppingBlockBlockEntity getBlockEntity(){
-        return blockEntity;
-    }
-
-    @Override
-    public ItemStack quickMoveStack(Player player, int index) {
-        return ItemStack.EMPTY;
-    }
-
-    @Override
-    public boolean stillValid(Player player) {
-        return blockEntity.stillValid(player);
-    }
 }

@@ -1,6 +1,6 @@
 package dev.saeta.milf.recipes.fire_pit;
 
-import dev.saeta.milf.recipes.SingleInputSingleOutputRecipe;
+import dev.saeta.milf.recipes.SingleInputRecipe;
 import dev.saeta.milf.registries.MILFRecipeSerializers;
 import dev.saeta.milf.registries.MILFRecipeTypes;
 import net.minecraft.core.HolderLookup;
@@ -16,7 +16,7 @@ import java.util.List;
 public record FirePitCookingRecipe(
         SizedIngredient input,
         ItemStack output
-) implements SingleInputSingleOutputRecipe {
+) implements SingleInputRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
@@ -44,7 +44,7 @@ public record FirePitCookingRecipe(
                 )).toList();
     }
 
-    public static class Serializer extends SingleInputSingleOutputRecipe.Serializer<FirePitCookingRecipe>{
+    public static class Serializer extends SingleInputRecipe.Serializer<FirePitCookingRecipe>{
         public Serializer(){
             super(FirePitCookingRecipe::new);
         }

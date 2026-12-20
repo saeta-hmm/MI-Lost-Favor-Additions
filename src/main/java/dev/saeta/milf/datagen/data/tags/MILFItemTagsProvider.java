@@ -45,6 +45,10 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                 MIItem.NETHERITE_HAMMER.asItem()
         );
 
+        tag(MILFItemTags.C_KNIVES).addTag(
+                MILFItemTags.KNIVES
+        );
+
         tag(MILFItemTags.PLACEABLE_CLAY_BALLS).add(
                 MILFItems.POTTERY_CLAY_BALL.get(),
                 MILFItems.FIRE_CLAY_BALL.get()
@@ -75,8 +79,12 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                 .add(MILFItems.STONE_HAMMER.get())
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "hammers"));
 
-        tag(MILFItemTags.OFFHAND_SNEAK_IGNORED).add(Items.FLINT);
+        tag(MILFItemTags.KNIVES)
+                .add(MILFItems.FLINT_KNIFE.get())
+                .add(MILFItems.LEAD_KNIFE.get())
+                .add(MILFItems.BRONZE_KNIFE.get());
 
+        tag(MILFItemTags.OFFHAND_SNEAK_IGNORED).add(Items.FLINT);
 
         tag(MILFItemTags.CHISELS).add(MILFItems.FLINT_CHISEL.get());
 

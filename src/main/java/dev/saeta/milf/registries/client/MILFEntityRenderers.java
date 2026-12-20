@@ -20,6 +20,7 @@ import dev.saeta.milf.blocks.pot_bellows.PotBellowsBlockEntityRenderer;
 import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlockEntityRenderer;
 import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlockEntityRenderer;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntityRenderer;
+import dev.saeta.milf.blocks.tanning_rack.TanningRackBlockEntityRenderer;
 import dev.saeta.milf.entities.potsherd.PotsherdProjectileEntityRenderer;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFEntityTypes;
@@ -70,6 +71,8 @@ public class MILFEntityRenderers {
         event.registerBlockEntityRenderer(MILFBlockEntities.CRAFTING_PLATFORM.get(), CraftingPlatformBlockEntityRenderer::new);
 
         event.registerBlockEntityRenderer(MILFBlockEntities.CHOPPING_BLOCK.get(), ChoppingBlockBlockEntityRenderer::new);
+
+        event.registerBlockEntityRenderer(MILFBlockEntities.TANNING_RACK.get(), TanningRackBlockEntityRenderer::new);
 
         //#endregion
 

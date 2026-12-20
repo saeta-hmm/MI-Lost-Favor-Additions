@@ -93,6 +93,11 @@
   "item.milf.stone_hammer" : "Stone Hammer",
   "item.milf.flint_chisel" : "Flint Chisel",
 
+  "item.milf.flint_knife" : "Flint Knife",
+  "item.milf.lead_knife" : "Lead Knife",
+  "item.milf.bronze_knife" : "Bronze Knife",
+  "item.milf.raw_hide" : "Raw Hide",
+
   "item.milf.clunky_drill" : "Clunky Drill",
   "item.milf.big_bulky_drill" : "Big Bulky Drill",
   "item.milf.mi_upgrader" : "MI Upgrader",
@@ -143,6 +148,7 @@
   "block.milf.improved_workbench" : "Improved Workbench",
   "block.milf.crafting_platform" : "Crafting Platform",
   "block.milf.chopping_block" : "Chopping Block",
+  "block.milf.tanning_rack" : "Tanning Rack",
 
   "block.milf.chiseled" : "Chiseled %s",
   "block.milf.molded" : "Molded %s",
@@ -202,7 +208,10 @@
 
   "emi.category.milf.crafting_platform" : "Crafting Platform",
 
-  "emi.category.milf.chopping_block" : "Chopping Block"
+  "emi.category.milf.chopping_block" : "Chopping Block",
+
+  "emi.category.milf.tanning_rack" : "Tanning Rack"
+
 
 
 }

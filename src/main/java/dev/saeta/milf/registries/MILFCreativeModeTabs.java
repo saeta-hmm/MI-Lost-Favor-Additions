@@ -98,6 +98,7 @@ public class MILFCreativeModeTabs {
 
                         output.accept(MILFItems.POTSHERD);
                         output.accept(MILFItems.WATERSKIN);
+                        output.accept(MILFItems.RAW_HIDE);
 
                         output.accept(MILFItems.FIRESTARTER);
                         output.accept(MILFItems.FIRE_STRIKER);
@@ -105,11 +106,17 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.STONE_HAMMER);
                         output.accept(MILFItems.FLINT_CHISEL);
 
+                        output.accept(MILFItems.FLINT_KNIFE);
+                        output.accept(MILFItems.LEAD_KNIFE);
+                        output.accept(MILFItems.BRONZE_KNIFE);
+
+
                         output.accept(MILFBlocks.UNFIRED_KILN);
 
                         output.accept(MILFBlocks.KILN);
                         output.accept(MILFBlocks.CRAFTING_PLATFORM);
                         output.accept(MILFBlocks.CHOPPING_BLOCK);
+                        output.accept(MILFBlocks.TANNING_RACK);
 
                         output.accept(MILFBlocks.UNFIRED_BLOOMERY_BASE);
                         output.accept(MILFBlocks.BLOOMERY_BASE);
