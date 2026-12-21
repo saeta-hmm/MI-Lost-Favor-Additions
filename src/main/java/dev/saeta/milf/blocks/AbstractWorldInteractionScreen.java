@@ -27,6 +27,11 @@ public abstract class AbstractWorldInteractionScreen<T extends AbstractWorldInte
 
     }
 
+    @Override
+    public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+
+    }
+
     public abstract Vec3 getCameraTargetPos();
 
     public abstract AbstractWorldInteractionScreenController<?> getWorldInteractionScreenController();
