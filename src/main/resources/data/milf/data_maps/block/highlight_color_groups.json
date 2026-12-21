@@ -3,7 +3,8 @@
   "values": {
     "#milf:recall_concoction_blocks": {
       "color": "0xc6b2db",
-      "items": "milf:recall_concoction"
+      "items": "milf:recall_concoction",
+      "tooltip": "milf.recall_concoction.tooltip"
     }
   }
 }

@@ -9,6 +9,7 @@ import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.data.Color;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.RenderType;
@@ -28,8 +29,10 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import org.joml.Matrix4f;
 
@@ -37,6 +40,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.Optional;
 
 
 @EventBusSubscriber(modid = MILostFavor.MOD_ID, value = Dist.CLIENT)
@@ -132,6 +136,13 @@ public class HighlightRenderer {
         if(highlightVertexBuffer != null){
             highlightVertexBuffer.close();
             highlightVertexBuffer = null;
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderGui(RenderGuiLayerEvent.Pre event){
+        if(event.getName() == VanillaGuiLayers.CROSSHAIR && highlightTarget != null){
+            highlightTarget.attachment.ifPresent(attachment -> attachment.render(event.getGuiGraphics()));
         }
     }
 
@@ -391,6 +402,14 @@ public class HighlightRenderer {
         updateHighlightTarget( new HighlightTarget(pos, color, sourceId));
     }
 
+    public static void setTarget(HighlightTarget target) {
+        updateHighlightTarget(target);
+    }
+
+    public interface HighlightRenderableAttachment{
+        void render(GuiGraphics guiGraphics);
+    }
+
     private static void updateHighlightTarget(HighlightTarget newTarget){
         HighlightRenderer.highlightTarget = newTarget;
         if(!Objects.equals(lastHighlightTarget, highlightTarget)){
@@ -416,6 +435,7 @@ public class HighlightRenderer {
         final int sourceId;
         final BlockPos[] toRender;
         final BlockPos anchorPos;
+        private Optional<HighlightRenderableAttachment> attachment = Optional.empty();
 
 
         public HighlightTarget(BlockPos pos, int color, int sourceId){
@@ -434,6 +454,11 @@ public class HighlightRenderer {
 
         public boolean isEmpty(){
             return toRender.length == 0;
+        }
+
+        public HighlightTarget attach(HighlightRenderableAttachment attachment){
+            this.attachment = Optional.ofNullable(attachment);
+            return this;
         }
 
         @Override

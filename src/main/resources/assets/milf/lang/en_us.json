@@ -105,6 +105,10 @@
 
   "item.milf.bound_spirit" : "Bound Spirit",
   "item.milf.recall_concoction" : "Recall Concoction",
+  "milf.recall_concoction.tooltip": "RMB to save new recall position",
+
+
+
 
   "item.milf.stone_nose" : "Stone Nose",
   "item.milf.noseamination" : "Noseamination",

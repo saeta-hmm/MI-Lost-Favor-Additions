@@ -2,21 +2,29 @@ package dev.saeta.milf.client.highlight;
 
 import com.alessandro.astages.api.holder.AClientHolder;
 import com.alessandro.astages.api.util.AStagesClientUtils;
+import com.mojang.blaze3d.vertex.PoseStack;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.data.HighlightColorGroup;
 import dev.saeta.milf.registries.MILFDataMaps;
+import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
+import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 @EventBusSubscriber(modid = MILostFavor.MOD_ID, value = Dist.CLIENT)
@@ -39,10 +47,32 @@ public class HighlightFromData {
 
             if (highlightColorGroup != null && (!highlightColorGroup.requiresItem() || highlightColorGroup.checkItem(minecraft.player.getMainHandItem()))) {
 
+                HighlightRenderer.HighlightTarget target = new HighlightRenderer.HighlightTarget(pos, highlightColorGroup.color(), HighlightRenderer.Sources.DATA_MAP.id);
+
+                highlightColorGroup.tooltipLangKey().ifPresent(tooltipLangKey -> {
+                    target.attach(guiGraphics -> {
+                        Vec3 screenPos = RenderUtil.projectPosToScreen(pos.getCenter());
+                        if(screenPos == null) return;
+
+                        PoseStack poseStack = guiGraphics.pose();
+                        poseStack.pushPose();
+                        poseStack.translate(screenPos.x, screenPos.y, screenPos.z);
+
+                        List<FormattedCharSequence> tooltip = Minecraft.getInstance().font.split(
+                                Component.translatable(tooltipLangKey),
+                                109*2
+                        );
+
+                        guiGraphics.renderTooltip(Minecraft.getInstance().font, tooltip,0,0);
+
+                        poseStack.popPose();
+                    });
+                });
+
                 if(highlightColorGroup.stage().isPresent()){
-                    if(checkStages(highlightColorGroup)) HighlightRenderer.setTargetBlock(pos, highlightColorGroup.color(), HighlightRenderer.Sources.DATA_MAP.id);
+                    if(checkStages(highlightColorGroup)) HighlightRenderer.setTarget(target);
                 } else {
-                    HighlightRenderer.setTargetBlock(pos, highlightColorGroup.color(), HighlightRenderer.Sources.DATA_MAP.id);
+                    HighlightRenderer.setTarget(target);
                 }
 
             }else {

@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.Optional;
 
-public record HighlightColorGroup(int color, HolderSet<Item> items, Optional<String> stage) {
+public record HighlightColorGroup(int color, HolderSet<Item> items, Optional<String> stage, Optional<String> tooltipLangKey) {
     public final static Codec<HighlightColorGroup> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
 
@@ -25,7 +25,8 @@ public record HighlightColorGroup(int color, HolderSet<Item> items, Optional<Str
                             .optionalFieldOf("items", HolderSet.empty())
                             .forGetter(HighlightColorGroup::items),
 
-                    Codec.STRING.optionalFieldOf("stage").forGetter(HighlightColorGroup::stage)
+                    Codec.STRING.optionalFieldOf("stage").forGetter(HighlightColorGroup::stage),
+                    Codec.STRING.optionalFieldOf("tooltip").forGetter(HighlightColorGroup::tooltipLangKey)
             ).apply(instance, HighlightColorGroup::new)
     );
 
