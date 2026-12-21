@@ -1,6 +1,7 @@
-package dev.saeta.milf.blocks;
+package dev.saeta.milf.blocks.events;
 
 import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.blocks.ItemHandlingBlock;
 import dev.saeta.milf.registries.MILFItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;

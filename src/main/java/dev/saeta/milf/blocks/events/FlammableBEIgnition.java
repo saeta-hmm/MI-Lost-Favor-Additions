@@ -1,6 +1,7 @@
-package dev.saeta.milf.blocks;
+package dev.saeta.milf.blocks.events;
 
 import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.blocks.FlammableBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

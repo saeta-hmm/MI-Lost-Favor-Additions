@@ -1,7 +1,7 @@
 package dev.saeta.milf.networking.payloads;
 
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.blocks.SingleSlotContainerBlockEntity;
+import dev.saeta.milf.blocks.WorldInteractionBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -32,9 +32,9 @@ public record WorldInteractionBlockRefillPayload(BlockPos pos) implements Custom
             ServerLevel level = (ServerLevel) player.level();
             BlockEntity blockEntity = level.getBlockEntity(payload.pos);
 
-            if(!(blockEntity instanceof SingleSlotContainerBlockEntity singleSlotContainerBlockEntity)) return;
+            if(!(blockEntity instanceof WorldInteractionBlockEntity worldInteractionBlockEntity)) return;
 
-            if(singleSlotContainerBlockEntity.tryInsert(player.getOffhandItem().copyWithCount(1))){
+            if(worldInteractionBlockEntity.tryInsert(player.getOffhandItem().copyWithCount(1))){
                 player.getOffhandItem().shrink(1);
                 player.inventoryMenu.broadcastChanges();
 

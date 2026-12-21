@@ -1,25 +1,18 @@
 package dev.saeta.milf.blocks.tanning_rack;
 
 import com.mojang.serialization.MapCodec;
-import dev.saeta.milf.blocks.SingleSlotContainerBlock;
-import dev.saeta.milf.blocks.chopping_block.ChoppingBlockBlock;
-import dev.saeta.milf.blocks.chopping_block.ChoppingBlockBlockEntity;
+import dev.saeta.milf.blocks.DirectionalWorldInteractionBlock;
+import dev.saeta.milf.blocks.WorldInteractionBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -27,9 +20,8 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 
-public class TanningRackBlock extends SingleSlotContainerBlock {
+public class TanningRackBlock extends DirectionalWorldInteractionBlock {
 
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final MapCodec<TanningRackBlock> CODEC = simpleCodec(TanningRackBlock::new);
     private static final HashMap<Direction, VoxelShape> SHAPES = new HashMap<>();
 
@@ -121,30 +113,13 @@ public class TanningRackBlock extends SingleSlotContainerBlock {
     }
 
     @Override
-    protected BlockState rotate(BlockState state, Rotation rot) {
-        return state.setValue(FACING, rot.rotate(state.getValue(FACING)));
-    }
-
-    @Override
-    protected BlockState mirror(BlockState state, Mirror mirror) {
-        return rotate(state, mirror.getRotation(state.getValue(FACING)));
-    }
-
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING);
-    }
-
-    @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-
         Direction facing = context.getHorizontalDirection().getOpposite();
         return defaultBlockState().setValue(FACING, facing);
     }
 
     @Override
-    protected MapCodec<? extends BaseEntityBlock> codec() {
+    protected MapCodec<? extends DirectionalWorldInteractionBlock> codec() {
         return CODEC;
     }
 
@@ -153,8 +128,4 @@ public class TanningRackBlock extends SingleSlotContainerBlock {
         return new TanningRackBlockEntity(pos, state);
     }
 
-    @Override
-    protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
-    }
 }

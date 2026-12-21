@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public abstract class ItemHandlerBlock extends BaseEntityBlock implements ItemHandlingBlock{
+public abstract class ItemHandlerBlock extends BaseEntityBlock implements ItemHandlingBlock {
 
     protected ItemHandlerBlock(Properties properties) {
         super(properties);

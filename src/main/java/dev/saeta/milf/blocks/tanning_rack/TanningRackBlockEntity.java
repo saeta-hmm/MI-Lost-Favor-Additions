@@ -1,14 +1,12 @@
 package dev.saeta.milf.blocks.tanning_rack;
 
-import dev.saeta.milf.blocks.SingleSlotContainerBlockEntity;
+import dev.saeta.milf.blocks.WorldInteractionBlockEntity;
 import dev.saeta.milf.recipes.SingleRecipeInput;
-import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import dev.saeta.milf.recipes.tanning_rack.TanningRackRecipe;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFRecipeTypes;
 import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -28,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
-public class TanningRackBlockEntity extends SingleSlotContainerBlockEntity {
+public class TanningRackBlockEntity extends WorldInteractionBlockEntity {
 
     private Optional<ResourceLocation> currentRecipeId = Optional.empty();
     private int segmentsMask = 0;
