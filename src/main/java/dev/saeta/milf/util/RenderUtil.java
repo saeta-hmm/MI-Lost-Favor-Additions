@@ -578,6 +578,11 @@ public class RenderUtil {
 
     }
 
+    public static  boolean isMouseOverGlobal(double x, double y, int width, int height, int mouseX, int mouseY) {
+
+        return mouseX >= x && mouseX < x + width && mouseY >=y && mouseY < y + height;
+    }
+
 
     public static double toPolar(Vec3 point1, Vec3 point2){
         double dx = point1.x - point2.x;

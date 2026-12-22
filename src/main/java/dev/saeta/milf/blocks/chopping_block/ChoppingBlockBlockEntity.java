@@ -29,18 +29,11 @@ import java.util.Optional;
 
 public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
 
-    private Optional<ResourceLocation> currentRecipeId = Optional.empty();
-
     private float recipeProgress = 0;
     private float speedMultiplier = 1;
 
     public ChoppingBlockBlockEntity(BlockPos pos, BlockState blockState) {
         super(MILFBlockEntities.CHOPPING_BLOCK.get(), pos, blockState);
-    }
-
-    @Override
-    protected Component getDefaultName() {
-        return Component.translatable("block.milf.chopping_block");
     }
 
     @Override
@@ -53,7 +46,6 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
 
-        currentRecipeId.ifPresent(resourceLocation -> tag.putString("currentRecipeId", resourceLocation.toString()));
         tag.putFloat("recipeProgress", recipeProgress);
         tag.putFloat("speedMultiplier", speedMultiplier);
 
@@ -63,12 +55,6 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
 
-        if(tag.contains("currentRecipeId")){
-            currentRecipeId = Optional.ofNullable(ResourceLocation.tryParse(tag.getString("currentRecipeId")));
-        } else {
-            currentRecipeId = Optional.empty();
-        }
-
         if(tag.contains("recipeProgress")){
             recipeProgress = tag.getFloat("recipeProgress");
         }
@@ -76,27 +62,6 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
         if(tag.contains("speedMultiplier")){
             speedMultiplier = tag.getFloat("speedMultiplier");
         }
-    }
-
-    @Override
-    public boolean stillValid(Player player) {
-        Level level = getLevel();
-        if (level == null) {
-            return false;
-        } else {
-            return level.getBlockEntity(worldPosition) == this
-                    && player.canInteractWithBlock(worldPosition, -2)
-                    && !player.getMainHandItem().isEmpty()
-                    && (currentRecipeId.isEmpty() || canOpen(player));
-        }
-    }
-
-    @Override
-    public void setChanged() {
-        super.setChanged();
-
-        var holder = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.CHOPPING_BLOCK, new SingleRecipeInput(getItem(0)));
-        currentRecipeId = holder.map(RecipeHolder::id);
     }
 
     @Override
@@ -125,9 +90,9 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
 
     @Override
     public boolean canOpen(Player player) {
-        if(currentRecipeId.isEmpty()){return false;}
+        if(currentRecipeId == null){return false;}
 
-        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId.get());
+        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
         if(currentRecipe.isEmpty())return false;
 
         var recipe = currentRecipe.get().value();
@@ -143,8 +108,6 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
     public boolean canTakeItem(Container target, int slot, ItemStack stack) {
         return false;
     }
-
-    public Optional<ResourceLocation> getCurrentRecipeId(){ return currentRecipeId; }
 
     @Override
     protected void onInsert(ItemStack toInsert) {
@@ -170,10 +133,16 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
         );
     }
 
-    public void craft(){
-        if(currentRecipeId.isEmpty()){return;}
+    @Override
+    protected void updateCurrentRecipeId() {
+        var holder = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.CHOPPING_BLOCK, new SingleRecipeInput(getItem(0)));
+        currentRecipeId = holder.map(RecipeHolder::id).orElse(null);
+    }
 
-        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId.get());
+    public void craft(){
+        if(currentRecipeId == null){return;}
+
+        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
         if(currentRecipe.isEmpty())return;
 
         var recipe = currentRecipe.get().value();

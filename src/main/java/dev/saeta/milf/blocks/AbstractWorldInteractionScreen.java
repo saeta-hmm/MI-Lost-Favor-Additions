@@ -3,6 +3,7 @@ package dev.saeta.milf.blocks;
 import dev.saeta.milf.client.blocks.world_interaction.AbstractWorldInteractionScreenController;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.phys.Vec3;
@@ -32,7 +33,10 @@ public abstract class AbstractWorldInteractionScreen<T extends AbstractWorldInte
 
     }
 
-    public abstract Vec3 getCameraTargetPos();
+    public Vec3 getCameraTargetPos(){
+        BlockPos blockPos = getMenu().getBlockEntity().getBlockPos();
+        return blockPos.getCenter();
+    }
 
     public abstract AbstractWorldInteractionScreenController<?> getWorldInteractionScreenController();
 }

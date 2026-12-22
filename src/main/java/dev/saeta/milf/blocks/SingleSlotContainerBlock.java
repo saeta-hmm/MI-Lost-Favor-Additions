@@ -54,7 +54,7 @@ public interface SingleSlotContainerBlock {
         if(!state.is(newState.getBlock())) {
 
             if (level.getBlockEntity(pos) instanceof WorldInteractionBlockEntity worldInteractionBlockEntity) {
-                Containers.dropContents(level, pos, worldInteractionBlockEntity);
+                worldInteractionBlockEntity.dropContent();
             }
 
         }

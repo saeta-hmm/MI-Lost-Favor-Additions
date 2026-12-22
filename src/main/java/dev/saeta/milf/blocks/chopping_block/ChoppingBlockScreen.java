@@ -138,7 +138,6 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
 
             ItemStack offhandItem = Minecraft.getInstance().player.getOffhandItem();
 
-            //guiGraphics.renderFakeItem(Minecraft.getInstance().player.getOffhandItem(), -8, 23 + 30);
 
             poseStack.translate(0, easedRefillProgress * 25, 0);
 

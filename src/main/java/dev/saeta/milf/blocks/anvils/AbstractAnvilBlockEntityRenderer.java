@@ -24,18 +24,17 @@ public abstract class AbstractAnvilBlockEntityRenderer<T extends  AbstractAnvilB
 
     @Override
     public void render(AbstractAnvilBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
-        ItemStackHandler itemHandler = blockEntity.getItemHandler();
 
-        BlockPos pos = blockEntity.getBlockPos();
+        ItemStack stack = blockEntity.getItem(0);
 
-        int seed = pos.hashCode();
+        if(!stack.isEmpty()){
 
-        ItemStack stack0 = itemHandler.getStackInSlot(0);
+            BlockPos pos = blockEntity.getBlockPos();
+            int seed = pos.hashCode();
 
-        if(!stack0.isEmpty()){
-            for (int i = 0; i < stack0.getCount(); i++) {
+            for (int i = 0; i < stack.getCount(); i++) {
 
-                renderSingleItem(stack0, i, seed, poseStack, packedLight, packedOverlay, bufferSource, blockEntity.getLevel());
+                renderSingleItem(stack, i, seed, poseStack, packedLight, packedOverlay, bufferSource, blockEntity.getLevel());
 
             }
         }
@@ -54,7 +53,7 @@ public abstract class AbstractAnvilBlockEntityRenderer<T extends  AbstractAnvilB
         int stackSeed = 0;
         if(stackSeedComponent != null) stackSeed = stackSeedComponent;
 
-        poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.abs(Math.sin(seed + stackSeed + index * 109109) % 1) * 360)));
+        poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.abs(Math.sin(seed + index * 109109) % 1) * 360) + stackSeed % 360));
 
         itemRenderer.renderStatic(
                 stack,

@@ -1,7 +1,5 @@
 package dev.saeta.milf;
 
-import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import dev.saeta.milf.client.blocks.anvil.AnvilMinigame;
 import dev.saeta.milf.client.deposits.DepositsRenderer;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
 import dev.saeta.milf.client.items.bound_spirit.BoundSpirit;
@@ -9,7 +7,6 @@ import dev.saeta.milf.client.items.drill.SteamDrillTooltipComponent;
 import dev.saeta.milf.client.items.grecall_concoction.GrecallConcoction;
 import dev.saeta.milf.client.items.mi_replacer.MIReplacer;
 import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
-import dev.saeta.milf.client.items.ms_s_second_order.StaticEffectMultiBufferSource;
 import dev.saeta.milf.client.items.stone_nose.StoneNoseItemDecorator;
 import dev.saeta.milf.client.notifications.NotificationManager;
 import dev.saeta.milf.client.shaping.Chiseling;
@@ -21,7 +18,6 @@ import dev.saeta.milf.registries.MILFMenuTypes;
 import dev.saeta.milf.registries.client.MILFEntityRenderers;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
 import dev.saeta.milf.registries.client.MILFShaders;
-import net.minecraft.client.renderer.ShaderInstance;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -72,7 +68,6 @@ public class MILostFavorClient {
 
     @SubscribeEvent
     private static void registerGuiLayers(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(AnvilMinigame.ID, AnvilMinigame::render);
         event.registerAboveAll(Chiseling.ID, Chiseling::render);
         event.registerAboveAll(Pottery.ID, Pottery::render);
         event.registerAboveAll(NotificationManager.ID, NotificationManager::render);

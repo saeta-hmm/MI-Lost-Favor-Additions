@@ -68,7 +68,8 @@ public class TanningRackScreen extends AbstractWorldInteractionScreen<TanningRac
                 controller.itemPrepareAnimationProgress = 0;
                 controller.prevItemPrepareAnimationProgress = 0;
 
-                if(!Minecraft.getInstance().player.getOffhandItem().isEmpty()) {
+
+                if(Minecraft.getInstance().player != null && !Minecraft.getInstance().player.getOffhandItem().isEmpty()) {
                     refillStackTicks = MAX_REFILL_STACK_TICKS;
                     prevRefillStackTicks = MAX_REFILL_STACK_TICKS;
                 }
@@ -103,13 +104,14 @@ public class TanningRackScreen extends AbstractWorldInteractionScreen<TanningRac
         }
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                if(isHolding && !menu.getBlockEntity().isEmpty()){
+                if(isHolding && !menu.getBlockEntity().isEmpty() && minecraft != null){
 
                     double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow().getScreenWidth();
                     double mouseY = minecraft.mouseHandler.ypos() * minecraft.getWindow().getGuiScaledHeight() / minecraft.getWindow().getScreenHeight();
 
                     Vec3 screenPos = RenderUtil.projectPosToScreen(menu.getBlockEntity().getBlockPos().getCenter());
-                    boolean isMouseOver = isMouseOverGlobal(screenPos.x-32 + i*18, screenPos.y-32 + j*18 , 18, 18, (int) mouseX, (int) mouseY);
+                    if(screenPos == null)return;
+                    boolean isMouseOver = RenderUtil.isMouseOverGlobal(screenPos.x-32 + i*18, screenPos.y-32 + j*18 , 18, 18, (int) mouseX, (int) mouseY);
                     if(isMouseOver){
                         int index = i + j*3;
                         int progress = menu.getBlockEntity().getSegmentProgress(index);
@@ -142,7 +144,7 @@ public class TanningRackScreen extends AbstractWorldInteractionScreen<TanningRac
 
 
                     ResourceLocation texture = GUI_TEXTURE_RAW_HIDE;
-                    boolean isMouseOver = isMouseOverGlobal(screenPos.x-32 + i*18, screenPos.y-32 + j*18 , 18, 18, mouseX, mouseY);
+                    boolean isMouseOver = RenderUtil.isMouseOverGlobal(screenPos.x-32 + i*18, screenPos.y-32 + j*18 , 18, 18, mouseX, mouseY);
 
                     if(isMouseOver){
                         texture = GUI_TEXTURE_RAW_HIDE_SELECT;
@@ -206,11 +208,6 @@ public class TanningRackScreen extends AbstractWorldInteractionScreen<TanningRac
         poseStack.popPose();
     }
 
-    private boolean isMouseOverGlobal(double x, double y, int width, int height, int mouseX, int mouseY) {
-
-        return mouseX >= x && mouseX < x + width && mouseY >=y && mouseY < y + height;
-    }
-
 
     public class TanningRackScreenController extends AbstractWorldInteractionScreenController<TanningRackScreen> {
 
@@ -240,8 +237,6 @@ public class TanningRackScreen extends AbstractWorldInteractionScreen<TanningRac
 
             if(useTicks != 0){
                 useTicks--;
-            } else {
-
             }
 
             if(Minecraft.getInstance().screen == screen){

@@ -8,11 +8,11 @@ import dev.emi.emi.api.widget.WidgetHolder;
 import dev.saeta.milf.compat.emi.MILFEmiRecipeCategories;
 import dev.saeta.milf.compat.emi.widgets.*;
 import dev.saeta.milf.recipes.anvil.AnvilRecipe;
-import dev.saeta.milf.registries.MILFItemTags;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import org.jetbrains.annotations.Nullable;
@@ -27,13 +27,15 @@ public class StoneAnvilEmiRecipe implements EmiRecipe {
     public final ItemStack output;
     public final ResourceLocation id;
     public final float maxHit;
+    public final Ingredient tool;
 
     public StoneAnvilEmiRecipe(RecipeHolder<AnvilRecipe> holder){
         AnvilRecipe stoneAnvilRecipe = holder.value();
 
         this.input = stoneAnvilRecipe.input();
         this.output = stoneAnvilRecipe.output();
-        this.maxHit = stoneAnvilRecipe.maxHit();
+        this.maxHit = stoneAnvilRecipe.baseHit();
+        this.tool = stoneAnvilRecipe.tool();
 
         this.id = holder.id();
     }
@@ -52,7 +54,7 @@ public class StoneAnvilEmiRecipe implements EmiRecipe {
     public List<EmiIngredient> getCatalysts() {
         List<EmiIngredient> catalysts = new ArrayList<>();
 
-        catalysts.add(EmiIngredient.of(MILFItemTags.HAMMERS));
+        catalysts.add(EmiIngredient.of(tool));
 
         return catalysts;
     }

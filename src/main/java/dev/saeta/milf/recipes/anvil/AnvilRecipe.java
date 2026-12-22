@@ -12,6 +12,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -23,7 +24,8 @@ public record AnvilRecipe(
         SizedIngredient input,
         ItemStack output,
         AnvilTier tier,
-        float maxHit
+        float baseHit,
+        Ingredient tool
 ) implements Recipe<SingleRecipeInput> {
 
 
@@ -65,7 +67,8 @@ public record AnvilRecipe(
                 SizedIngredient.FLAT_CODEC.fieldOf("input").forGetter(AnvilRecipe::input),
                 ItemStack.CODEC.fieldOf("output").forGetter(AnvilRecipe::output),
                 StringRepresentable.fromEnum(AnvilTier::values).fieldOf("tier").forGetter(AnvilRecipe::tier),
-                Codec.FLOAT.optionalFieldOf("maxHit", 0.35f).forGetter(AnvilRecipe::maxHit)
+                Codec.FLOAT.optionalFieldOf("baseHit", 0.1f).forGetter(AnvilRecipe::baseHit),
+                Ingredient.CODEC_NONEMPTY.fieldOf("tool").forGetter(AnvilRecipe::tool)
                 ).apply(anvilRecipeInstance, AnvilRecipe::new));
 
         private final static StreamCodec<RegistryFriendlyByteBuf, AnvilRecipe> STREAM_CODEC = StreamCodec.of(
@@ -73,13 +76,15 @@ public record AnvilRecipe(
                     SizedIngredient.STREAM_CODEC.encode(buf, recipe.input);
                     ItemStack.STREAM_CODEC.encode(buf, recipe.output);
                     ENUM_STREAM_CODEC.encode(buf, recipe.tier);
-                    ByteBufCodecs.FLOAT.encode(buf, recipe.maxHit());
+                    ByteBufCodecs.FLOAT.encode(buf, recipe.baseHit());
+                    Ingredient.CONTENTS_STREAM_CODEC.encode(buf, recipe.tool);
                 },
                 buf -> new AnvilRecipe(
                         SizedIngredient.STREAM_CODEC.decode(buf),
                         ItemStack.STREAM_CODEC.decode(buf),
                         ENUM_STREAM_CODEC.decode(buf),
-                        ByteBufCodecs.FLOAT.decode(buf)
+                        ByteBufCodecs.FLOAT.decode(buf),
+                        Ingredient.CONTENTS_STREAM_CODEC.decode(buf)
                 )
         );
 

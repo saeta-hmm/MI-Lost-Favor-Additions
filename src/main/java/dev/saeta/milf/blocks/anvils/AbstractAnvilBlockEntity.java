@@ -1,7 +1,7 @@
 package dev.saeta.milf.blocks.anvils;
 
-import dev.saeta.milf.blocks.AbstractBEItemHandler;
-import dev.saeta.milf.blocks.ItemHandlerBlockEntity;
+import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.blocks.WorldInteractionBlockEntity;
 import dev.saeta.milf.recipes.SingleRecipeInput;
 import dev.saeta.milf.recipes.anvil.AnvilRecipe;
 import dev.saeta.milf.registries.MILFDataComponents;
@@ -10,103 +10,144 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-public abstract class AbstractAnvilBlockEntity extends ItemHandlerBlockEntity {
+public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEntity {
 
-    protected final static int ITEM_SLOT = 0;
-    protected final AnvilItemHandler itemHandler = new AnvilItemHandler(1);
     private final Predicate<RecipeHolder<AnvilRecipe>> recipePredicate;
+    private float hitMultiplier = 1f;
+    private float recipeProgress = 0;
 
-    private float currentRecipeMaxHit = 0;
-    private int currentRecipeInputCount = 64;
+    protected float maxSpeedMultiplier = 3f;
 
     public AbstractAnvilBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState, Predicate<RecipeHolder<AnvilRecipe>> recipePredicate) {
         super(type, pos, blockState);
         this.recipePredicate = recipePredicate;
     }
 
-    public AnvilItemHandler getItemHandler() {
-        return itemHandler;
+    @Override
+    protected ItemStack modifyInsertStack(ItemStack toInsert) {
+        if(level == null) return super.modifyInsertStack(toInsert);
+
+        ItemStack modified = toInsert.copy();
+        int seed = level.random.nextInt(109, 109109);
+
+        modified.set(MILFDataComponents.RANDOM_SEED,seed);
+
+        return modified;
     }
 
-    public boolean hasRecipe(){
-        return !itemHandler.getStackInSlot(ITEM_SLOT).isEmpty() &&
-                itemHandler.getStackInSlot(ITEM_SLOT).getCount() == currentRecipeInputCount;
+    @Override
+    protected void onExtract(ItemStack toExtract) {
+        toExtract.remove(MILFDataComponents.RANDOM_SEED);
+
     }
 
-    public ItemStack insertAnywhere(ItemStack stack) {
-        ItemStack remaining = stack;
-        for (int i = 0; i < itemHandler.getSlots() && !remaining.isEmpty(); i++) {
-            remaining = itemHandler.insertItem(i, remaining, false);
+    @Override
+    protected void updateCurrentRecipeId() {
+        var holder = getValidRecipe(new SingleRecipeInput(getItem(0)));
+        currentRecipeId = holder.map(RecipeHolder::id).orElse(null);
+    }
+
+    @Override
+    public boolean canPlaceItem(int slot, ItemStack stack) {
+        if(stack.isEmpty()) return false;
+        var holder = getValidRecipe(new SingleRecipeInput(stack.copyWithCount(64)));
+        return holder.isPresent();
+    }
+
+    @Override
+    public boolean tryInsert(ItemStack toInsert) {
+        if(item.getFirst().isEmpty() && !toInsert.isEmpty() && canPlaceItem(0, toInsert)) {
+            if(!level.isClientSide){
+                ItemStack itemToSet = modifyInsertStack(toInsert);
+                setItem(0, itemToSet);
+                onInsert(itemToSet);
+            }
+
+            return true;
+        } else if(item.getFirst().is(toInsert.getItem()) && canPlaceItem(0, toInsert) && item.getFirst().getCount() < getMaxStackSize()){
+            if(!level.isClientSide){
+                item.getFirst().shrink(-1);
+                onInsert(toInsert);
+                setChanged();
+            }
+
+            return true;
         }
-        return remaining;
-    }
-
-    private ItemStack getResult(ItemStack stack){
-        if (level == null) return stack;
-
-        SingleRecipeInput recipeInput = new SingleRecipeInput(stack);
-
-        return getValidRecipe(recipeInput).map(holder -> holder.value().assemble(recipeInput, level.registryAccess())).orElse(stack);
-
-    }
-
-    @Override
-    public boolean canExtract() {
-        return true;
-    }
-
-    @Override
-    public boolean shouldDropContent() {
-        return true;
-    }
-
-    @Override
-    public @NotNull BlockPos getOutputPos() {
-        return worldPosition;
+        return false;
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
 
-        tag.putFloat("maxHit", currentRecipeMaxHit);
+        tag.putFloat("hitMultiplier", hitMultiplier);
 
-        tag.putInt("currentRecipeInputCount", currentRecipeInputCount);
+        tag.putFloat("recipeProgress", recipeProgress);
+    }
 
+    @Override
+    protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
+        return new MILFAnvilScreenHandler(containerId, inventory, this);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
 
-        if(tag.contains("maxHit")){
-            currentRecipeMaxHit = tag.getFloat("maxHit");
+        if (tag.contains("hitMultiplier")) {
+            hitMultiplier = tag.getFloat("hitMultiplier");
         }
 
-        if(tag.contains("currentRecipeInputCount")){
-            currentRecipeInputCount = tag.getInt("currentRecipeInputCount");
+        if (tag.contains("recipeProgress")) {
+            recipeProgress = tag.getFloat("recipeProgress");
         }
-
     }
 
+    @Override
+    public boolean canOpen(Player player) {
+        if(currentRecipeId == null){return false;}
 
-    public float getMaxHit(){
-        return currentRecipeMaxHit;
+        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
+        if(currentRecipe.isEmpty())return false;
+
+        var recipe = currentRecipe.get().value();
+
+        if(!(recipe instanceof AnvilRecipe anvilRecipe)){ return false;}
+
+        ItemStack tool = player.getMainHandItem();
+
+        return worldPosition.distToCenterSqr(player.position()) < 2 && anvilRecipe.tool().test(tool);
     }
 
-    public abstract void handleHit(float accuracy, float progress, float volume);
+    public float getHitMultiplier() {
+        return hitMultiplier;
+    }
+
+    public float getRecipeProgress() {
+        return recipeProgress;
+    }
+
+    public float getBaseHit(){
+        var holder = getValidRecipe(new SingleRecipeInput(getItem(0)));
+        return holder.map(anvilRecipeRecipeHolder -> anvilRecipeRecipeHolder.value().baseHit()).orElse(0f);
+    }
+
+    public abstract void onHit(float accuracy, float progress, float volume);
 
     private Stream<RecipeHolder<AnvilRecipe>> getAllRecipes(){
         if (level == null) return Stream.empty();
@@ -116,102 +157,109 @@ public abstract class AbstractAnvilBlockEntity extends ItemHandlerBlockEntity {
         return recipeManager.getAllRecipesFor(MILFRecipeTypes.ANVIL).stream().filter(recipePredicate);
     }
 
-    private Optional<RecipeHolder<AnvilRecipe>> getValidRecipe(SingleRecipeInput input){
+    public Optional<RecipeHolder<AnvilRecipe>> getValidRecipe(SingleRecipeInput input){
         if (level == null) return Optional.empty();
 
         return getAllRecipes().filter(holder -> holder.value().matches(input, level)).findFirst();
     }
 
-    public class AnvilItemHandler extends AbstractBEItemHandler {
-        public AnvilItemHandler(int size) {
-            super(size);
-        }
+    public float getHitProgress(float accuracy){
+        return Mth.clamp(getBaseHit() * hitMultiplier, getBaseHit() , 1f);
+    }
 
-        @Override
-        public int getSlotLimit(int slot) {
-            return currentRecipeInputCount;
-        }
+    public boolean canNextHitCraft(float accuracy) {
+        return recipeProgress + getHitProgress(accuracy)>=1;
+    }
 
-        @Override
-        public boolean isItemValid(int slot, ItemStack stack) {
-            if (stack.isEmpty() || level == null) return false;
+    public void handleHit(float accuracy, float volume){
+        if(level == null) return;
 
-            var recipe = getValidRecipe(new SingleRecipeInput(stack.copyWithCount(64)));
-
-            if(recipe.isPresent()){
-                currentRecipeMaxHit = recipe.get().value().maxHit();
-                currentRecipeInputCount = recipe.get().value().input().count();
-                return true;
+        if(accuracy < 0){
+            if(hitMultiplier != 1f){
+                hitMultiplier=1;
+                setChanged();
             }
 
-            return false;
-
-
+            return;
         }
 
-        @Override
-        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if(level == null) return super.insertItem(slot, stack, simulate);
-            int seed =  level.random.nextInt(109, 109109);
-            if(!getStackInSlot(slot).isEmpty()) seed = getStackInSlot(slot).getOrDefault(MILFDataComponents.RANDOM_SEED, seed);
-            ItemStack toInsert = stack.copy();
-            toInsert.set(MILFDataComponents.RANDOM_SEED,seed);
-            return super.insertItem(slot, toInsert, simulate);
+        recipeProgress = Mth.approach(recipeProgress, 1, getHitProgress(accuracy));
 
+        if(accuracy == 1) {
+            hitMultiplier= Mth.approach(hitMultiplier, maxSpeedMultiplier, 0.5f);
+        } else {
+            hitMultiplier=1;
         }
 
-        @Override
-        protected void onContentsChanged(int slot) {
+        if(recipeProgress == 1){
+            recipeProgress = 0;
+            onHit(accuracy,recipeProgress,hitMultiplier);
+            craft();
 
-            ItemStack stack = getStackInSlot(slot);
-            var recipe = getValidRecipe(new SingleRecipeInput(stack));
+        } else {
+            regenerateSeed();
+            onHit(accuracy,recipeProgress,hitMultiplier);
 
-            if(recipe.isPresent()){
-                currentRecipeMaxHit = recipe.get().value().maxHit();
-                currentRecipeInputCount = recipe.get().value().input().count();
-            } else {
-                currentRecipeMaxHit = 0;
-                currentRecipeInputCount = 64;
+        }
+        setChanged();
+    }
+
+    public void craft(){
+        if(currentRecipeId == null){return;}
+
+        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
+        if(currentRecipe.isEmpty())return;
+
+        var recipe = currentRecipe.get().value();
+
+        if(!(recipe instanceof AnvilRecipe anvilRecipe)){ return;}
+
+        ItemStack output = anvilRecipe.output().copy();
+
+        for(int i = 0; i < output.getCount(); ++i){
+            Block.popResourceFromFace(level, worldPosition, Direction.UP, output.copyWithCount(1));
+        }
+
+
+        setItem(0, ItemStack.EMPTY);
+
+    }
+
+    public void regenerateSeed(){
+
+        if(level == null) return;
+
+        for (int i = getContainerSize() - 1; i >= 0; i--) {
+            ItemStack stack = getItem(i);
+
+            if(!stack.isEmpty()) {
+                Integer seed = stack.get(MILFDataComponents.RANDOM_SEED);
+                if( seed!= null){
+                    stack.set(MILFDataComponents.RANDOM_SEED, seed + level.random.nextInt(-26, 26));
+
+                } else {
+                    stack.set(MILFDataComponents.RANDOM_SEED, level.random.nextInt(109, 109109));
+
+                }
             }
 
-            setChanged();
         }
 
-        @Override
-        protected boolean testInput(ItemStack stack) {
-            return !stack.isEmpty();
-        }
 
-        @Override
-        public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            ItemStack stack = super.extractItem(slot, amount, simulate);
 
-            stack.remove(MILFDataComponents.RANDOM_SEED);
+    }
 
-            return stack;
-        }
+    @Override
+    public int getMaxStackSize() {
+        if(currentRecipeId == null) return super.getMaxStackSize();
+        var holder = getValidRecipe(new SingleRecipeInput(getItem(0).copyWithCount(64)));
+        return holder.map(anvilRecipeRecipeHolder -> anvilRecipeRecipeHolder.value().input().count()).orElseGet(super::getMaxStackSize);
+    }
 
-        public void extractAndDropResult(int slot){
-            if (level == null) return;
+    @Override
+    public void setChanged() {
+        super.setChanged();
 
-            ItemStack stack = getResult(extractItem(slot, currentRecipeInputCount, false)) ;
-
-            Block.popResourceFromFace(level, worldPosition, Direction.UP, stack);
-        }
-
-        public void regenerateSeed(){
-
-            if(level == null) return;
-
-            for (int i = getSlots() - 1; i >= 0; i--) {
-                ItemStack stack = getStackInSlot(i);
-
-                if(!stack.isEmpty()) stack.set(MILFDataComponents.RANDOM_SEED, level.random.nextInt(109, 109109));
-
-            }
-
-            setChanged();
-        }
     }
 
 }

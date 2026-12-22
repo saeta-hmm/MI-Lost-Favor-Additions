@@ -1,6 +1,8 @@
 package dev.saeta.milf.registries;
 
 import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.blocks.anvils.MILFAnvilScreen;
+import dev.saeta.milf.blocks.anvils.MILFAnvilScreenHandler;
 import dev.saeta.milf.blocks.chopping_block.ChoppingBlockScreen;
 import dev.saeta.milf.blocks.chopping_block.ChoppingBlockScreenHandler;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreen;
@@ -28,6 +30,7 @@ public class MILFMenuTypes {
     public static MenuType<CraftingPlatformScreenHandler> CRAFTING_PLATFORM = registerExtended(MILostFavor.locate("crafting_platform"), CraftingPlatformScreenHandler::new);
     public static MenuType<ChoppingBlockScreenHandler> CHOPPING_BLOCK = registerExtended(MILostFavor.locate("chopping_block"), ChoppingBlockScreenHandler::new);
     public static MenuType<TanningRackScreenHandler> TANNING_RACK = registerExtended(MILostFavor.locate("tanning_rack"), TanningRackScreenHandler::new);
+    public static MenuType<MILFAnvilScreenHandler> ANVIL = registerExtended(MILostFavor.locate("anvil"), MILFAnvilScreenHandler::new);
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(ResourceLocation id, MenuType.MenuSupplier<T> factory) {
         MenuType<T> type = new MenuType<>(factory, FeatureFlags.VANILLA_SET);
@@ -50,6 +53,7 @@ public class MILFMenuTypes {
         event.register(MILFMenuTypes.CRAFTING_PLATFORM, CraftingPlatformScreen::new);
         event.register(MILFMenuTypes.CHOPPING_BLOCK, ChoppingBlockScreen::new);
         event.register(MILFMenuTypes.TANNING_RACK, TanningRackScreen::new);
+        event.register(MILFMenuTypes.ANVIL, MILFAnvilScreen::new);
 
     }
 

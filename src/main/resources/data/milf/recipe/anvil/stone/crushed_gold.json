@@ -9,5 +9,8 @@
     "id": "milf:crushed_gold",
     "count": 1
   },
-  "maxHit": 0.65
+  "baseHit": 0.3,
+  "tool": {
+    "tag": "milf:hammers"
+  }
 }

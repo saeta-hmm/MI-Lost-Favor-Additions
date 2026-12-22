@@ -1,6 +1,7 @@
 package dev.saeta.milf.blocks.anvils;
 
 import dev.saeta.milf.blocks.DirectionalItemHandlerBlock;
+import dev.saeta.milf.blocks.DirectionalWorldInteractionBlock;
 import dev.saeta.milf.capabilities.CapabilityProvider;
 import dev.saeta.milf.registries.MILFItemTags;
 import net.minecraft.core.BlockPos;
@@ -21,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.HashMap;
 
-public abstract class AbstractAnvilBlock extends DirectionalItemHandlerBlock implements CapabilityProvider {
+public abstract class AbstractAnvilBlock extends DirectionalWorldInteractionBlock{
 
     private static final HashMap<Direction, VoxelShape> SHAPES = new HashMap<>();
 
@@ -91,16 +92,6 @@ public abstract class AbstractAnvilBlock extends DirectionalItemHandlerBlock imp
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getClockWise());
-    }
-
-    @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(stack.is(MILFItemTags.HAMMERS)) {
-
-            return ItemInteractionResult.SUCCESS;
-        }
-
-        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
 }

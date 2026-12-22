@@ -22,28 +22,10 @@ public class StoneAnvilBlock extends AbstractAnvilBlock {
     }
 
     @Override
-    public SoundEvent getInsertSound(boolean isFailed, UseItemOnContext context) {
-        return isFailed ? SoundEvents.STONE_BREAK : SoundEvents.STONE_HIT;
-    }
-
-    @Override
-    public SoundEvent getExtractSound(UseItemOnContext context) {
-        return SoundEvents.STONE_BREAK;
-    }
-
-    @Override
     protected MapCodec<? extends BaseDirectionalEntityBlock> codec() {
         return CODEC;
     }
 
-    @Override
-    public void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK,
-                MILFBlockEntities.STONE_ANVIL.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
-        );
-    }
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

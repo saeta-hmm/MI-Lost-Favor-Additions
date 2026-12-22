@@ -27,26 +27,8 @@ public class BronzeAnvilBlock extends AbstractAnvilBlock {
     }
 
     @Override
-    public SoundEvent getInsertSound(boolean isFailed, UseItemOnContext context) {
-        return isFailed ? SoundEvents.IRON_GOLEM_STEP : SoundEvents.ANVIL_HIT;
-    }
-
-    @Override
-    public SoundEvent getExtractSound(UseItemOnContext context) {
-        return SoundEvents.IRON_GOLEM_STEP;
-    }
-
-    @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BronzeAnvilBlockEntity(pos, state);
     }
 
-    @Override
-    public void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK,
-                MILFBlockEntities.BRONZE_ANVIL.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
-        );
-    }
 }

@@ -28,7 +28,6 @@ import java.util.Optional;
 
 public class TanningRackBlockEntity extends WorldInteractionBlockEntity {
 
-    private Optional<ResourceLocation> currentRecipeId = Optional.empty();
     private int segmentsMask = 0;
 
     private final static int VALUE_MASK = (1 << 3) - 1;
@@ -90,9 +89,9 @@ public class TanningRackBlockEntity extends WorldInteractionBlockEntity {
     }
 
     public void craft(){
-        if(currentRecipeId.isEmpty()){return;}
+        if(currentRecipeId==null){return;}
 
-        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId.get());
+        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
         if(currentRecipe.isEmpty())return;
 
         var recipe = currentRecipe.get().value();
@@ -108,19 +107,6 @@ public class TanningRackBlockEntity extends WorldInteractionBlockEntity {
 
         setItem(0, ItemStack.EMPTY);
 
-    }
-
-    public boolean isEmpty(){
-        return getItem(0).isEmpty();
-    }
-
-    public Optional<ResourceLocation> getCurrentRecipeId() {
-        return currentRecipeId;
-    }
-
-    @Override
-    protected Component getDefaultName() {
-        return Component.translatable("block.milf.tanning_rack");
     }
 
     @Override
@@ -153,39 +139,26 @@ public class TanningRackBlockEntity extends WorldInteractionBlockEntity {
     }
 
     @Override
+    protected void updateCurrentRecipeId() {
+        var holder = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.TANNING_RACK, new SingleRecipeInput(getItem(0)));
+        currentRecipeId = holder.map(RecipeHolder::id).orElse(null);
+    }
+
+    @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         if(!getItem(slot).isEmpty()){ return false; }
         var holder = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.TANNING_RACK, new SingleRecipeInput(stack));
         return holder.isPresent();
     }
 
-    @Override
-    public boolean stillValid(Player player) {
-        Level level = getLevel();
-        if (level == null) {
-            return false;
-        } else {
-            return level.getBlockEntity(worldPosition) == this
-                    && player.canInteractWithBlock(worldPosition, -2)
-                    && !player.getMainHandItem().isEmpty()
-                    && (currentRecipeId.isEmpty() || canOpen(player));
-        }
-    }
-
-    @Override
-    public void setChanged() {
-        var holder = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.TANNING_RACK, new SingleRecipeInput(getItem(0)));
-        currentRecipeId = holder.map(RecipeHolder::id);
-        super.setChanged();
-    }
 
     @Override
     public boolean canOpen(Player player) {
-        if(currentRecipeId.isEmpty()){return false;}
+        if(currentRecipeId==null){return false;}
 
         if(getBlockState().getValue(TanningRackBlock.FACING).getOpposite() != player.getDirection()) return false;
 
-        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId.get());
+        var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
         if(currentRecipe.isEmpty())return false;
 
         var recipe = currentRecipe.get().value();
@@ -201,20 +174,12 @@ public class TanningRackBlockEntity extends WorldInteractionBlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
 
-        currentRecipeId.ifPresent(resourceLocation -> tag.putString("currentRecipeId", resourceLocation.toString()));
-
         tag.putInt("segmentsMask", segmentsMask);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-
-        if(tag.contains("currentRecipeId")){
-            currentRecipeId = Optional.ofNullable(ResourceLocation.tryParse(tag.getString("currentRecipeId")));
-        } else {
-            currentRecipeId = Optional.empty();
-        }
 
         if(tag.contains("segmentsMask")){
             segmentsMask = tag.getInt("segmentsMask");

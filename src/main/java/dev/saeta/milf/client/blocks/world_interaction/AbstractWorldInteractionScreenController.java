@@ -57,22 +57,30 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
         prevToolPrepareAnimationProgress = toolPrepareAnimationProgress;
         prevItemPrepareAnimationProgress = itemPrepareAnimationProgress;
 
-        if(useTicks != 0){
-            useTicks--;
-            itemPrepareAnimationProgress = Mth.approach(itemPrepareAnimationProgress, 1, 0.18f);
-        } else {
-            itemPrepareAnimationProgress = Mth.approach(itemPrepareAnimationProgress, 0, -0.09f);
+        if(shouldIncreasePrepareAnimProgress()){
+            itemPrepareAnimationProgress = Mth.approach(itemPrepareAnimationProgress, 1, getItemPrepareAnimationIncreaseSpeed());
+        }
+
+        if(shouldDecreasePrepareAnimProgress()){
+            itemPrepareAnimationProgress = Mth.approach(itemPrepareAnimationProgress, 0, getItemPrepareAnimationDecreaseSpeed());
             if(itemPrepareAnimationProgress == 0){
                 shouldRenderLeftHand = false;
+                onOffhandAnimationEnd();
             }
+        }
+
+        if(useTicks != 0){
+            useTicks--;
+
         }
 
         if(Minecraft.getInstance().screen == screen){
             prepareAnimationProgress = Mth.approach(prepareAnimationProgress, 1, 0.18f);
-            if(shouldTryRefill && useTicks == 0){
+            if(shouldTryRefill && canRefill()){
                 shouldRenderOffhandItem = false;
                 shouldTryRefill = false;
                 PacketDistributor.sendToServer(new WorldInteractionBlockRefillPayload(screen.getMenu().getBlockEntity().getBlockPos()));
+                onRefill();
             }
         } else {
             prepareAnimationProgress = 0;
@@ -107,6 +115,33 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
 
     }
 
+    public boolean canRefill(){
+        return useTicks == 0;
+    }
+
+    public void onRefill(){
+
+    }
+
+    public void onOffhandAnimationEnd(){
+
+    }
+
+    public boolean shouldIncreasePrepareAnimProgress(){
+        return useTicks != 0;
+    }
+
+    public boolean shouldDecreasePrepareAnimProgress(){
+        return useTicks == 0;
+    }
+
+    public float getItemPrepareAnimationIncreaseSpeed(){
+        return 0.18f;
+    }
+
+    public float getItemPrepareAnimationDecreaseSpeed(){
+        return -0.09f;
+    }
     public void onRenderHand(RenderHandEvent event) {
 
         if(isRenderingArms) return;
@@ -232,7 +267,7 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             float normX,
             float normY
     ){
-        poseStack.translate(0.27, 0.64, -0.15);
+        poseStack.translate(0.27, 0.64, -0.13);
 
         poseStack.mulPose(Axis.XP.rotationDegrees(0));
 

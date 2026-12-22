@@ -8,5 +8,9 @@
   "output": {
     "id": "minecraft:iron_ingot",
     "count": 1
+  },
+  "baseHit": 0.05,
+  "tool": {
+    "tag": "milf:hammers"
   }
 }
