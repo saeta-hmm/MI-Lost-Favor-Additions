@@ -2,12 +2,12 @@ package dev.saeta.milf.client.items.ms_s_second_order;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.client.items.AbstractUsableItemHandler;
 import dev.saeta.milf.networking.payloads.MSSSecondOrderPayload;
 import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
@@ -27,7 +27,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -35,73 +34,135 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.io.IOException;
 
-@EventBusSubscriber(modid = MILostFavor.MOD_ID, value = Dist.CLIENT)
-public class MSSSecondOrder {
+public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
+
     private final static ResourceLocation SHADER = MILostFavor.locate("shaders/post/static.json");
     private final static ResourceLocation SCREEN_SHADER = MILostFavor.locate("shaders/post/static_screen.json");
-    private static int shaderProgressTicks;
-    private static int shaderProgressPrevTicks;
 
-    private static PostChain screenPostChain;
-    private static PostChain staticPostChain;
-
-    private static RenderTarget staticInput;
-    private static RenderTarget staticOutput;
-
-    private final static int MAX_USE_TICKS = 18;
     private final static int MAX_SHADER_TICKS = 20;
 
-    private static boolean isRenderingArms = false;
-    private static boolean isPrimed = false;
+    private int shaderProgressTicks;
+    private int shaderProgressPrevTicks;
 
-    private static float prepareAnimationProgress = 0;
-    private static float prevPrepareAnimationProgress = 0;
+    private float currentAlpha = 0f;
 
-    private static int useTicks = 0;
-    private static int prevUseTicks = 0;
+    private PostChain screenPostChain;
+    private PostChain staticPostChain;
 
-    private static float currentAlpha = 0f;
+    private RenderTarget staticInput;
+    private RenderTarget staticOutput;
+
+    private Vec3 currentTpPos = null;
+    private Vec3 lastValidPos = null;
+    private int validPosTicks = 0;
+
+    private int lastWidth = -1;
+    private int lastHeight = -1;
 
 
-    private static boolean isRecovering = false;
 
-    private static Vec3 currentTpPos = null;
-    private static Vec3 lastValidPos = null;
-    private static int validPosTicks = 0;
+    public MSSSecondOrderUseHandler() {
+        super(18);
+        this.preAnimationFraction = 0.3f;
+    }
 
-    private static int lastWidth = -1;
-    private static int lastHeight = -1;
+    @Override
+    protected boolean stillValid() {
+        return Minecraft.getInstance().player != null && Minecraft.getInstance().player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS);
+    }
 
-    @SubscribeEvent
-    public static void onRenderFrame(RenderFrameEvent.Post event) {
-        if(screenPostChain != null) {
-            Player player = Minecraft.getInstance().player;
-            if(player != null) {
+    @Override
+    protected boolean canUse() {
+        return isPrimed && useTicks == 0 && currentTpPos != null && !Minecraft.getInstance().player.getCooldowns().isOnCooldown(Minecraft.getInstance().player.getMainHandItem().getItem());
+    }
 
-                float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-                float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
-                float progress = (float) shaderProgressTicks / MAX_SHADER_TICKS;
+    @Override
+    public void onTick() {
+        shaderProgressPrevTicks = shaderProgressTicks;
+        super.onTick();
+    }
 
-                progress = Mth.lerp(partialTick, prevProgress, progress);
-
-                screenPostChain.setUniform("Intensity", progress);
-
-                screenPostChain.process(partialTick);
-
+    @Override
+    protected void onPrimedTick() {
+        super.onPrimedTick();
+        currentAlpha = Mth.approach(currentAlpha, 1, currentAlpha * currentAlpha  + 0.03f);
+        if(shaderProgressTicks < MAX_SHADER_TICKS / 8){
+            shaderProgressTicks++;
+        } else if (shaderProgressTicks > MAX_SHADER_TICKS / 8){
+            shaderProgressTicks--;
+            currentAlpha = Mth.approach(currentAlpha, 0, currentAlpha * currentAlpha  - 0.03f);
+        }
+        if(validPosTicks > 0){
+            validPosTicks--;
+            if(validPosTicks == 0){
+                lastValidPos = null;
             }
+        }
+        ensureInitialized(Minecraft.getInstance());
+    }
 
+    @Override
+    protected void onUnprimedTick() {
+        super.onUnprimedTick();
+        if(shaderProgressTicks > 0) {
+            shaderProgressTicks --;
+        } else {
+            closeChain();
         }
     }
 
-    private static void ensureInitialized(Minecraft minecraft) {
+    @Override
+    public boolean onRightClick(boolean isPress) {
+        validPosTicks = 0;
+        lastValidPos = null;
+        if(!isPress) currentAlpha = 0f;
+        return super.onRightClick(isPress);
+    }
+
+    @Override
+    public boolean shouldConsumeLMB() {
+        return useTicks != 0;
+    }
+
+    @Override
+    public void onUse() {
+        useTicks = maxUseTicks;
+
+        currentAlpha = 0;
+        shaderProgressTicks = MAX_SHADER_TICKS;
+
+        PacketDistributor.sendToServer(new MSSSecondOrderPayload(currentTpPos));
+        super.onUse();
+    }
+
+    @Override
+    protected boolean canEliminateMeself() {
+        return shaderProgressTicks == 0;
+    }
+
+    private void closeChain(){
+        if(screenPostChain != null){
+            screenPostChain.close();
+            screenPostChain = null;
+
+
+
+        }
+        if(staticPostChain != null){
+            staticPostChain.close();
+            staticPostChain = null;
+            staticInput = null;
+            staticOutput = null;
+        }
+    }
+
+    private void ensureInitialized(Minecraft minecraft) {
         Window window = minecraft.getWindow();
         int width = window.getWidth();
         int height = window.getHeight();
@@ -153,192 +214,36 @@ public class MSSSecondOrder {
 
     }
 
-    private static void closeChain(){
-        if(screenPostChain != null){
-            screenPostChain.close();
-            screenPostChain = null;
+    @Override
+    public void onDeath() {
+        closeChain();
+        super.onDeath();
+    }
 
 
+    @Override
+    public void onRenderFrame(RenderFrameEvent.Post event) {
+        if(screenPostChain != null) {
+            Player player = Minecraft.getInstance().player;
+            if(player != null) {
 
-        }
-        if(staticPostChain != null){
-            staticPostChain.close();
-            staticPostChain = null;
-            staticInput = null;
-            staticOutput = null;
+                float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+                float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
+                float progress = (float) shaderProgressTicks / MAX_SHADER_TICKS;
+
+                progress = Mth.lerp(partialTick, prevProgress, progress);
+
+                screenPostChain.setUniform("Intensity", progress);
+
+                screenPostChain.process(partialTick);
+
+            }
+
         }
     }
 
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event){
-        prevPrepareAnimationProgress = prepareAnimationProgress;
-        prevUseTicks = useTicks;
-        shaderProgressPrevTicks = shaderProgressTicks;
-
-        if(isPrimed) {
-
-            prepareAnimationProgress = Mth.approach(prepareAnimationProgress, 1, 0.2f);
-            currentAlpha = Mth.approach(currentAlpha, 1, currentAlpha * currentAlpha  + 0.03f);
-            if(shaderProgressTicks < MAX_SHADER_TICKS / 8){
-                shaderProgressTicks++;
-            } else if (shaderProgressTicks > MAX_SHADER_TICKS / 8){
-                shaderProgressTicks--;
-                currentAlpha = Mth.approach(currentAlpha, 0, currentAlpha * currentAlpha  - 0.03f);
-            }
-            if(validPosTicks > 0){
-                validPosTicks--;
-                if(validPosTicks == 0){
-                    lastValidPos = null;
-                }
-            }
-            ensureInitialized(Minecraft.getInstance());
-        } else {
-            if(shaderProgressTicks > 0) {
-                shaderProgressTicks --;
-            } else {
-                closeChain();
-            }
-        }
-
-        if(useTicks != 0){
-            useTicks--;
-//            if(useTicks == MAX_USE_TICKS / 2){
-//                prepareAnimationProgress = 0.6f;
-//            }
-        } else if(isRecovering){
-            isRecovering = false;
-        }
-
-    }
-
-    @SubscribeEvent
-    public static void handleClick(InputEvent.MouseButton.Pre event){
-
-        if(event.getButton() == InputConstants.MOUSE_BUTTON_RIGHT ){
-
-            if(event.getAction() == InputConstants.PRESS){
-
-                Minecraft minecraft = Minecraft.getInstance();
-
-                Player player = minecraft.player;
-                if (player != null && minecraft.screen == null && player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) {
-                    isPrimed = true;
-                    validPosTicks = 0;
-                    lastValidPos = null;
-                }
-
-
-            } else if (event.getAction() == InputConstants.RELEASE){
-                if(isPrimed) {
-                    isPrimed = false;
-                    prepareAnimationProgress = 0;
-                    currentAlpha = 0;
-                }
-            }
-
-        }
-
-        if(isPrimed && event.getButton() == InputConstants.MOUSE_BUTTON_LEFT){
-
-            Minecraft minecraft = Minecraft.getInstance();
-            Player player = minecraft.player;
-
-            if (player == null) return;
-
-            if(!player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) {
-                isPrimed = false;
-                prepareAnimationProgress = 0;
-                currentAlpha = 0;
-                return;
-            }
-
-            if(event.getAction() == InputConstants.RELEASE) {
-                event.setCanceled(true);
-            } else {
-
-                if(useTicks == 0){
-
-                    if(currentTpPos != null && !player.getCooldowns().isOnCooldown(player.getMainHandItem().getItem())) {
-                        currentAlpha = 0;
-                        useTicks = MAX_USE_TICKS;
-                        shaderProgressTicks = MAX_SHADER_TICKS;
-
-                        PacketDistributor.sendToServer(new MSSSecondOrderPayload(currentTpPos));
-                        isRecovering = true;
-                    }
-
-
-
-                }
-
-                event.setCanceled(true);
-            }
-
-
-        }
-
-    }
-
-    @SubscribeEvent
-    public static void onRenderHand(RenderHandEvent event) {
-
-        if(isRenderingArms) return;
-
-        if(event.getHand() == InteractionHand.OFF_HAND) return;
-
-        if (!isPrimed) {
-            return;
-        }
-
-        LocalPlayer player = Minecraft.getInstance().player;
-
-        if(player == null) return;
-
-        if(!player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) {
-            isPrimed = false;
-            prepareAnimationProgress = 0;
-            currentAlpha = 0;
-            return;
-        }
-
-
-
-        event.setCanceled(true);
-
-        isRenderingArms = true;
-
-        if(player.getMainHandItem().is(MILFItems.MS_S_SECOND_ORDER)){
-            try{
-                renderRapierHands(
-                        event.getItemStack(),
-                        event.getPoseStack(),
-                        event.getMultiBufferSource(),
-                        event.getPackedLight()
-                );
-            } finally {
-                isRenderingArms = false;
-            }
-        } else {
-            try{
-                renderItemHands(
-                        event.getItemStack(),
-                        event.getPoseStack(),
-                        event.getMultiBufferSource(),
-                        event.getPackedLight()
-                );
-            } finally {
-                isRenderingArms = false;
-            }
-        }
-
-
-
-
-    }
-
-    @SubscribeEvent
-    public static void onRenderLevelStage(RenderLevelStageEvent event) {
-
+    @Override
+    public void onRenderLevelStage(RenderLevelStageEvent event) {
         if(!isPrimed) return;
 
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
@@ -351,11 +256,53 @@ public class MSSSecondOrder {
             }
 
         }
+    }
 
+    @Override
+    protected void applyPreAnimationTransforms(PoseStack poseStack, float preAnimationLocalProgress) {
+        preAnimationLocalProgress = RenderUtil.EasingFunctions.easeInExpo(preAnimationLocalProgress);
+        poseStack.translate(0, -preAnimationLocalProgress * 0.13, 0);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(preAnimationLocalProgress * 30f));
+        poseStack.mulPose(Axis.XN.rotationDegrees(preAnimationLocalProgress * 30f));
 
     }
 
-    private static void renderRapierHands(ItemStack stack, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight){
+    @Override
+    protected void renderHands(
+            ItemStack stack,
+            PoseStack poseStack,
+            MultiBufferSource multiBufferSource,
+            int packedLight,
+            float equipProgress,
+            float swingProgress,
+            float prepareAnimationLocalProgress
+    ) {
+        if(stack.is(MILFItems.MS_S_SECOND_ORDER)){
+            renderRapierHands(
+                    stack,
+                    poseStack,
+                    multiBufferSource,
+                    packedLight,
+                    prepareAnimationLocalProgress
+            );
+        } else {
+            renderItemHands(
+                    stack,
+                    poseStack,
+                    multiBufferSource,
+                    packedLight,
+                    prepareAnimationLocalProgress
+            );
+        }
+    }
+
+    private void renderRapierHands(
+            ItemStack stack,
+            PoseStack poseStack,
+            MultiBufferSource multiBufferSource,
+            int packedLight,
+            float prepareAnimationLocalProgress
+    ){
 
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -369,14 +316,13 @@ public class MSSSecondOrder {
         poseStack.pushPose();
 
 
-        float useProgress = (float) useTicks / MAX_USE_TICKS;
-        float prevUseProgress = (float) prevUseTicks / MAX_USE_TICKS;
+        float useProgress = (float) useTicks / maxUseTicks;
+        float prevUseProgress = (float) prevUseTicks / maxUseTicks;
 
         float interpolatedUseProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevUseProgress, useProgress);
         float easedUseProgress = RenderUtil.EasingFunctions.easeInOutSine(interpolatedUseProgress);
 
-        float interpolatedPrepareAnimationProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevPrepareAnimationProgress, prepareAnimationProgress);
-        float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(interpolatedPrepareAnimationProgress);
+        float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(prepareAnimationLocalProgress);
 
 
 
@@ -428,7 +374,13 @@ public class MSSSecondOrder {
 
     }
 
-    private static void renderItemHands(ItemStack stack, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight){
+    private void renderItemHands(
+            ItemStack stack,
+            PoseStack poseStack,
+            MultiBufferSource multiBufferSource,
+            int packedLight,
+            float prepareAnimationLocalProgress
+    ){
 
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -442,14 +394,13 @@ public class MSSSecondOrder {
         poseStack.pushPose();
 
 
-        float useProgress = (float) useTicks / MAX_USE_TICKS;
-        float prevUseProgress = (float) prevUseTicks / MAX_USE_TICKS;
+        float useProgress = (float) useTicks / maxUseTicks;
+        float prevUseProgress = (float) prevUseTicks / maxUseTicks;
 
         float interpolatedUseProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevUseProgress, useProgress);
         float easedUseProgress = RenderUtil.EasingFunctions.easeInOutExpo(interpolatedUseProgress);
 
-        float interpolatedPrepareAnimationProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevPrepareAnimationProgress, prepareAnimationProgress);
-        float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(interpolatedPrepareAnimationProgress);
+        float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(prepareAnimationLocalProgress);
 
 
 
@@ -505,7 +456,7 @@ public class MSSSecondOrder {
 
     }
 
-    private static void updateTpDestination() {
+    private void updateTpDestination() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
@@ -583,7 +534,7 @@ public class MSSSecondOrder {
         minecraft.getMainRenderTarget().bindWrite(false);
     }
 
-    private static void renderTpDestination() {
+    private void renderTpDestination() {
         Minecraft minecraft = Minecraft.getInstance();
 
         RenderSystem.setShaderColor(1f,1f,1f,1f);
@@ -606,7 +557,7 @@ public class MSSSecondOrder {
         minecraft.getMainRenderTarget().bindWrite(false);
     }
 
-    private static Vec3 getTargetPos(Player player, int maxDistance, int additionalDistance) {
+    private Vec3 getTargetPos(Player player, int maxDistance, int additionalDistance) {
         Vec3 eyePosition = player.getEyePosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
         Vec3 lookVector = player.getLookAngle();
 
@@ -649,5 +600,4 @@ public class MSSSecondOrder {
         return traceEnd;
 
     }
-
 }

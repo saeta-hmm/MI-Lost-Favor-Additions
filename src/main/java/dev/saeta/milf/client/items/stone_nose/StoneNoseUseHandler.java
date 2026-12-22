@@ -1,10 +1,10 @@
 package dev.saeta.milf.client.items.stone_nose;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.saeta.milf.MILostFavor;
+import dev.saeta.milf.client.items.AbstractUsableItemHandler;
 import dev.saeta.milf.items.StoneNoseItem;
 import dev.saeta.milf.networking.payloads.StoneNoseUsePayload;
 import dev.saeta.milf.registries.MILFItemTags;
@@ -21,74 +21,64 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.io.IOException;
 
-@EventBusSubscriber(modid = MILostFavor.MOD_ID, value = Dist.CLIENT)
-public class StoneNose {
-
+public class StoneNoseUseHandler extends AbstractUsableItemHandler {
     private final static ResourceLocation SHADER = MILostFavor.locate("shaders/post/recall_concoction.json");
-    private final static int MAX_USE_TICKS = StoneNoseItem.USE_TICKS;
     private final static float NOSE_SCALE = 1.7f;
 
-    private static boolean isRenderingArms = false;
-    private static boolean isPrimed = false;
-    private static boolean isHolding = false;
+    private int shaderProgressTicks;
+    private int shaderProgressPrevTicks;
+    private int MAX_SHADER_TICKS = maxUseTicks;
 
-    private static float prepareAnimationProgress = 0;
-    private static float prevPrepareAnimationProgress = 0;
+    private PostChain postChain;
+    private int lastWidth = -1;
+    private int lastHeight = -1;
 
-    private static int shaderProgressTicks;
-    private static int shaderProgressPrevTicks;
-    private final static int MAX_SHADER_TICKS = MAX_USE_TICKS;
+    public StoneNoseUseHandler() {
+        super(StoneNoseItem.USE_TICKS);
+        this.prepareAnimationSpeed = 0.12f;
+    }
 
-    private static int useTicks = 0;
-    private static int prevUseTicks = 0;
-
-    private static PostChain postChain;
-    private static int lastWidth = -1;
-    private static int lastHeight = -1;
-
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event) {
-        prevPrepareAnimationProgress = prepareAnimationProgress;
-        prevUseTicks = useTicks;
-        shaderProgressPrevTicks = shaderProgressTicks;
-
-        if (isPrimed) {
-
-            prepareAnimationProgress = Mth.approach(prepareAnimationProgress, 1, 0.12f);
-
+    @Override
+    public void handleInteractions(InputEvent.MouseButton.InteractionKeyMappingTriggered event) {
+        if(isPrimed && event.getHand() == InteractionHand.OFF_HAND) {
+            event.setSwingHand(false);
+            event.setCanceled(true);
         }
+    }
 
-        if(isHolding) {
-            if(useTicks < MAX_USE_TICKS) {
+    @Override
+    public void onTick() {
+        shaderProgressPrevTicks = shaderProgressTicks;
+        super.onTick();
+        if(isHoldingLMB && isPrimed){
+            if(useTicks < maxUseTicks){
                 useTicks++;
             }
-            if(shaderProgressTicks < MAX_USE_TICKS) {
+
+            if(shaderProgressTicks < maxUseTicks){
                 shaderProgressTicks++;
             }
+
             getOrLoadChain(Minecraft.getInstance());
-            if(useTicks == MAX_USE_TICKS * 3/4) {
+            if(useTicks == maxUseTicks * 3/4) {
                 Minecraft.getInstance().player.playSound(SoundEvents.SNIFFER_SNIFFING);
             }
-            if(useTicks == MAX_USE_TICKS ) {
+            if(useTicks == maxUseTicks ) {
                 useTicks = 0;
                 Minecraft.getInstance().player.playSound(SoundEvents.TURTLE_AMBIENT_LAND, 1.9f, 1.4f);
                 PacketDistributor.sendToServer(new StoneNoseUsePayload());
                 isPrimed = false;
-                isHolding = false;
+                isHoldingLMB = false;
                 prepareAnimationProgress = 0;
             }
         } else {
@@ -101,66 +91,18 @@ public class StoneNose {
                 closeChain();
             }
         }
-
-
     }
 
-    @SubscribeEvent
-    public static void handleClick(InputEvent.MouseButton.Pre event) {
-
-        if (event.getButton() == InputConstants.MOUSE_BUTTON_RIGHT) {
-
-            if (event.getAction() == InputConstants.PRESS) {
-
-                Minecraft minecraft = Minecraft.getInstance();
-
-                Player player = minecraft.player;
-                if (player != null && minecraft.screen == null && player.getMainHandItem().is(MILFItemTags.STONE_NOSES)) isPrimed = true;
-
-
-            } else if (event.getAction() == InputConstants.RELEASE) {
-                if (isPrimed) {
-                    isPrimed = false;
-                    isHolding = false;
-                    prepareAnimationProgress = 0;
-
-                }
-            }
-
+    @Override
+    public boolean onLeftClick(boolean isPress) {
+        if(!isPress){
+            useTicks = 0;
         }
-
-        if (isPrimed && event.getButton() == InputConstants.MOUSE_BUTTON_LEFT) {
-
-            Minecraft minecraft = Minecraft.getInstance();
-            Player player = minecraft.player;
-
-            if (player == null) return;
-
-            if (!player.getMainHandItem().is(MILFItemTags.STONE_NOSES)) {
-                isPrimed = false;
-                prepareAnimationProgress = 0;
-
-                return;
-            }
-
-            if (event.getAction() == InputConstants.RELEASE) {
-                isHolding = false;
-                useTicks = 0;
-                event.setCanceled(true);
-            } else {
-
-                isHolding = true;
-
-                event.setCanceled(true);
-            }
-
-
-        }
-
+        return super.onLeftClick(isPress);
     }
 
-    @SubscribeEvent
-    public static void onRenderFrame(RenderFrameEvent.Post event) {
+    @Override
+    public void onRenderFrame(RenderFrameEvent.Post event) {
         if(postChain != null) {
             Player player = Minecraft.getInstance().player;
             if(player != null) {
@@ -181,7 +123,7 @@ public class StoneNose {
         }
     }
 
-    private static PostChain getOrLoadChain(Minecraft minecraft) {
+    private PostChain getOrLoadChain(Minecraft minecraft) {
         Window window = minecraft.getWindow();
         int width = window.getWidth();
         int height = window.getHeight();
@@ -211,42 +153,61 @@ public class StoneNose {
         return postChain;
     }
 
-    private static void closeChain(){
+    private void closeChain(){
         if(postChain != null){
             postChain.close();
             postChain = null;
         }
     }
 
-    @SubscribeEvent
-    public static void onRenderHand(RenderHandEvent event) {
-
-        if (isRenderingArms) return;
-
-        if (isPrimed) {
-
-            event.setCanceled(true);
-
-            isRenderingArms = true;
-
-            try {
-                renderHands(
-                        event.getItemStack(),
-                        event.getPoseStack(),
-                        event.getMultiBufferSource(),
-                        event.getPackedLight()
-                );
-            } finally {
-                isRenderingArms = false;
-            }
-
-        }
-
+    @Override
+    public boolean isTicking() {
+        return false;
     }
 
-    private static void renderHands(ItemStack stack, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
+    @Override
+    protected boolean stillValid() {
+        return Minecraft.getInstance().player != null && Minecraft.getInstance().player.getMainHandItem().is(MILFItemTags.STONE_NOSES);
+    }
+
+    @Override
+    protected boolean canUse() {
+        return isPrimed;
+    }
+
+    @Override
+    public void onDeath() {
+        closeChain();
+        super.onDeath();
+    }
+
+    @Override
+    public boolean shouldRenderOffhand() {
+        return false;
+    }
+
+    @Override
+    public boolean shouldConsumeLMB() {
+        return isPrimed;
+    }
 
 
+
+    @Override
+    protected boolean canEliminateMeself() {
+        return shaderProgressTicks == 0;
+    }
+
+    @Override
+    protected void renderHands(
+            ItemStack stack,
+            PoseStack poseStack,
+            MultiBufferSource multiBufferSource,
+            int packedLight,
+            float equipProgress,
+            float swingProgress,
+            float prepareAnimationLocalProgress
+    ) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
@@ -267,14 +228,13 @@ public class StoneNose {
 
         poseStack.pushPose();
 
-        float useProgress = (float) useTicks / MAX_USE_TICKS;
-        float prevUseProgress = (float) prevUseTicks / MAX_USE_TICKS;
+        float useProgress = (float) useTicks / maxUseTicks;
+        float prevUseProgress = (float) prevUseTicks / maxUseTicks;
 
         float interpolatedUseProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevUseProgress, useProgress);
         float easedUseProgress = RenderUtil.EasingFunctions.easeInOutExpo(interpolatedUseProgress);
 
-        float interpolatedPrepareAnimationProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevPrepareAnimationProgress, prepareAnimationProgress);
-        float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(interpolatedPrepareAnimationProgress);
+        float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(prepareAnimationLocalProgress);
 
         poseStack.translate(0.19 - 0.2 * easedPrepareAnimationProgress, -1.03 + 0.3 * easedPrepareAnimationProgress, -0.28);
         poseStack.mulPose(Axis.ZP.rotationDegrees(-180));
@@ -363,8 +323,5 @@ public class StoneNose {
 
 
         poseStack.popPose();
-
-
     }
-
 }

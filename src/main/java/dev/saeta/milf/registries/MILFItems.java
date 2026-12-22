@@ -88,6 +88,9 @@ public class MILFItems {
     public static final DeferredItem<Item> GRECALL_CONCOCTION_T2 = ITEMS.register("grecall_concoction_t2", () -> new GrecallConcoctionT2Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> MS_S_SECOND_ORDER = ITEMS.register("ms_s_second_order", () -> new MSSSecondOrderItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> REALITY_DESTABILIZER = ITEMS.register("reality_destabilizer", () -> new Item(new Item.Properties().stacksTo(1).durability(109)));
+    public static final DeferredItem<Item> GRAPPLING_GUN = ITEMS.register("grappling_gun", () -> new GrapplingGunItem(new Item.Properties().stacksTo(1)));
+
+    public static final DeferredItem<Item> ZIPPED_ZIPLINE = ITEMS.register("zipped_zipline", () -> new Item(new Item.Properties().stacksTo(19)));
 
     public static void register(IEventBus eventBus){
         ITEMS.register(eventBus);

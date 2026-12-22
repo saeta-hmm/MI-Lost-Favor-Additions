@@ -154,6 +154,9 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.MS_S_SECOND_ORDER);
                         output.accept(MILFItems.REALITY_DESTABILIZER);
 
+                        output.accept(MILFItems.GRAPPLING_GUN);
+                        output.accept(MILFItems.ZIPPED_ZIPLINE);
+
 
                         output.accept(MILFBlocks.SAETA_PLUSH);
                         output.accept(MILFBlocks.KISUNY_PLUSH);

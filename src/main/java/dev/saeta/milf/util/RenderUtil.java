@@ -66,6 +66,10 @@ public class RenderUtil {
         }
     }
 
+    public static float lerpClient(float prev, float current){
+        return Mth.lerp(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true), prev, current);
+    }
+
     public static int modifyAlpha(int color, float alphaPercent) {
         int a = (int) (((color >> 24) & 0xFF) * alphaPercent);
         int r = (color >> 16) & 0xFF;

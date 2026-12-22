@@ -66,6 +66,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFItems.GRECALL_CONCOCTION_T2.get());
         basicItem(MILFItems.STONE_NOSE.get());
         basicItem(MILFItems.NOSEAMINATION.get());
+        basicItem(MILFItems.ZIPPED_ZIPLINE.get());
 
 
         basicItem(MILFBlocks.UNFIRED_CLAY_MOLD_AXE.get().asItem());
@@ -95,6 +96,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         handheldItem(MILFItems.BIG_BULKY_DRILL.get());
         handheldItem(MILFItems.CLUNKY_DRILL.get());
         handheldItem(MILFItems.FIRESTARTER.get());
+        handheldItem(MILFItems.GRAPPLING_GUN.get());
 
         handheldItem(MILFItems.STONE_HAMMER.get());
         handheldItem(MILFItems.FLINT_CHISEL.get());
