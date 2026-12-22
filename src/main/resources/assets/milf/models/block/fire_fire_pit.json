@@ -1,0 +1,12 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made by Saeta",
+	"texture_size": [64, 64],
+	"textures": {
+		"0": "block/dirt",
+		"1": "milf:block/fire_fire_pit_stones",
+		"2": "milf:block/fire_fire_pit_base",
+		"particle": "milf:block/fire_fire_pit_stones"
+	},
+	"parent": "milf:block/fire_pit"
+}

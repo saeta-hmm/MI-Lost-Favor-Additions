@@ -170,6 +170,15 @@ public class MILFBlocks {
             (block) -> new FirePitBlockItem(block.get(), new Item.Properties())
     );
 
+    public static final DeferredBlock<FirePitBlock> FIRE_FIRE_PIT = registerBlock("fire_fire_pit",
+            () -> new FirePitBlock(BlockBehaviour.Properties.of()
+                    .sound(SoundType.ROOTED_DIRT)
+                    .strength(0.6F,0.8f)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0)),
+            (block) -> new FirePitBlockItem(block.get(), new Item.Properties())
+    );
+
     public static final DeferredBlock<BloomeryBaseBlock> BLOOMERY_BASE = registerBlock("bloomery_base",
             () -> new BloomeryBaseBlock(BlockBehaviour.Properties.of()
                     .sound(SoundType.DECORATED_POT)

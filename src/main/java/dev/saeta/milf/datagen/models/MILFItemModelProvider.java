@@ -78,6 +78,8 @@ public class MILFItemModelProvider extends ItemModelProvider {
 
         basicItem(MILFBlocks.STONE_BASIN.get().asItem());
         basicItem(MILFBlocks.FIRE_PIT.get().asItem());
+        basicItem(MILFBlocks.FIRE_FIRE_PIT.get().asItem());
+
         basicItem(MILFBlocks.BLOOMERY_BASE.get().asItem());
         basicItem(MILFBlocks.UNFIRED_BLOOMERY_BASE.get().asItem());
         basicItem(MILFBlocks.CLAY_PLATE.get().asItem());

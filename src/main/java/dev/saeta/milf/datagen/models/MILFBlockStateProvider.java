@@ -158,7 +158,8 @@ public class MILFBlockStateProvider extends BlockStateProvider {
 
         clayCrucible(MILFBlocks.CLAY_CRUCIBLE);
 
-        firePit(MILFBlocks.FIRE_PIT);
+        firePit(MILFBlocks.FIRE_PIT, models().getExistingFile(MILostFavor.locate("block/fire_pit")));
+        firePit(MILFBlocks.FIRE_FIRE_PIT, models().getExistingFile(MILostFavor.locate("block/fire_fire_pit")));
 
         unfiredAnvilHalfMold(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF);
 
@@ -219,10 +220,10 @@ public class MILFBlockStateProvider extends BlockStateProvider {
         );
     }
 
-    private void firePit(DeferredBlock<FirePitBlock> block){
+    private void firePit(DeferredBlock<FirePitBlock> block, ModelFile.ExistingModelFile baseModel){
         getMultipartBuilder(block.get())
                 .part()
-                .modelFile(models().getExistingFile(MILostFavor.locate("block/fire_pit")))
+                .modelFile(baseModel)
                 .addModel()
                 .end()
 

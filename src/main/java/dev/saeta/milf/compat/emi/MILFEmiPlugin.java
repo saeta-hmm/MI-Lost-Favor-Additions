@@ -4,6 +4,7 @@ import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipe;
+import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.Bounds;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreen;
@@ -12,10 +13,7 @@ import dev.saeta.milf.compat.emi.items.StoneNoseEmiItem;
 import dev.saeta.milf.compat.emi.recipes.*;
 import dev.saeta.milf.recipes.anvil.AnvilTier;
 import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
-import dev.saeta.milf.registries.MILFBlocks;
-import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.registries.MILFMenuTypes;
-import dev.saeta.milf.registries.MILFRecipeTypes;
+import dev.saeta.milf.registries.*;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -71,19 +69,19 @@ public class MILFEmiPlugin implements EmiPlugin {
 
         registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE_KILN, EmiStack.of(MILFBlocks.KILN));
         registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE_KILN, EmiStack.of(MILFBlocks.CLAY_CRUCIBLE));
-        registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE_KILN, EmiStack.of(MILFBlocks.FIRE_PIT));
+        registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE_KILN, EmiIngredient.of(MILFBlockTags.FIRE_PITS));
         registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE_KILN, EmiStack.of(MILFItems.FIRESTARTER));
 
-        registry.addWorkstation(MILFEmiRecipeCategories.PIT_FIRING, EmiStack.of(MILFBlocks.FIRE_PIT));
+        registry.addWorkstation(MILFEmiRecipeCategories.PIT_FIRING, EmiIngredient.of(MILFBlockTags.FIRE_PITS));
         registry.addWorkstation(MILFEmiRecipeCategories.PIT_FIRING, EmiStack.of(MILFItems.FIRESTARTER));
 
 
-        registry.addWorkstation(MILFEmiRecipeCategories.FIRE_PIT_COOKING, EmiStack.of(MILFBlocks.FIRE_PIT));
+        registry.addWorkstation(MILFEmiRecipeCategories.FIRE_PIT_COOKING, EmiIngredient.of(MILFBlockTags.FIRE_PITS));
         registry.addWorkstation(MILFEmiRecipeCategories.FIRE_PIT_COOKING, EmiStack.of(MILFBlocks.ROASTING_CONTRAPTION));
         registry.addWorkstation(MILFEmiRecipeCategories.FIRE_PIT_COOKING, EmiStack.of(MILFItems.FIRESTARTER));
 
         registry.addWorkstation(MILFEmiRecipeCategories.KILN_SMELTING, EmiStack.of(MILFBlocks.KILN));
-        registry.addWorkstation(MILFEmiRecipeCategories.KILN_SMELTING, EmiStack.of(MILFBlocks.FIRE_PIT));
+        registry.addWorkstation(MILFEmiRecipeCategories.KILN_SMELTING, EmiIngredient.of(MILFBlockTags.FIRE_PITS));
         registry.addWorkstation(MILFEmiRecipeCategories.KILN_SMELTING, EmiStack.of(MILFItems.FIRESTARTER));
 
         registry.addWorkstation(MILFEmiRecipeCategories.BRONZE_ANVIL, EmiStack.of(MILFBlocks.BRONZE_ANVIL));

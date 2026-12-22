@@ -120,6 +120,7 @@ public class MILFCreativeModeTabs {
 
                         output.accept(MILFBlocks.UNFIRED_BLOOMERY_BASE);
                         output.accept(MILFBlocks.BLOOMERY_BASE);
+                        output.accept(MILFBlocks.FIRE_FIRE_PIT);
 
 
                         output.accept(MILFBlocks.FIRE_PIT);

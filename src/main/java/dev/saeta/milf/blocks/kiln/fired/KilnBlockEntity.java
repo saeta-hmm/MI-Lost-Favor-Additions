@@ -154,13 +154,23 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
 
         if(isInProgress()) {
             progress++;
-            firePitBlockEntity.increaseBurnTicks(3);
+            if(level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_PIT)){
+                firePitBlockEntity.increaseBurnTicks(3);
+            } else if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_FIRE_PIT)){
+                firePitBlockEntity.increaseBurnTicks(1);
+            }
+
             return;
         }
 
         if((level.getBlockEntity(worldPosition.above()) instanceof ClayCrucibleBlockEntity clayCrucibleBlockEntity)){
             clayCrucibleBlockEntity.increaseProgress();
-            firePitBlockEntity.increaseBurnTicks(8);
+            if(level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_PIT)){
+                firePitBlockEntity.increaseBurnTicks(8);
+            } else if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_FIRE_PIT)){
+                clayCrucibleBlockEntity.increaseProgress();
+                firePitBlockEntity.increaseBurnTicks(4);
+            }
             return;
         }
 

@@ -59,7 +59,7 @@ public class MILFBlockEntities {
     );
 
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<FirePitBlockEntity>> FIRE_PIT = BLOCK_ENTITIES.register(
-            "fire_pit", () -> BlockEntityType.Builder.of(FirePitBlockEntity::new, MILFBlocks.FIRE_PIT.get()).build(null)
+            "fire_pit", () -> BlockEntityType.Builder.of(FirePitBlockEntity::new, MILFBlocks.FIRE_PIT.get(), MILFBlocks.FIRE_FIRE_PIT.get()).build(null)
     );
 
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<BloomeryBaseBlockEntity>> BLOOMERY_BASE = BLOCK_ENTITIES.register(

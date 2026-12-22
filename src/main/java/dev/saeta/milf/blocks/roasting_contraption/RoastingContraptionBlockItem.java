@@ -1,5 +1,6 @@
 package dev.saeta.milf.blocks.roasting_contraption;
 
+import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
@@ -19,7 +20,7 @@ public class RoastingContraptionBlockItem extends BlockItem {
         BlockPos pos = context.getClickedPos().below();
         BlockState targetState = level.getBlockState(pos);
 
-        return targetState.is(MILFBlocks.FIRE_PIT);
+        return targetState.is(MILFBlockTags.FIRE_PITS);
 
     }
 }

@@ -59,6 +59,12 @@ public class MILFBlockTagsProvider extends BlockTagsProvider {
                         MILFBlocks.FIRE_CLAY.get()
                 );
 
+        tag(MILFBlockTags.FIRE_PITS)
+                .add(
+                        MILFBlocks.FIRE_PIT.get(),
+                        MILFBlocks.FIRE_FIRE_PIT.get()
+                );
+
         tag(MILFBlockTags.UNFIRED_MOLDS)
                 .add(
                         MILFBlocks.UNFIRED_CLAY_PLATE.get(),

@@ -87,7 +87,7 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
             if (level != null && !level.isClientSide()) {
                 BlockState state = getBlockState();
 
-                if(state.is(MILFBlocks.FIRE_PIT) && !imDead) {
+                if(state.is(MILFBlockTags.FIRE_PITS) && !imDead) {
                     //MILostFavor.LOGGER.info("mushroom ━┳━　━┳━");
                     level.setBlock(worldPosition, state.setValue(FirePitBlock.LOGS, getLogCount()), Block.UPDATE_NONE);
                 }

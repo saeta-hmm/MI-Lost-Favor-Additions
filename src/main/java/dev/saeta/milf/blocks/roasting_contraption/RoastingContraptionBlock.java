@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import dev.saeta.milf.blocks.DirectionalItemHandlerBlock;
 import dev.saeta.milf.capabilities.CapabilityProvider;
 import dev.saeta.milf.registries.MILFBlockEntities;
+import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -127,7 +128,7 @@ public class RoastingContraptionBlock extends DirectionalItemHandlerBlock implem
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState stateBelow = level.getBlockState(pos.below());
-        return stateBelow.is(MILFBlocks.FIRE_PIT);
+        return stateBelow.is(MILFBlockTags.FIRE_PITS);
     }
 
     @Override

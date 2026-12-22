@@ -96,6 +96,8 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
 
         dropOther(MILFBlocks.FIRE_PIT.get(), Blocks.DIRT);
 
+        dropMultiple(MILFBlocks.FIRE_FIRE_PIT.get(), Blocks.DIRT);
+
         bloomeryDrop(MILFBlocks.BLOOMERY_BASE.get());
 
         add(MILFBlocks.BURNING_COAL.get(), noDrop());
