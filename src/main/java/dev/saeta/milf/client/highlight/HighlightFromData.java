@@ -43,41 +43,58 @@ public class HighlightFromData {
             BlockPos pos = blockHitResult.getBlockPos();
             BlockState blockState = level.getBlockState(pos);
 
-            HighlightColorGroup highlightColorGroup = blockState.getBlockHolder().getData(MILFDataMaps.HIGHLIGHT_COLOR_GROUPS);
+            List<HighlightColorGroup> highlightColorGroups = blockState.getBlockHolder().getData(MILFDataMaps.HIGHLIGHT_COLOR_GROUPS);
 
-            if (highlightColorGroup != null && (!highlightColorGroup.requiresItem() || highlightColorGroup.checkItem(minecraft.player.getMainHandItem()))) {
+            if(highlightColorGroups != null){
+                for(HighlightColorGroup highlightColorGroup : highlightColorGroups){
+                    if ((!highlightColorGroup.requiresItem() || highlightColorGroup.checkItem(minecraft.player.getMainHandItem())) &&
+                            highlightColorGroup.checkState(blockState) &&
+                            (!highlightColorGroup.requiresShift() || minecraft.player.isShiftKeyDown())
+                    ) {
 
-                HighlightRenderer.HighlightTarget target = new HighlightRenderer.HighlightTarget(pos, highlightColorGroup.color(), HighlightRenderer.Sources.DATA_MAP.id);
+                        HighlightRenderer.HighlightTarget target = new HighlightRenderer.HighlightTarget(pos, highlightColorGroup.color(), HighlightRenderer.Sources.DATA_MAP.id);
 
-                highlightColorGroup.tooltipLangKey().ifPresent(tooltipLangKey -> {
-                    target.attach(guiGraphics -> {
-                        Vec3 screenPos = RenderUtil.projectPosToScreen(pos.getCenter());
-                        if(screenPos == null) return;
+                        highlightColorGroup.tooltipLangKey().ifPresent(tooltipLangKey -> {
 
-                        PoseStack poseStack = guiGraphics.pose();
-                        poseStack.pushPose();
-                        poseStack.translate(screenPos.x, screenPos.y, screenPos.z);
+                            List<FormattedCharSequence> tooltip = Minecraft.getInstance().font.split(
+                                    Component.translatable(tooltipLangKey),
+                                    109*2
+                            );
 
-                        List<FormattedCharSequence> tooltip = Minecraft.getInstance().font.split(
-                                Component.translatable(tooltipLangKey),
-                                109*2
-                        );
+                            target.attach(guiGraphics -> {
+                                Vec3 screenPos = RenderUtil.projectPosToScreen(pos.getCenter());
+                                if(screenPos == null) return;
 
-                        guiGraphics.renderTooltip(Minecraft.getInstance().font, tooltip,0,0);
+                                PoseStack poseStack = guiGraphics.pose();
+                                poseStack.pushPose();
+                                poseStack.translate(screenPos.x, screenPos.y, screenPos.z);
 
-                        poseStack.popPose();
-                    });
-                });
+                                guiGraphics.renderTooltip(Minecraft.getInstance().font, tooltip,0,0);
 
-                if(highlightColorGroup.stage().isPresent()){
-                    if(checkStages(highlightColorGroup)) HighlightRenderer.setTarget(target);
-                } else {
-                    HighlightRenderer.setTarget(target);
+                                poseStack.popPose();
+                            });
+                        });
+
+                        if(highlightColorGroup.stage().isPresent()){
+                            if(checkStages(highlightColorGroup)) {
+                                HighlightRenderer.setTarget(target);
+                                break;
+
+                            }
+                        } else {
+                            HighlightRenderer.setTarget(target);
+                            break;
+                        }
+
+
+                    }else {
+                        HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.DATA_MAP.id);
+                    }
                 }
-
-            }else {
+            } else {
                 HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.DATA_MAP.id);
             }
+
         } else {
             HighlightRenderer.clearTargetBlock(HighlightRenderer.Sources.DATA_MAP.id);
         }

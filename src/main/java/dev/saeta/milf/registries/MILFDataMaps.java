@@ -7,13 +7,15 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
+import java.util.List;
+
 public class MILFDataMaps {
 
-    public static final DataMapType<Block, HighlightColorGroup> HIGHLIGHT_COLOR_GROUPS = DataMapType.builder(
+    public static final DataMapType<Block, List<HighlightColorGroup>> HIGHLIGHT_COLOR_GROUPS = DataMapType.builder(
             MILostFavor.locate("highlight_color_groups"),
             Registries.BLOCK,
-            HighlightColorGroup.CODEC
-    ).synced(HighlightColorGroup.CODEC, false).build();
+            HighlightColorGroup.LIST_CODEC
+    ).synced(HighlightColorGroup.LIST_CODEC, false).build();
 
     public static void register(RegisterDataMapTypesEvent event) {
          event.register(HIGHLIGHT_COLOR_GROUPS);
