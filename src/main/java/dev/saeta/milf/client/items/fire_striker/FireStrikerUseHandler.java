@@ -2,7 +2,7 @@ package dev.saeta.milf.client.items.fire_striker;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.saeta.milf.client.items.AbstractUsableItemHandler;
+import dev.saeta.milf.client.AbstractUsableItemHandler;
 import dev.saeta.milf.networking.payloads.FireStrikerUsePayload;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.util.RenderUtil;

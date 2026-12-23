@@ -2,12 +2,12 @@ package dev.saeta.milf.client.items.ms_s_second_order;
 
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.items.AbstractUsableItemHandler;
+import dev.saeta.milf.client.AbstractUsableItemHandler;
+import dev.saeta.milf.client.ShadersManager;
 import dev.saeta.milf.networking.payloads.MSSSecondOrderPayload;
 import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
@@ -18,6 +18,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -34,11 +35,8 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-
-import java.io.IOException;
 
 public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
 
@@ -52,19 +50,9 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
 
     private float currentAlpha = 0f;
 
-    private PostChain screenPostChain;
-    private PostChain staticPostChain;
-
-    private RenderTarget staticInput;
-    private RenderTarget staticOutput;
-
     private Vec3 currentTpPos = null;
     private Vec3 lastValidPos = null;
     private int validPosTicks = 0;
-
-    private int lastWidth = -1;
-    private int lastHeight = -1;
-
 
 
     public MSSSecondOrderUseHandler() {
@@ -92,6 +80,44 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
     protected void onPrimedTick() {
         super.onPrimedTick();
         currentAlpha = Mth.approach(currentAlpha, 1, currentAlpha * currentAlpha  + 0.03f);
+
+        if(shaderProgressTicks == 0) {
+            var screenShaderInstance = new ShadersManager.TickingShaderInstance(SCREEN_SHADER, () -> {
+
+                float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
+                float progress = (float) shaderProgressTicks / MAX_SHADER_TICKS;
+
+                progress = RenderUtil.lerpClient(prevProgress, progress);
+
+                return progress;
+            }, 109
+            ).setPostChainHAndler((postChain, progress) -> {
+                if(progress > 0){
+                    postChain.setUniform("Intensity", progress);
+                    return true;
+                }
+                return false;
+            });
+
+            ShadersManager.pushNewInstance(screenShaderInstance);
+
+            var shaderInstance = new ShadersManager.TickingShaderInstance(SHADER, () -> {
+
+                float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
+                float progress = (float) shaderProgressTicks / MAX_SHADER_TICKS;
+
+                progress = RenderUtil.lerpClient(prevProgress, progress);
+
+                return progress;
+            }, 109
+            ).setPostChainHAndler((postChain, progress) -> false);
+
+            ShadersManager.pushNewInstance(shaderInstance);
+        }
+
+        ShadersManager.resetInstanceTime(SHADER);
+        ShadersManager.resetInstanceTime(SCREEN_SHADER);
+
         if(shaderProgressTicks < MAX_SHADER_TICKS / 8){
             shaderProgressTicks++;
         } else if (shaderProgressTicks > MAX_SHADER_TICKS / 8){
@@ -104,7 +130,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
                 lastValidPos = null;
             }
         }
-        ensureInitialized(Minecraft.getInstance());
+        //ensureInitialized(Minecraft.getInstance());
     }
 
     @Override
@@ -112,8 +138,6 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         super.onUnprimedTick();
         if(shaderProgressTicks > 0) {
             shaderProgressTicks --;
-        } else {
-            closeChain();
         }
     }
 
@@ -146,100 +170,11 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         return shaderProgressTicks == 0;
     }
 
-    private void closeChain(){
-        if(screenPostChain != null){
-            screenPostChain.close();
-            screenPostChain = null;
-
-
-
-        }
-        if(staticPostChain != null){
-            staticPostChain.close();
-            staticPostChain = null;
-            staticInput = null;
-            staticOutput = null;
-        }
-    }
-
-    private void ensureInitialized(Minecraft minecraft) {
-        Window window = minecraft.getWindow();
-        int width = window.getWidth();
-        int height = window.getHeight();
-
-        if (screenPostChain == null) {
-            try {
-
-                screenPostChain = new PostChain(
-                        minecraft.getTextureManager(),
-                        minecraft.getResourceManager(),
-                        minecraft.getMainRenderTarget(),
-                        SCREEN_SHADER
-                );
-                screenPostChain.resize(width, height);
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        } else if (width != lastWidth || height != lastHeight) {
-
-            screenPostChain.resize(width, height);
-            lastWidth = width;
-            lastHeight = height;
-        }
-
-        if (staticPostChain == null) {
-            try {
-
-                staticPostChain = new PostChain(
-                        minecraft.getTextureManager(),
-                        minecraft.getResourceManager(),
-                        minecraft.getMainRenderTarget(),
-                        SHADER
-                );
-                staticPostChain.resize(width, height);
-
-                staticInput = staticPostChain.getTempTarget("milf:static_input");
-                staticOutput = staticPostChain.getTempTarget("milf:static_output");
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        } else if (width != lastWidth || height != lastHeight) {
-
-            staticPostChain.resize(width, height);
-            lastWidth = width;
-            lastHeight = height;
-        }
-
-    }
-
     @Override
     public void onDeath() {
-        closeChain();
+        ShadersManager.implodeInstance(SCREEN_SHADER);
+        ShadersManager.implodeInstance(SHADER);
         super.onDeath();
-    }
-
-
-    @Override
-    public void onRenderFrame(RenderFrameEvent.Post event) {
-        if(screenPostChain != null) {
-            Player player = Minecraft.getInstance().player;
-            if(player != null) {
-
-                float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-                float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
-                float progress = (float) shaderProgressTicks / MAX_SHADER_TICKS;
-
-                progress = Mth.lerp(partialTick, prevProgress, progress);
-
-                screenPostChain.setUniform("Intensity", progress);
-
-                screenPostChain.process(partialTick);
-
-            }
-
-        }
     }
 
     @Override
@@ -485,10 +420,42 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
             position = lastValidPos;
         }
 
-        ensureInitialized(minecraft);
+        Vec3 finalPosition = position;
+
+        ShadersManager.getInstance(SHADER).ifPresent( staticShaderInstance -> {
+
+
+            PostChain postChain = staticShaderInstance.getPostChain();
+
+            if(postChain == null) return;
+
+            blitToShader(
+                    minecraft,
+                    player,
+                    cameraPos,
+                    playerRenderer,
+                    finalPosition,
+                    postChain
+            );
+
+        });
+
+    }
+
+    public void blitToShader(
+            Minecraft minecraft,
+            LocalPlayer player,
+            Vec3 cameraPos,
+            PlayerRenderer playerRenderer,
+            Vec3 position,
+            PostChain postChain
+    ) {
         minecraft.renderBuffers().bufferSource().endBatch();
 
         minecraft.getMainRenderTarget().bindWrite(false);
+
+        RenderTarget staticInput = postChain.getTempTarget("milf:static_input");
+
 
         staticInput.clear(Minecraft.ON_OSX);
         staticInput.bindWrite(false);
@@ -513,7 +480,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
                     Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false),
                     poseStack,
                     wrappedBufferSource,
-                    15728880
+                    LightTexture.FULL_BRIGHT
             );
         }
 
@@ -525,7 +492,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
                 Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false),
                 poseStack,
                 wrappedBufferSource,
-                15728880
+                LightTexture.FULL_BRIGHT
         );
 
         poseStack.popPose();
@@ -537,24 +504,35 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
     private void renderTpDestination() {
         Minecraft minecraft = Minecraft.getInstance();
 
-        RenderSystem.setShaderColor(1f,1f,1f,1f);
+        ShadersManager.getInstance(SHADER).ifPresent( staticShaderInstance -> {
 
-        staticPostChain.process(minecraft.getTimer().getGameTimeDeltaPartialTick(false));
+            RenderSystem.setShaderColor(1f,1f,1f,1f);
 
-        minecraft.getMainRenderTarget().bindWrite(false);
-        RenderSystem.enableBlend();
-        RenderSystem.blendFuncSeparate(
-                GlStateManager.SourceFactor.SRC_ALPHA,
-                GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
-                GlStateManager.SourceFactor.ZERO,
-                GlStateManager.DestFactor.ONE
-        );
+            PostChain postChain = staticShaderInstance.getPostChain();
 
-        staticOutput.blitToScreen(minecraft.getWindow().getWidth(), minecraft.getWindow().getHeight(), false);
-        RenderSystem.disableBlend();
-        RenderSystem.defaultBlendFunc();
+            if(postChain == null) return;
 
-        minecraft.getMainRenderTarget().bindWrite(false);
+            postChain.process(minecraft.getTimer().getGameTimeDeltaPartialTick(false));
+
+            minecraft.getMainRenderTarget().bindWrite(false);
+            RenderSystem.enableBlend();
+            RenderSystem.blendFuncSeparate(
+                    GlStateManager.SourceFactor.SRC_ALPHA,
+                    GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                    GlStateManager.SourceFactor.ZERO,
+                    GlStateManager.DestFactor.ONE
+            );
+
+            RenderTarget staticOutput = postChain.getTempTarget("milf:static_output");
+
+            staticOutput.blitToScreen(minecraft.getWindow().getWidth(), minecraft.getWindow().getHeight(), false);
+            RenderSystem.disableBlend();
+            RenderSystem.defaultBlendFunc();
+
+            minecraft.getMainRenderTarget().bindWrite(false);
+        });
+
+
     }
 
     private Vec3 getTargetPos(Player player, int maxDistance, int additionalDistance) {

@@ -1,10 +1,10 @@
 package dev.saeta.milf.client.items.stone_nose;
 
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.items.AbstractUsableItemHandler;
+import dev.saeta.milf.client.AbstractUsableItemHandler;
+import dev.saeta.milf.client.ShadersManager;
 import dev.saeta.milf.items.StoneNoseItem;
 import dev.saeta.milf.networking.payloads.StoneNoseUsePayload;
 import dev.saeta.milf.registries.MILFItemTags;
@@ -14,7 +14,6 @@ import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -22,14 +21,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-
-import java.io.IOException;
 
 public class StoneNoseUseHandler extends AbstractUsableItemHandler {
     private final static ResourceLocation SHADER = MILostFavor.locate("shaders/post/recall_concoction.json");
@@ -38,10 +33,6 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
     private int shaderProgressTicks;
     private int shaderProgressPrevTicks;
     private int MAX_SHADER_TICKS = maxUseTicks;
-
-    private PostChain postChain;
-    private int lastWidth = -1;
-    private int lastHeight = -1;
 
     public StoneNoseUseHandler() {
         super(StoneNoseItem.USE_TICKS);
@@ -61,6 +52,30 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
         shaderProgressPrevTicks = shaderProgressTicks;
         super.onTick();
         if(isHoldingLMB && isPrimed){
+
+            if(shaderProgressTicks == 0) {
+                var shaderInstance = new ShadersManager.TickingShaderInstance(SHADER, () -> {
+
+                    float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
+                    float progress = (float) shaderProgressTicks / MAX_SHADER_TICKS;
+
+                    progress = RenderUtil.lerpClient(prevProgress, progress);
+                    progress = RenderUtil.EasingFunctions.easeInOutSine(progress);
+
+                    return progress;
+                }, maxUseTicks
+                ).setPostChainHAndler((postChain, progress) -> {
+                    if(progress > 0){
+                        postChain.setUniform("Intensity", progress);
+                        return true;
+                    }
+                    return false;
+                });
+
+
+                ShadersManager.pushNewInstance(shaderInstance);
+            }
+
             if(useTicks < maxUseTicks){
                 useTicks++;
             }
@@ -69,7 +84,6 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
                 shaderProgressTicks++;
             }
 
-            getOrLoadChain(Minecraft.getInstance());
             if(useTicks == maxUseTicks * 3/4) {
                 Minecraft.getInstance().player.playSound(SoundEvents.SNIFFER_SNIFFING);
             }
@@ -83,12 +97,10 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
             }
         } else {
             if(shaderProgressTicks > 0) {
-                shaderProgressTicks -= 4;
+                shaderProgressTicks -= 7;
                 if(shaderProgressTicks <= 0) {
                     shaderProgressTicks = 0;
                 }
-            } else {
-                closeChain();
             }
         }
     }
@@ -99,65 +111,6 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
             useTicks = 0;
         }
         return super.onLeftClick(isPress);
-    }
-
-    @Override
-    public void onRenderFrame(RenderFrameEvent.Post event) {
-        if(postChain != null) {
-            Player player = Minecraft.getInstance().player;
-            if(player != null) {
-
-                float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
-                float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
-                float progress = (float) shaderProgressTicks / MAX_SHADER_TICKS;
-
-                progress = Mth.lerp(partialTick, prevProgress, progress);
-                progress = RenderUtil.EasingFunctions.easeInOutSine(progress);
-
-                postChain.setUniform("Intensity", progress);
-
-                postChain.process(partialTick);
-
-            }
-
-        }
-    }
-
-    private PostChain getOrLoadChain(Minecraft minecraft) {
-        Window window = minecraft.getWindow();
-        int width = window.getWidth();
-        int height = window.getHeight();
-
-        if (postChain == null) {
-            try {
-
-                postChain = new PostChain(
-                        minecraft.getTextureManager(),
-                        minecraft.getResourceManager(),
-                        minecraft.getMainRenderTarget(),
-                        SHADER
-                );
-                postChain.resize(width, height);
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        } else if (width != lastWidth || height != lastHeight) {
-
-            postChain.resize(width, height);
-            lastWidth = width;
-            lastHeight = height;
-        }
-
-
-        return postChain;
-    }
-
-    private void closeChain(){
-        if(postChain != null){
-            postChain.close();
-            postChain = null;
-        }
     }
 
     @Override
@@ -177,7 +130,7 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public void onDeath() {
-        closeChain();
+        ShadersManager.implodeInstance(SHADER);
         super.onDeath();
     }
 
@@ -190,8 +143,6 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
     public boolean shouldConsumeLMB() {
         return isPrimed;
     }
-
-
 
     @Override
     protected boolean canEliminateMeself() {

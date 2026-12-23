@@ -2,7 +2,7 @@ package dev.saeta.milf.client.items.potsherd;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.saeta.milf.client.items.AbstractUsableItemHandler;
+import dev.saeta.milf.client.AbstractUsableItemHandler;
 import dev.saeta.milf.networking.payloads.ThrowPayload;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.util.RenderUtil;
@@ -25,8 +25,9 @@ public class PotsherdUseHandler extends AbstractUsableItemHandler {
 
 
     public PotsherdUseHandler() {
-        super(10);
-        this.prepareAnimationSpeed = 0.2f;
+        super(12);
+        this.prepareAnimationSpeed = 0.16f;
+        this.preAnimationFraction = 0.3f;
     }
 
     @Override

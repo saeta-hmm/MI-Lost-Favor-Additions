@@ -1,4 +1,4 @@
-package dev.saeta.milf.client.items;
+package dev.saeta.milf.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.saeta.milf.MILostFavor;
