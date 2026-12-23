@@ -34,4 +34,19 @@ public record Color(int r, int g, int b, int a) {
         return a /  255f;
     }
 
+    public int getWithAlpha(){
+        return ((a & 0xFF) << 24) |
+                ((r & 0xFF) << 16) |
+                ((g & 0xFF) << 8) |
+                (b & 0xFF);
+    }
+
+    public int getWithoutAlpha(boolean isOpaque){
+        int rgb = ((r & 0xFF) << 16) |
+                ((g & 0xFF) << 8) |
+                (b & 0xFF);
+
+        return isOpaque ? (0xFF << 24) | rgb : rgb;
+    }
+
 }

@@ -9,10 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import net.neoforged.neoforge.client.event.RenderHandEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.event.*;
 
 public abstract class AbstractUsableItemHandler {
 
@@ -84,6 +81,8 @@ public abstract class AbstractUsableItemHandler {
     }
 
     public void onRenderLevelStage(RenderLevelStageEvent event){}
+
+    public void onRenderGuiLayer(RenderGuiLayerEvent.Post event){}
 
     public void onRenderFrame(RenderFrameEvent.Post event){}
 
@@ -185,7 +184,8 @@ public abstract class AbstractUsableItemHandler {
                         event.getPackedLight(),
                         event.getEquipProgress(),
                         event.getSwingProgress(),
-                        interpolatedPrepareAnimationProgress
+                        interpolatedPrepareAnimationProgress,
+                        event.getHand()
                 );
 
             } finally {
@@ -247,7 +247,8 @@ public abstract class AbstractUsableItemHandler {
                         event.getPackedLight(),
                         event.getEquipProgress(),
                         event.getSwingProgress(),
-                        (interpolatedPrepareAnimationProgress - preAnimationFraction) / (1 - preAnimationFraction)
+                        (interpolatedPrepareAnimationProgress - preAnimationFraction) / (1 - preAnimationFraction),
+                        InteractionHand.MAIN_HAND
                 );
 
                 if(shouldApplyPreAnimationTransformsToAnimation()){
@@ -317,7 +318,8 @@ public abstract class AbstractUsableItemHandler {
             int packedLight,
             float equipProgress,
             float swingProgress,
-            float prepareAnimationLocalProgress
+            float prepareAnimationLocalProgress,
+            InteractionHand interactionHand
     );
 
 }

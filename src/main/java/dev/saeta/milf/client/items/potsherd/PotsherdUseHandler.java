@@ -69,8 +69,8 @@ public class PotsherdUseHandler extends AbstractUsableItemHandler {
             int packedLight,
             float equipProgress,
             float swingProgress,
-            float prepareAnimationLocalProgress
-    ) {
+            float prepareAnimationLocalProgress,
+            InteractionHand interactionHand) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 

@@ -89,9 +89,31 @@ public class RenderUtil {
         poseStack.mulPose(Axis.YP.rotationDegrees((float)i * -45.0F));
     }
 
+    //from ItemInHandRenderer
     public static void applyItemArmTransform(PoseStack poseStack, HumanoidArm hand, float equippedProg) {
         int i = hand == HumanoidArm.RIGHT ? 1 : -1;
         poseStack.translate((float)i * 0.56F, -0.52F, -0.72F);
+    }
+
+    //from ItemInHandRenderer
+    public static void applyEmptyArmTransforms(PoseStack poseStack, HumanoidArm side, float equippedProgress, float swingProgress) {
+        boolean flag = side != HumanoidArm.LEFT;
+        float f = flag ? 1.0F : -1.0F;
+        float f1 = Mth.sqrt(swingProgress);
+        float f2 = -0.3F * Mth.sin(f1 * (float) Math.PI);
+        float f3 = 0.4F * Mth.sin(f1 * (float) (Math.PI * 2));
+        float f4 = -0.4F * Mth.sin(swingProgress * (float) Math.PI);
+        poseStack.translate(f * (f2 + 0.64000005F), f3 + -0.6F + equippedProgress * -0.6F, f4 + -0.71999997F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(f * 45.0F));
+        float f5 = Mth.sin(swingProgress * swingProgress * (float) Math.PI);
+        float f6 = Mth.sin(f1 * (float) Math.PI);
+        poseStack.mulPose(Axis.YP.rotationDegrees(f * f6 * 70.0F));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(f * f5 * -20.0F));
+        poseStack.translate(f * -1.0F, 3.6F, 3.5F);
+        poseStack.mulPose(Axis.ZP.rotationDegrees(f * 120.0F));
+        poseStack.mulPose(Axis.XP.rotationDegrees(200.0F));
+        poseStack.mulPose(Axis.YP.rotationDegrees(f * -135.0F));
+        poseStack.translate(f * 5.6F, 0.0F, 0.0F);
     }
 
     public static void renderGuiStack(
@@ -618,6 +640,10 @@ public class RenderUtil {
             } else {
                 return (float) ((2 - Math.pow(2, -20 * progress + 10)) / 2);
             }
+        }
+
+        public static float easeInOutCirc(float progress) {
+            return (float) (progress < 0.5 ? (1 - Math.sqrt(1 - Math.pow(2 * progress, 2))) / 2 : (Math.sqrt(1 - Math.pow(-2 * progress + 2, 2)) + 1) / 2);
         }
 
         public static float easeInBack(float progress) {

@@ -15,6 +15,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -143,8 +144,8 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
             int packedLight,
             float equipProgress,
             float swingProgress,
-            float prepareAnimationLocalProgress
-    ) {
+            float prepareAnimationLocalProgress,
+            InteractionHand interactionHand) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 

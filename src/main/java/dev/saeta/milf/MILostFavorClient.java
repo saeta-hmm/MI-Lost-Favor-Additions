@@ -9,8 +9,6 @@ import dev.saeta.milf.client.items.mi_replacer.MIReplacer;
 import dev.saeta.milf.client.items.mi_upgrader.MIUpgrader;
 import dev.saeta.milf.client.items.stone_nose.StoneNoseItemDecorator;
 import dev.saeta.milf.client.notifications.NotificationManager;
-import dev.saeta.milf.client.shaping.Chiseling;
-import dev.saeta.milf.client.shaping.Pottery;
 import dev.saeta.milf.items.mi.MILFSteamDrillTooltipData;
 import dev.saeta.milf.registries.MILFFluids;
 import dev.saeta.milf.registries.MILFItems;
@@ -30,7 +28,6 @@ import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.common.NeoForge;
 
 import java.io.IOException;
 
@@ -43,7 +40,6 @@ public class MILostFavorClient {
 
         modBus.addListener(MILFFluids::registerClient);
 
-        NeoForge.EVENT_BUS.addListener(Chiseling::onRenderHand);
     }
 
     @SubscribeEvent
@@ -68,8 +64,8 @@ public class MILostFavorClient {
 
     @SubscribeEvent
     private static void registerGuiLayers(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(Chiseling.ID, Chiseling::render);
-        event.registerAboveAll(Pottery.ID, Pottery::render);
+        //event.registerAboveAll(Chiseling.ID, Chiseling::render);
+        //event.registerAboveAll(Pottery.ID, Pottery::render);
         event.registerAboveAll(NotificationManager.ID, NotificationManager::render);
         event.registerAboveAll(MIUpgrader.ID, MIUpgrader::render);
         event.registerAboveAll(MIReplacer.ID, MIReplacer::render);

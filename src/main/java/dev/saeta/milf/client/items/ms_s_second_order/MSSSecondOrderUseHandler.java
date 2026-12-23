@@ -28,6 +28,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -210,8 +211,8 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
             int packedLight,
             float equipProgress,
             float swingProgress,
-            float prepareAnimationLocalProgress
-    ) {
+            float prepareAnimationLocalProgress,
+            InteractionHand interactionHand) {
         if(stack.is(MILFItems.MS_S_SECOND_ORDER)){
             renderRapierHands(
                     stack,
