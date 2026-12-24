@@ -9,7 +9,6 @@ import dev.saeta.milf.client.items.ms_s_second_order.MSSSecondOrderUseHandler;
 import dev.saeta.milf.client.items.potsherd.PotsherdUseHandler;
 import dev.saeta.milf.client.items.stone_nose.StoneNoseUseHandler;
 import dev.saeta.milf.client.pottery.PotteryUseHandler;
-import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
 import dev.saeta.milf.recipes.shaping.PotteryRecipe;
 import dev.saeta.milf.registries.*;
 import net.minecraft.client.Minecraft;
