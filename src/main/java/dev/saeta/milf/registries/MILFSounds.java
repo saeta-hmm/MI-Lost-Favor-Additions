@@ -12,6 +12,7 @@ public class MILFSounds {
 
     public static final SoundEvent TICK = register("tick");
     public static final SoundEvent MI_UPGRADER = register("mi_upgrader");
+    public static final SoundEvent MI_REPLACER = register("mi_replacer");
     public static final SoundEvent WHISPER = register("whisper");
     public static final SoundEvent STATIC = register("static");
 

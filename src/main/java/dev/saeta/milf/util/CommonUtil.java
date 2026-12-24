@@ -5,15 +5,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
-import java.util.ArrayList;
+import java.util.ArrayDeque;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.List;
 
 public class CommonUtil {
@@ -69,38 +67,6 @@ public class CommonUtil {
         }
     }
 
-    public record ItemsCheckResult(boolean isEnough, List<ItemStack> missingItems){}
-
-    public static ItemsCheckResult checkAndRemoveItems(Player player, List<ItemStack> itemsToCheck, boolean simulate){
-        boolean isEnough = true;
-        List<ItemStack> missingItems = new ArrayList<>();
-
-        if(player.isCreative()) return new ItemsCheckResult(isEnough, missingItems);
-
-        for(ItemStack itemStack : itemsToCheck){
-            int playerCount = player.getInventory().countItem(itemStack.getItem());
-
-            if(playerCount < itemStack.getCount()){
-                isEnough = false;
-                missingItems.add(itemStack.copyWithCount(itemStack.getCount() - playerCount));
-            }
-        }
-
-        if(isEnough && !simulate){
-            for(ItemStack itemStack : itemsToCheck){
-                player.getInventory().clearOrCountMatchingItems(
-                        stack -> stack.is(itemStack.getItem()),
-                        itemStack.getCount(),
-                        player.inventoryMenu.getCraftSlots()
-                );
-            }
-
-            player.containerMenu.broadcastChanges();
-        }
-
-        return new ItemsCheckResult(isEnough, missingItems);
-    }
-
     public static void removeSizedIngredients(Player player, List<SizedIngredient> toRemove){
         if(player.isCreative()) return;
 
@@ -115,7 +81,7 @@ public class CommonUtil {
 
     public static BlockPos[] getConnectedBlocks(Level level, BlockPos pos, int maxBlocks){
         HashSet<BlockPos> visited = new HashSet<>();
-        LinkedList<BlockPos> queue = new LinkedList<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
 
         BlockState blockState = level.getBlockState(pos);
         queue.add(pos);
@@ -126,13 +92,13 @@ public class CommonUtil {
             BlockPos currentPos = queue.poll();
 
             for(Direction direction : Direction.values()){
-                BlockPos meigborPos = currentPos.relative(direction);
-                if(!visited.contains(meigborPos)){
-                    BlockState meigborBlockState = level.getBlockState(meigborPos);
+                BlockPos neighborPos = currentPos.relative(direction);
+                if(!visited.contains(neighborPos)){
+                    BlockState neighborBlockState = level.getBlockState(neighborPos);
 
-                    if(meigborBlockState.is(blockState.getBlock())){
-                        visited.add(meigborPos);
-                        queue.add(meigborPos);
+                    if(neighborBlockState.is(blockState.getBlock())){
+                        visited.add(neighborPos);
+                        queue.add(neighborPos);
                     }
                 }
             }
