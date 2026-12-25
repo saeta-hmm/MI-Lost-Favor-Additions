@@ -29,16 +29,30 @@ public class RecipeUtil {
 
     public static boolean checkIngredients(List<ItemStack> toCheck, List<SizedIngredient> ingredients){
 
-        for (SizedIngredient sizedIngredient : ingredients) {
-            boolean hasStack = false;
-            for (ItemStack stack : toCheck) {
+        List<ItemStack> toCheckCopy = new ArrayList<>();
+        for (ItemStack stack : toCheck) {
+            if (!stack.isEmpty()) {
+                toCheckCopy.add(stack.copy());
+            }
+        }
 
-                if (!stack.isEmpty() && sizedIngredient.test(stack)) {
-                    hasStack = true;
-                    break;
+        for (SizedIngredient sizedIngredient : ingredients) {
+
+            int requiredCount = sizedIngredient.count();
+
+            for (ItemStack stack : toCheckCopy) {
+
+                if (!stack.isEmpty() && sizedIngredient.ingredient().test(stack)) {
+
+                    int shrinkBy = Math.min(stack.getCount(), requiredCount);
+                    stack.shrink(shrinkBy);
+                    requiredCount-= shrinkBy;
+                    if(requiredCount <= 0){
+                        break;
+                    }
                 }
             }
-            if(!hasStack){ return false; }
+            if(requiredCount > 0){ return false; }
         }
 
         return true;
@@ -46,14 +60,7 @@ public class RecipeUtil {
 
     public static boolean checkIngredients(Inventory inventory, List<SizedIngredient> ingredients){
 
-        List<ItemStack> inventoryItems = new ArrayList<>();
-        for (ItemStack stack : inventory.items) {
-            if (!stack.isEmpty()) {
-                inventoryItems.add(stack.copy());
-            }
-        }
-
-        return checkIngredients(inventoryItems, ingredients);
+        return checkIngredients(inventory.items, ingredients);
     }
 
 }

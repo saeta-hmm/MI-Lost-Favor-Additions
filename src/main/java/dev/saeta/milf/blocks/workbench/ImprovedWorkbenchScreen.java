@@ -215,8 +215,18 @@ public class ImprovedWorkbenchScreen extends AbstractContainerScreen<ImprovedWor
     }
 
     private  boolean checkIngredientCount(IngredientWithSize ingredient){
+
+        int requiredCount = ingredient.getCount();
+
         for(ItemStack stack: Minecraft.getInstance().player.getInventory().items){
-            if(ingredient.test(stack)) return true;
+
+            if(!stack.isEmpty() && ingredient.testIgnoringSize(stack)){
+                requiredCount-=stack.getCount();
+                if(requiredCount <= 0){
+                    return true;
+                }
+            }
+
         }
         return false;
     }
@@ -347,11 +357,11 @@ public class ImprovedWorkbenchScreen extends AbstractContainerScreen<ImprovedWor
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+        super.render(guiGraphics, mouseX, mouseY, partialTick);
 
         renderRecipeOutputs(guiGraphics, mouseX, mouseY);
         renderPage(guiGraphics, partialTick);
         renderTooltip(guiGraphics, mouseX, mouseY);
-        super.render(guiGraphics, mouseX, mouseY, partialTick);
 
     }
 }

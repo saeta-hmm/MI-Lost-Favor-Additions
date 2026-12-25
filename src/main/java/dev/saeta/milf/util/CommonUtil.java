@@ -72,7 +72,7 @@ public class CommonUtil {
 
         for(SizedIngredient ingredient : toRemove){
             player.getInventory().clearOrCountMatchingItems(
-                    ingredient::test,
+                    ingredient.ingredient(),
                     ingredient.count(),
                     player.inventoryMenu.getCraftSlots()
             );
