@@ -68,7 +68,7 @@ public class UsableItemsManager {
 
         blockToHandlerMap = new HashMap<>();
         blockToHandlerMap.put(MILFBlocks.MOLDED_BLOCK.get(), PotteryUseHandler::new);
-        blockToHandlerMap.put(MILFBlocks.STONE_BASIN.get(), StoneBasinUseHandler::new);
+        blockToHandlerMap.put(MILFBlocks.STONE_BASIN.get(), StoneBasinUseHandler::getNewInstance);
 
         blockTagToHandlerMap = new HashMap<>();
 

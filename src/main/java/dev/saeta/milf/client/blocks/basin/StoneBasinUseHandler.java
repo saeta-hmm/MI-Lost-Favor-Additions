@@ -31,6 +31,13 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
         super(25);
     }
 
+    public static StoneBasinUseHandler getNewInstance(){
+        if(Minecraft.getInstance().player != null && !Minecraft.getInstance().player.isShiftKeyDown()){
+            return new StoneBasinUseHandler();
+        }
+        return null;
+    }
+
     @Override
     protected boolean stillValid() {
         return Minecraft.getInstance().player != null &&
