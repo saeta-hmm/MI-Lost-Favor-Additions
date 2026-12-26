@@ -45,6 +45,8 @@ public class MILFC2SPackets {
 
         registrar.playToServer(TanningRackHandleSegmentPayload.TYPE, TanningRackHandleSegmentPayload.CODEC, TanningRackHandleSegmentPayload.getPayloadHandler());
 
+        registrar.playToServer(GrapplingGunUsePayload.TYPE, GrapplingGunUsePayload.CODEC, GrapplingGunUsePayload.getPayloadHandler());
+
     }
 
 }

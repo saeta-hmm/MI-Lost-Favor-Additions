@@ -5,6 +5,7 @@ import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.client.blocks.basin.StoneBasinUseHandler;
 import dev.saeta.milf.client.items.chisel.ChiselUseHandler;
 import dev.saeta.milf.client.items.fire_striker.FireStrikerUseHandler;
+import dev.saeta.milf.client.items.grappling_gun.GrapplingGunUseHandler;
 import dev.saeta.milf.client.items.ms_s_second_order.MSSSecondOrderUseHandler;
 import dev.saeta.milf.client.items.potsherd.PotsherdUseHandler;
 import dev.saeta.milf.client.items.stone_nose.StoneNoseUseHandler;
@@ -52,6 +53,7 @@ public class UsableItemsManager {
         itemToHandlerMap = new HashMap<>();
         itemToHandlerMap.put(MILFItems.POTSHERD.get(), PotsherdUseHandler::new);
         itemToHandlerMap.put(MILFItems.FIRE_STRIKER.get(), FireStrikerUseHandler::new);
+        itemToHandlerMap.put(MILFItems.GRAPPLING_GUN.get(), GrapplingGunUseHandler::new);
 
 
         tagToHandlerMap = new HashMap<>();

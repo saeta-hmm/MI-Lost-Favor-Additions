@@ -113,6 +113,8 @@
   "item.milf.stone_nose" : "Stone Nose",
   "item.milf.noseamination" : "Noseamination",
   "item.milf.reality_destabilizer" : "Reality Destabilizer",
+  "item.milf.grappling_gun" : "Grappling Gun",
+  "item.milf.zipped_zipline" : "Zipped Zipline",
 
   "milf.stone_nose.name_and_ore": "Stone Nose of %s Sniffing",
 
@@ -169,6 +171,7 @@
 
   "milf.mi_upgrader.missing_item" : "Requires %1$s x%2$s to upgrade!",
   "milf.mi_replacer.missing_item" : "Requires %1$s x%2$s to replace!",
+  "milf.notification.requires_to_use": "Requires %1$s x%2$s to use!",
 
   "milf.recall_concoction.new_pos" : "New recall position saved!",
 

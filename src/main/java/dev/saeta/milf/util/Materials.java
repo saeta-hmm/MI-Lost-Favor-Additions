@@ -2,6 +2,7 @@ package dev.saeta.milf.util;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -68,6 +69,14 @@ public class Materials {
         if (!withdrawal.isComplete()) withdrawal.refund();
 
         return withdrawal;
+    }
+
+    public static Withdrawal withdrawStacks(Player player, List<ItemStack> required) {
+        List<SizedIngredient> requiredIngredients = new ArrayList<>();
+        for (ItemStack stack : required) {
+            requiredIngredients.add(new SizedIngredient(Ingredient.of(stack), stack.getCount()));
+        }
+        return withdraw(player, requiredIngredients, 0);
     }
 
     private static List<MaterialSource> orderedSources(Player player, int keptInOffhand) {

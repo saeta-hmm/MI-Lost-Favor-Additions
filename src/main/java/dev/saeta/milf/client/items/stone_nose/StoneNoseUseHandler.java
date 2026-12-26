@@ -158,7 +158,8 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
             float equipProgress,
             float swingProgress,
             float prepareAnimationLocalProgress,
-            InteractionHand interactionHand) {
+            InteractionHand interactionHand
+    ) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 

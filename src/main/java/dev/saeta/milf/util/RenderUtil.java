@@ -642,6 +642,10 @@ public class RenderUtil {
             }
         }
 
+        public static float easeOutExpo(float progress) {
+            return progress == 1 ? 1 : (float) (1 - Math.pow(2, -10 * progress));
+        }
+
         public static float easeInOutCirc(float progress) {
             return (float) (progress < 0.5 ? (1 - Math.sqrt(1 - Math.pow(2 * progress, 2))) / 2 : (Math.sqrt(1 - Math.pow(-2 * progress + 2, 2)) + 1) / 2);
         }

@@ -1,6 +1,7 @@
 package dev.saeta.milf.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -88,7 +89,7 @@ public abstract class AbstractUsableItemHandler {
 
     protected void onUnprimedTick(){
         prepareAnimationProgress = Mth.approach(prepareAnimationProgress, 0, -prepareAnimationSpeed);
-        if(prepareAnimationProgress == 0){
+        if(prepareAnimationProgress == 0 && prevPrepareAnimationProgress == 0){
             shouldTryToEliminateMeself = true;
         }
     }
@@ -301,9 +302,12 @@ public abstract class AbstractUsableItemHandler {
 
     protected void applyPreAnimationTransforms(PoseStack poseStack, float preAnimationLocalProgress){
 
-        preAnimationLocalProgress = RenderUtil.EasingFunctions.easeInOutSine(preAnimationLocalProgress);
+        //preAnimationLocalProgress = RenderUtil.EasingFunctions.easeInOutExpo(preAnimationLocalProgress);
 
-        poseStack.translate(0, -0.4*preAnimationLocalProgress, 0);
+
+        poseStack.translate(0, -0.4*preAnimationLocalProgress, 0.17*preAnimationLocalProgress);
+
+        poseStack.mulPose(Axis.XP.rotationDegrees(-40 * preAnimationLocalProgress));
 
     }
 
