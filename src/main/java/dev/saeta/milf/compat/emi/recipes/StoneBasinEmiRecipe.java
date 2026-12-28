@@ -28,14 +28,14 @@ import java.util.List;
 
 public class StoneBasinEmiRecipe implements EmiRecipe {
 
-    public final List<Ingredient>  ingredients;
+    public final List<Ingredient> ingredients;
     public final ItemStack output;
 
     public final SizedFluidIngredient fluid;
     public final ResourceLocation id;
     public final int stirs;
 
-    public StoneBasinEmiRecipe(RecipeHolder<StoneBasinRecipe> holder){
+    public StoneBasinEmiRecipe(RecipeHolder<StoneBasinRecipe> holder) {
         StoneBasinRecipe stoneBasinRecipe = holder.value();
 
         this.ingredients = stoneBasinRecipe.inputs();
@@ -57,12 +57,11 @@ public class StoneBasinEmiRecipe implements EmiRecipe {
     }
 
 
-
     @Override
     public List<EmiIngredient> getInputs() {
         List<EmiIngredient> inputs = new ArrayList<>();
         FluidStack[] fluids = fluid.getFluids();
-        inputs.add(EmiIngredient.of(Arrays.stream(fluids).map( fluidStack -> EmiStack.of(fluidStack.getFluid()).setAmount(fluidStack.getAmount())).toList()));
+        inputs.add(EmiIngredient.of(Arrays.stream(fluids).map(fluidStack -> EmiStack.of(fluidStack.getFluid()).setAmount(fluidStack.getAmount())).toList()));
         inputs.addAll(new ArrayList<>(ingredients.stream().map(EmiIngredient::of).toList()));
 
         return inputs;
@@ -98,12 +97,12 @@ public class StoneBasinEmiRecipe implements EmiRecipe {
 
         widgets.addTank(getInputs().get(0), 20, 36, 56, 14, (int) getInputs().get(0).getAmount()).drawBack(false);
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 9,13, EmiSlot.STONE));
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 29,15, EmiSlot.STONE));
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(3), 49,15, EmiSlot.STONE));
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(4), 69,13, EmiSlot.STONE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 9, 13, EmiSlot.STONE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 29, 15, EmiSlot.STONE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(3), 49, 15, EmiSlot.STONE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(4), 69, 13, EmiSlot.STONE));
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 39,80, EmiSlot.STONE).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 39, 80, EmiSlot.STONE).recipeContext(this));
 
         //widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.WOOD, 45, 29, stirs));
 

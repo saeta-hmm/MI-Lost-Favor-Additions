@@ -23,8 +23,9 @@ public abstract class AbstractFiredMoldBaseBlock extends AbstractMoldBaseBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(interactWithFluidHandler(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
-        if(tryExtract(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
+        if (interactWithFluidHandler(stack, state, level, pos, player, hand, hitResult))
+            return ItemInteractionResult.SUCCESS;
+        if (tryExtract(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 

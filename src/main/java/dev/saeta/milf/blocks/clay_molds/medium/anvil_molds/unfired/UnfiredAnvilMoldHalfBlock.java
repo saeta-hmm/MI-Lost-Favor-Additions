@@ -34,8 +34,8 @@ public class UnfiredAnvilMoldHalfBlock extends UnfiredMoldBaseBlock {
 
         VERTICAL_SHAPES.put(Direction.NORTH, Block.box(1, 0, 8, 15, 10, 12));
         VERTICAL_SHAPES.put(Direction.SOUTH, Block.box(1, 0, 4, 15, 10, 8));
-        VERTICAL_SHAPES.put(Direction.WEST, Block.box(8,0,1,12,10,15));
-        VERTICAL_SHAPES.put(Direction.EAST, Block.box(4,0,1,8,10,15));
+        VERTICAL_SHAPES.put(Direction.WEST, Block.box(8, 0, 1, 12, 10, 15));
+        VERTICAL_SHAPES.put(Direction.EAST, Block.box(4, 0, 1, 8, 10, 15));
 
     }
 
@@ -58,7 +58,7 @@ public class UnfiredAnvilMoldHalfBlock extends UnfiredMoldBaseBlock {
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-        if( context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
+        if (context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
             state = state.setValue(FIRE_PIT_PART, true);
         } else {
             state = state.setValue(VERTICAL, true);
@@ -66,7 +66,7 @@ public class UnfiredAnvilMoldHalfBlock extends UnfiredMoldBaseBlock {
         return state;
     }
 
-    public static class UnfiredAnvilMoldHalfBlockItem extends BlockItem{
+    public static class UnfiredAnvilMoldHalfBlockItem extends BlockItem {
 
         public UnfiredAnvilMoldHalfBlockItem(Block block, Properties properties) {
             super(block, properties);
@@ -79,14 +79,13 @@ public class UnfiredAnvilMoldHalfBlock extends UnfiredMoldBaseBlock {
             BlockPlaceContext blockPlaceContext = new BlockPlaceContext(context);
             BlockPos placePos = blockPlaceContext.getClickedPos();
 
-            if(level.getBlockState(placePos).is(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF)){
+            if (level.getBlockState(placePos).is(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF)) {
                 placeAnvilMold(level, placePos, context.getPlayer(), context.getItemInHand());
                 return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
-            } else if(level.getBlockState(context.getClickedPos()).is(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF)){
+            } else if (level.getBlockState(context.getClickedPos()).is(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF)) {
                 placeAnvilMold(level, context.getClickedPos(), context.getPlayer(), context.getItemInHand());
                 return level.isClientSide ? InteractionResult.SUCCESS : InteractionResult.CONSUME;
             }
-
 
 
             return super.useOn(context);
@@ -95,7 +94,7 @@ public class UnfiredAnvilMoldHalfBlock extends UnfiredMoldBaseBlock {
 
         private static void placeAnvilMold(Level level, BlockPos placePos, Player player, ItemStack itemStack) {
 
-            if(!level.isClientSide){
+            if (!level.isClientSide) {
                 BlockState state = level.getBlockState(placePos);
                 level.setBlock(
                         placePos,
@@ -107,7 +106,7 @@ public class UnfiredAnvilMoldHalfBlock extends UnfiredMoldBaseBlock {
                         Block.UPDATE_ALL
                 );
                 level.playSound(null, placePos, SoundEvents.MUD_PLACE, SoundSource.BLOCKS);
-                if(!player.isCreative()) itemStack.shrink(1);
+                if (!player.isCreative()) itemStack.shrink(1);
             }
 
         }

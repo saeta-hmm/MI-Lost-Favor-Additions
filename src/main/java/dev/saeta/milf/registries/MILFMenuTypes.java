@@ -9,8 +9,6 @@ import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreen;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreenHandler;
 import dev.saeta.milf.blocks.tanning_rack.TanningRackScreen;
 import dev.saeta.milf.blocks.tanning_rack.TanningRackScreenHandler;
-import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchScreen;
-import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchScreenHandler;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
@@ -26,7 +24,6 @@ public class MILFMenuTypes {
 
     private static final DeferredRegister<MenuType<?>> MENU_TYPES = DeferredRegister.create(Registries.MENU, MILostFavor.MOD_ID);
 
-    public static MenuType<ImprovedWorkbenchScreenHandler> IMPROVED_WORKBENCH = registerExtended(MILostFavor.locate("improved_workbench"), ImprovedWorkbenchScreenHandler::new);
     public static MenuType<CraftingPlatformScreenHandler> CRAFTING_PLATFORM = registerExtended(MILostFavor.locate("crafting_platform"), CraftingPlatformScreenHandler::new);
     public static MenuType<ChoppingBlockScreenHandler> CHOPPING_BLOCK = registerExtended(MILostFavor.locate("chopping_block"), ChoppingBlockScreenHandler::new);
     public static MenuType<TanningRackScreenHandler> TANNING_RACK = registerExtended(MILostFavor.locate("tanning_rack"), TanningRackScreenHandler::new);
@@ -44,12 +41,11 @@ public class MILFMenuTypes {
         return type;
     }
 
-    public static void register(IEventBus eventBus){
+    public static void register(IEventBus eventBus) {
         MENU_TYPES.register(eventBus);
     }
 
-    public static void registerClient(RegisterMenuScreensEvent event){
-        event.register(MILFMenuTypes.IMPROVED_WORKBENCH, ImprovedWorkbenchScreen::new);
+    public static void registerClient(RegisterMenuScreensEvent event) {
         event.register(MILFMenuTypes.CRAFTING_PLATFORM, CraftingPlatformScreen::new);
         event.register(MILFMenuTypes.CHOPPING_BLOCK, ChoppingBlockScreen::new);
         event.register(MILFMenuTypes.TANNING_RACK, TanningRackScreen::new);

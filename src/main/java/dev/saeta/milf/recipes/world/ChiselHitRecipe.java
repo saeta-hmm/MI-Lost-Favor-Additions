@@ -50,7 +50,7 @@ public record ChiselHitRecipe(
         return MILFRecipeTypes.CHISEL_HIT;
     }
 
-    public static class Serializer implements RecipeSerializer<ChiselHitRecipe>{
+    public static class Serializer implements RecipeSerializer<ChiselHitRecipe> {
 
         private final static MapCodec<ChiselHitRecipe> CODEC = RecordCodecBuilder.mapCodec(ChiselHitRecipeInstance -> ChiselHitRecipeInstance.group(
                 SizedIngredient.FLAT_CODEC.fieldOf("input").forGetter(ChiselHitRecipe::input),

@@ -19,15 +19,15 @@ import java.util.Objects;
 
 public interface CastableMoldBlock {
 
-    default boolean interactWithFluidHandler(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult){
-        if(level.isClientSide) return true;
+    default boolean interactWithFluidHandler(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (level.isClientSide) return true;
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if(!(blockEntity instanceof CastableMoldBE castableMoldBlockEntity)) return true;
+        if (!(blockEntity instanceof CastableMoldBE castableMoldBlockEntity)) return true;
 
-        if(castableMoldBlockEntity.canCastInto()){
+        if (castableMoldBlockEntity.canCastInto()) {
 
-            if(interactWIthFluidHandlerReverse(player, hand, castableMoldBlockEntity.getFluidHandler())){
+            if (interactWIthFluidHandlerReverse(player, hand, castableMoldBlockEntity.getFluidHandler())) {
 
                 return true;
             }
@@ -36,11 +36,11 @@ public interface CastableMoldBlock {
         return false;
     }
 
-    default boolean tryExtract(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult){
+    default boolean tryExtract(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if(!(blockEntity instanceof CastableMoldBE castableMoldBlockEntity)) return true;
+        if (!(blockEntity instanceof CastableMoldBE castableMoldBlockEntity)) return true;
 
-        if(stack.is(MILFItemTags.HAMMERS)) {
+        if (stack.is(MILFItemTags.HAMMERS)) {
             return castableMoldBlockEntity.tryExtract();
         }
 
@@ -49,7 +49,7 @@ public interface CastableMoldBlock {
 
 
     // same as FluidUtil.interactWithFluidHandler() but with tryEmptyContainerAndStow() first
-    private boolean interactWIthFluidHandlerReverse(Player player, InteractionHand hand, IFluidHandler handler){
+    private boolean interactWIthFluidHandlerReverse(Player player, InteractionHand hand, IFluidHandler handler) {
         Preconditions.checkNotNull(player);
         Preconditions.checkNotNull(hand);
         Preconditions.checkNotNull(handler);

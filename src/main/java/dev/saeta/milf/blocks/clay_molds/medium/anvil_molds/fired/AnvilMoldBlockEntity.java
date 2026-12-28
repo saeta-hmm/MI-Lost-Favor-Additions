@@ -18,11 +18,11 @@ public class AnvilMoldBlockEntity extends AbstractCastableMoldBlockEntity {
         return 4000;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, AnvilMoldBlockEntity anvilMoldBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, AnvilMoldBlockEntity anvilMoldBlockEntity) {
         anvilMoldBlockEntity.serverTick();
     }
 
-    public static void clientTick(Level level, BlockPos pos, BlockState state, AnvilMoldBlockEntity anvilMoldBlockEntity){
+    public static void clientTick(Level level, BlockPos pos, BlockState state, AnvilMoldBlockEntity anvilMoldBlockEntity) {
         anvilMoldBlockEntity.clientTick();
     }
 

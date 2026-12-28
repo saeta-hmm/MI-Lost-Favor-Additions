@@ -3,7 +3,7 @@ package dev.saeta.milf.recipes.mi_upgrader;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
 
-public record MIUpgraderRecipeInput (
+public record MIUpgraderRecipeInput(
         ItemStack inputBlock
 ) implements RecipeInput {
     @Override

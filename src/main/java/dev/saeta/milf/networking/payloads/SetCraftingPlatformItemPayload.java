@@ -40,16 +40,15 @@ public record SetCraftingPlatformItemPayload(BlockPos pos, int index, float rota
             ServerLevel level = (ServerLevel) player.level();
             BlockEntity blockEntity = level.getBlockEntity(payload.pos);
 
-            if(!(blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) return;
+            if (!(blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) return;
 
             int index = payload.index;
-            if(index <0 || index >= craftingPlatformBlockEntity.getContainerSize()) return;
+            if (index < 0 || index >= craftingPlatformBlockEntity.getContainerSize()) return;
 
             ItemStack carried = player.containerMenu.getCarried();
 
 
-
-            if(carried.isEmpty()) {
+            if (carried.isEmpty()) {
                 if (craftingPlatformBlockEntity.getItem(index).isEmpty()) return;
 
                 ItemStack toMove = craftingPlatformBlockEntity.getItem(index).copy();
@@ -71,20 +70,19 @@ public record SetCraftingPlatformItemPayload(BlockPos pos, int index, float rota
                 return;
             }
 
-            if(craftingPlatformBlockEntity.getItem(index).isEmpty()) {
+            if (craftingPlatformBlockEntity.getItem(index).isEmpty()) {
                 craftingPlatformBlockEntity.setItem(index, carried.copyWithCount(1));
                 craftingPlatformBlockEntity.setItemRotation(index, payload.rotation);
 
                 SoundEvent soundEvent = SoundEvents.CHISELED_BOOKSHELF_PICKUP;
 
-                if(carried.getItem() instanceof BlockItem blockItem) {
+                if (carried.getItem() instanceof BlockItem blockItem) {
                     soundEvent = blockItem.getBlock().defaultBlockState().getSoundType(level, payload.pos, null).getPlaceSound();
                 }
                 carried.shrink(1);
 
                 player.containerMenu.broadcastChanges();
                 craftingPlatformBlockEntity.setChanged();
-
 
 
                 level.playSound(

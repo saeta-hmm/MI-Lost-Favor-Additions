@@ -24,7 +24,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public class RoastingContraptionBlockEntity extends ItemHandlerBlockEntity {
-    public RoastingContraptionBlockEntity( BlockPos pos, BlockState blockState) {
+    public RoastingContraptionBlockEntity(BlockPos pos, BlockState blockState) {
         super(MILFBlockEntities.ROASTING_CONTRAPTION.get(), pos, blockState);
     }
 
@@ -37,22 +37,22 @@ public class RoastingContraptionBlockEntity extends ItemHandlerBlockEntity {
 
     private final RoastingContraptionItemHandler itemHandler = new RoastingContraptionItemHandler(SLOTS_COUNT);
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, RoastingContraptionBlockEntity roastingContraptionBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, RoastingContraptionBlockEntity roastingContraptionBlockEntity) {
         roastingContraptionBlockEntity.tick();
     }
 
-    private void tick(){
-        if(level == null) return;
-        if(!itemHandler.hasItems()) return;
-        if(!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
-        if(!firePitBlockEntity.isLit()) return;
+    private void tick() {
+        if (level == null) return;
+        if (!itemHandler.hasItems()) return;
+        if (!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
+        if (!firePitBlockEntity.isLit()) return;
 
         for (int i = itemHandler.getSlots() - 1; i >= 0; i--) {
-            if(itemHandler.getStackInSlot(i).isEmpty()) continue;
-            if(cookedSlots[i]) continue;
+            if (itemHandler.getStackInSlot(i).isEmpty()) continue;
+            if (cookedSlots[i]) continue;
             cookingTimes[i]++;
 
-            if(cookingTimes[i] >= MAX_COOKING_TIME){
+            if (cookingTimes[i] >= MAX_COOKING_TIME) {
 
                 cookingTimes[i] = 0;
                 cookedSlots[i] = true;
@@ -66,7 +66,7 @@ public class RoastingContraptionBlockEntity extends ItemHandlerBlockEntity {
                         level
                 );
 
-                if(campfireRecipeOutput.isPresent()){
+                if (campfireRecipeOutput.isPresent()) {
                     itemHandler.setStackInSlot(i, campfireRecipeOutput.get().value().getResultItem(level.registryAccess()).copy());
                     firePitBlockEntity.increaseBurnTicks(100);
                     continue;
@@ -78,14 +78,14 @@ public class RoastingContraptionBlockEntity extends ItemHandlerBlockEntity {
                         level
                 );
 
-                if(ownRecipeOutput.isPresent()){
+                if (ownRecipeOutput.isPresent()) {
                     itemHandler.setStackInSlot(i, ownRecipeOutput.get().value().getResultItem(level.registryAccess()).copy());
                     firePitBlockEntity.increaseBurnTicks(153);
                     continue;
                 }
 
             } else {
-                if(cookingTimes[i] % (46 + i*4) == 0 && level.getRandom().nextFloat() < 0.25){
+                if (cookingTimes[i] % (46 + i * 4) == 0 && level.getRandom().nextFloat() < 0.25) {
                     level.playSound(null, worldPosition,
                             SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 1f, 1f);
                 }
@@ -207,7 +207,7 @@ public class RoastingContraptionBlockEntity extends ItemHandlerBlockEntity {
 
         public boolean hasItems() {
             for (int i = 0; i < getSlots(); i++) {
-                if(!getStackInSlot(i).isEmpty()) return true;
+                if (!getStackInSlot(i).isEmpty()) return true;
             }
             return false;
         }

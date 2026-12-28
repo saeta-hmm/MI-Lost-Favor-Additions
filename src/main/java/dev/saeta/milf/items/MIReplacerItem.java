@@ -1,11 +1,11 @@
 package dev.saeta.milf.items;
 
+import dev.saeta.handbaglib.util.CommonUtil;
+import dev.saeta.handbaglib.util.Materials;
+import dev.saeta.handbaglib.util.ServerScheduler;
 import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFSounds;
-import dev.saeta.milf.util.CommonUtil;
-import dev.saeta.milf.util.Materials;
 import dev.saeta.milf.util.NotificationUtil;
-import dev.saeta.milf.util.ServerScheduler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;

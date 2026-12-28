@@ -67,7 +67,7 @@ public abstract class AbstractCastableMoldBlockEntity extends AbstractClayMoldBl
     protected final FluidTank fluidTank = new FluidTank(getInitialCapacity()) {
         @Override
         protected void onContentsChanged() {
-            if(level == null) return;
+            if (level == null) return;
 
             tryStartSolidifying(level);
         }
@@ -79,18 +79,18 @@ public abstract class AbstractCastableMoldBlockEntity extends AbstractClayMoldBl
 
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
-            if(isSolidifying) return FluidStack.EMPTY;
+            if (isSolidifying) return FluidStack.EMPTY;
             return super.drain(maxDrain, action);
         }
     };
 
-    public void tryStartSolidifying(Level level){
+    public void tryStartSolidifying(Level level) {
         RecipeManager recipeManager = level.getRecipeManager();
         CastingRecipeInput castingRecipeInput = new CastingRecipeInput(new ItemStack(getBlockState().getBlock()), fluidTank.getFluid());
 
         var recipe = recipeManager.getRecipeFor(MILFRecipeTypes.CASTING, castingRecipeInput, level);
 
-        if(recipe.isPresent() && !isSolidifying){
+        if (recipe.isPresent() && !isSolidifying) {
             isSolidifying = true;
             castingMaxTicks = recipe.get().value().time();
             currentOutput = recipe.get().value().assemble(castingRecipeInput, level.registryAccess());
@@ -149,45 +149,45 @@ public abstract class AbstractCastableMoldBlockEntity extends AbstractClayMoldBl
     }
 
     @Override
-    public float getCurrentProgress(){
-        return (float) castingTicks /castingMaxTicks;
+    public float getCurrentProgress() {
+        return (float) castingTicks / castingMaxTicks;
     }
 
     // I HATE NETWORKING!!!
-    public float getInterpolatedClientProgress(float partialTick){
+    public float getInterpolatedClientProgress(float partialTick) {
         return Mth.clamp((clientCastingTicks + partialTick) / (float) castingMaxTicks, 0, 1);
     }
 
-    protected void clientTick(){
-        if(isSolidifying) {
+    protected void clientTick() {
+        if (isSolidifying) {
             clientCastingTicks++;
         }
 
-        if(castingTicks != lastServerCastingTicks){
+        if (castingTicks != lastServerCastingTicks) {
             lastServerCastingTicks = castingTicks;
             clientCastingTicks = castingTicks;
         }
     }
 
-    protected void serverTick(){
-        if(isSolidifying) {
+    protected void serverTick() {
+        if (isSolidifying) {
             castingTicks++;
 
-            if(castingTicks%10 == 0) setChanged();
+            if (castingTicks % 10 == 0) setChanged();
         }
 
-        if(castingTicks == castingMaxTicks){
+        if (castingTicks == castingMaxTicks) {
             castingTicks = 0;
             castingMaxTicks = -109;
 
-            if(level == null) return;
+            if (level == null) return;
 
             RecipeManager recipeManager = level.getRecipeManager();
             CastingRecipeInput castingRecipeInput = new CastingRecipeInput(new ItemStack(getBlockState().getBlock()), fluidTank.getFluid());
 
             var recipe = recipeManager.getRecipeFor(MILFRecipeTypes.CASTING, castingRecipeInput, level);
 
-            if(recipe.isPresent()){
+            if (recipe.isPresent()) {
 
                 fluidTank.setFluid(FluidStack.EMPTY);
                 itemHandler.setStackInSlot(0, currentOutput);
@@ -199,13 +199,14 @@ public abstract class AbstractCastableMoldBlockEntity extends AbstractClayMoldBl
         }
     }
 
-    public void setCapacity(int capacity){
+    public void setCapacity(int capacity) {
         fluidTank.setCapacity(capacity);
         this.capacity = capacity;
     }
 
-    public boolean tryExtract(){
-        if(isSolidifying || itemHandler.getStackInSlot(0).isEmpty() || !fluidTank.isEmpty() || level == null) return false;
+    public boolean tryExtract() {
+        if (isSolidifying || itemHandler.getStackInSlot(0).isEmpty() || !fluidTank.isEmpty() || level == null)
+            return false;
         Block.popResource(level, worldPosition, moldRemains);
         Block.popResource(level, worldPosition, itemHandler.getStackInSlot(0));
         level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -239,25 +240,26 @@ public abstract class AbstractCastableMoldBlockEntity extends AbstractClayMoldBl
             fluidTank.readFromNBT(registries, tag.getCompound("fluid"));
         }
 
-        if(tag.contains("capacity")){
+        if (tag.contains("capacity")) {
             setCapacity(tag.getInt("capacity"));
         }
 
-        if(tag.contains("castingTicks")){
+        if (tag.contains("castingTicks")) {
             castingTicks = tag.getInt("castingTicks");
             clientCastingTicks = tag.getInt("castingTicks");
         }
 
-        if(tag.contains("castingMaxTicks")){
+        if (tag.contains("castingMaxTicks")) {
             castingMaxTicks = tag.getInt("castingMaxTicks");
         }
 
-        if(tag.contains("isSolidifying")){
-            isSolidifying = tag.getBoolean("isSolidifying");;
+        if (tag.contains("isSolidifying")) {
+            isSolidifying = tag.getBoolean("isSolidifying");
+            ;
         }
 
-        if(tag.contains("currentOutput")){
-            if(tag.getCompound("currentOutput").isEmpty()) {
+        if (tag.contains("currentOutput")) {
+            if (tag.getCompound("currentOutput").isEmpty()) {
                 currentOutput = ItemStack.EMPTY;
             } else {
                 currentOutput = ItemStack.parse(registries, tag.getCompound("currentOutput")).orElse(ItemStack.EMPTY);
@@ -265,8 +267,8 @@ public abstract class AbstractCastableMoldBlockEntity extends AbstractClayMoldBl
 
         }
 
-        if(tag.contains("moldRemains")){
-            if(tag.getCompound("moldRemains").isEmpty()) {
+        if (tag.contains("moldRemains")) {
+            if (tag.getCompound("moldRemains").isEmpty()) {
                 moldRemains = ItemStack.EMPTY;
             } else {
                 moldRemains = ItemStack.parse(registries, tag.getCompound("moldRemains")).orElse(ItemStack.EMPTY);
@@ -279,15 +281,15 @@ public abstract class AbstractCastableMoldBlockEntity extends AbstractClayMoldBl
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
 
-        if(!fluidTank.isEmpty()){
+        if (!fluidTank.isEmpty()) {
             components.set(MILFDataComponents.FLUID, SimpleFluidContent.copyOf(fluidTank.getFluid()));
         }
 
-        if(!itemHandler.getStackInSlot(0).isEmpty()){
-            components.set(MILFDataComponents.CAST_RESULT, new StoredItem(itemHandler.getStackInSlot(0).copy()) );
+        if (!itemHandler.getStackInSlot(0).isEmpty()) {
+            components.set(MILFDataComponents.CAST_RESULT, new StoredItem(itemHandler.getStackInSlot(0).copy()));
         }
 
-        components.set(MILFDataComponents.SINGLE_STACK, new StoredItem(moldRemains.copy()) );
+        components.set(MILFDataComponents.SINGLE_STACK, new StoredItem(moldRemains.copy()));
     }
 
     @Override

@@ -24,14 +24,14 @@ public class FirestarterItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
         if (!(level instanceof ServerLevel serverLevel)) return stack;
 
-        if(!(livingEntity instanceof Player player)) return stack;
+        if (!(livingEntity instanceof Player player)) return stack;
 
         BlockHitResult hitResult = FireStartingItem.getHitResult(serverLevel, player);
         BlockPos hitResultBlockPos = FireStartingItem.getBlockPos(hitResult);
 
-        if(hitResultBlockPos != null && FireStartingItem.tryIgnite(serverLevel, hitResultBlockPos)){
+        if (hitResultBlockPos != null && FireStartingItem.tryIgnite(serverLevel, hitResultBlockPos)) {
 
-            level.playSound(null, hitResultBlockPos, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1,1);
+            level.playSound(null, hitResultBlockPos, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1, 1);
 
             stack.hurtAndBreak(1, serverLevel, player, item -> {
                 player.onEquippedItemBroken(item, player.getEquipmentSlotForItem(stack));
@@ -41,7 +41,7 @@ public class FirestarterItem extends Item {
 
         }
 
-        if(!player.getMainHandItem().is(MILFItems.FIRESTARTER)) return stack;
+        if (!player.getMainHandItem().is(MILFItems.FIRESTARTER)) return stack;
 
         return FireStartingItem.trySetOnFire(stack, hitResult, player, serverLevel);
 

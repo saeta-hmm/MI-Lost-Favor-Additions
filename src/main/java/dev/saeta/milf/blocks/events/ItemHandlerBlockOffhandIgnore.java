@@ -17,7 +17,7 @@ public class ItemHandlerBlockOffhandIgnore {
     public static void onRIghtClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Player player = event.getEntity();
 
-        if(player.isShiftKeyDown()
+        if (player.isShiftKeyDown()
                 && event.getHand() == InteractionHand.MAIN_HAND
                 && player.getMainHandItem().isEmpty()
                 && player.getOffhandItem().is(MILFItemTags.OFFHAND_SNEAK_IGNORED)

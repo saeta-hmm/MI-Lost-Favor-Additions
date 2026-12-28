@@ -44,14 +44,14 @@ public class FirePitBlock extends ItemHandlerBlock implements CapabilityProvider
 
     public static final MapCodec<FirePitBlock> CODEC = simpleCodec(FirePitBlock::new);
 
-    private final static VoxelShape DIRT = Block.box(0,0,0,16,14,16);
-    private final static VoxelShape BASE = Block.box(0,14,0,16,16,16);
-    private final static VoxelShape STONES = Block.box(1,16,1,15,17,15);
+    private final static VoxelShape DIRT = Block.box(0, 0, 0, 16, 14, 16);
+    private final static VoxelShape BASE = Block.box(0, 14, 0, 16, 16, 16);
+    private final static VoxelShape STONES = Block.box(1, 16, 1, 15, 17, 15);
 
     private final static VoxelShape PIT = Shapes.or(
-            Block.box(4,14,4,12,17,12),
-            Block.box(3,16,5,13,17,11),
-            Block.box(5,16,3,11,17,13)
+            Block.box(4, 14, 4, 12, 17, 12),
+            Block.box(3, 16, 5, 13, 17, 11),
+            Block.box(5, 16, 3, 11, 17, 13)
     );
 
     private final static VoxelShape SHAPE = Shapes.join(
@@ -97,19 +97,19 @@ public class FirePitBlock extends ItemHandlerBlock implements CapabilityProvider
 
         BlockState stateAbove = level.getBlockState(pos.above());
 
-        if(stack.is(MILFItemTags.FIRE_PIT_PLATE_CAN_HOLD) &&
+        if (stack.is(MILFItemTags.FIRE_PIT_PLATE_CAN_HOLD) &&
                 stack.getOrDefault(MILFDataComponents.FLUID, SimpleFluidContent.EMPTY).isEmpty() &&
                 (stateAbove.isAir() || stateAbove.is(MILFBlocks.FIRE_PIT_PLATE))
         ) {
 
-            if(level.isClientSide()) return ItemInteractionResult.CONSUME;
+            if (level.isClientSide()) return ItemInteractionResult.CONSUME;
 
             BlockState plates = MILFBlocks.FIRE_PIT_PLATE.get().defaultBlockState();
             level.setBlock(pos.above(), plates, Block.UPDATE_ALL);
-            if(level.getBlockEntity(pos.above()) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity){
+            if (level.getBlockEntity(pos.above()) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity) {
                 ItemStack toInsertStack = stack.copyWithCount(1);
                 ItemStack remaining = firePitPlateBlockEntity.insertAnywhere(toInsertStack);
-                if(remaining.isEmpty()) {
+                if (remaining.isEmpty()) {
                     SoundEvent placeSound = toInsertStack.getItem() instanceof BlockItem blockItem ?
                             blockItem.getBlock().defaultBlockState().getSoundType(level, pos.above(), null).getPlaceSound() :
                             plates.getSoundType(level, pos.above(), null).getPlaceSound();
@@ -139,7 +139,7 @@ public class FirePitBlock extends ItemHandlerBlock implements CapabilityProvider
 
         if (level.getGameTime() % 5 != 0) return;
 
-        if(firePitBlockEntity.isLit() && level instanceof ServerLevel serverLevel){
+        if (firePitBlockEntity.isLit() && level instanceof ServerLevel serverLevel) {
 
             float yOffset = serverLevel.getBlockState(pos.above()).isAir() ? 0 : 0.5f;
 
@@ -153,7 +153,7 @@ public class FirePitBlock extends ItemHandlerBlock implements CapabilityProvider
                     0.005
             );
 
-            if (level.getGameTime() % 15 == 0){
+            if (level.getGameTime() % 15 == 0) {
                 serverLevel.sendParticles(
                         ParticleTypes.CAMPFIRE_COSY_SMOKE,
                         pos.getX() + 0.5,
@@ -164,7 +164,6 @@ public class FirePitBlock extends ItemHandlerBlock implements CapabilityProvider
                         0.25
                 );
             }
-
 
 
             if (level.random.nextFloat() < 0.07f) {
@@ -187,7 +186,7 @@ public class FirePitBlock extends ItemHandlerBlock implements CapabilityProvider
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.FIRE_PIT.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
 
     }

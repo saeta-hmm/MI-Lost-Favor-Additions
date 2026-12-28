@@ -28,7 +28,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public class MILFEntityRenderers {
 
-    public static void register(EntityRenderersEvent.RegisterRenderers event){
+    public static void register(EntityRenderersEvent.RegisterRenderers event) {
 
         //#region BER
 

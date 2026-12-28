@@ -39,11 +39,11 @@ public record ShapeableHitPayload(BlockPos pos, Direction face) implements Custo
             BlockEntity blockEntity = level.getBlockEntity(payload.pos);
 
 
-            if(!(blockEntity instanceof AbstractShapeableBlockEntity abstractShapeableBlockEntity)) return;
+            if (!(blockEntity instanceof AbstractShapeableBlockEntity abstractShapeableBlockEntity)) return;
 
             abstractShapeableBlockEntity.handleHit(payload.face, player);
 
-            switch (level.getBlockEntity(payload.pos)){
+            switch (level.getBlockEntity(payload.pos)) {
                 case ChiseledBlockEntity chiseledBlockEntity -> {
 
                 }
@@ -52,8 +52,10 @@ public record ShapeableHitPayload(BlockPos pos, Direction face) implements Custo
                 }
 
 
-                case null -> {}
-                default -> {}
+                case null -> {
+                }
+                default -> {
+                }
             }
 
         };

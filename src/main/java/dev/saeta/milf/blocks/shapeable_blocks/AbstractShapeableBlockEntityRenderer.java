@@ -2,8 +2,8 @@ package dev.saeta.milf.blocks.shapeable_blocks;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlock;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -36,8 +36,8 @@ public abstract class AbstractShapeableBlockEntityRenderer<T extends AbstractSha
                 poseStack,
                 blockItemStack,
                 true,
-                minX,maxX,
-                minY,maxY,
+                minX, maxX,
+                minY, maxY,
                 minZ, maxZ,
                 packedLight,
                 packedOverlay

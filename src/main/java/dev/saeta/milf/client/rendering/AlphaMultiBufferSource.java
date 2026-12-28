@@ -1,13 +1,10 @@
-package dev.saeta.milf.client.render_stuff;
+package dev.saeta.milf.client.rendering;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import dev.saeta.milf.client.highlight.HighlightRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.client.renderer.Sheets;
 import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 
 public class AlphaMultiBufferSource implements MultiBufferSource {
@@ -50,7 +47,7 @@ public class AlphaMultiBufferSource implements MultiBufferSource {
                     renderType.bufferSize(),
                     renderType.affectsCrumbling(),
                     renderType.sortOnUpload(),
-                    ()->{
+                    () -> {
                         renderType.setupRenderState();
                         RenderSystem.enableBlend();
                         RenderSystem.blendFuncSeparate(

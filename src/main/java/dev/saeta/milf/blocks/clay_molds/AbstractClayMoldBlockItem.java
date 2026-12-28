@@ -36,9 +36,9 @@ public abstract class AbstractClayMoldBlockItem extends BlockItem implements Cap
             tooltipComponents.add(Component.translatable("milf.tooltip.fluid", fs.getHoverName(), fs.getAmount(), capacity));
         });
 
-        ItemStack castResultItem = stack.getOrDefault(MILFDataComponents.CAST_RESULT,new StoredItem(ItemStack.EMPTY.copy()) ).stack();
+        ItemStack castResultItem = stack.getOrDefault(MILFDataComponents.CAST_RESULT, new StoredItem(ItemStack.EMPTY.copy())).stack();
 
-        if(!castResultItem.isEmpty()){
+        if (!castResultItem.isEmpty()) {
             tooltipComponents.add(Component.translatable("milf.tooltip.mold", castResultItem.getHoverName()));
         }
 

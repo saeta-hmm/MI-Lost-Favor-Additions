@@ -9,7 +9,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public class MILFS2CPackets {
 
-    public static void register(RegisterPayloadHandlersEvent event){
+    public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
 
         registrar.playToClient(NotificationPayload.TYPE, NotificationPayload.CODEC, NotificationPayload.getPayloadHandler());

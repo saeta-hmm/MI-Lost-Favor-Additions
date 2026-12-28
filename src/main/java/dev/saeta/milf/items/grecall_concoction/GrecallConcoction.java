@@ -13,10 +13,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public class GrecallConcoction {
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if(event.isEndConquered()) return;
-        if(event.getEntity().level().isClientSide()) return;
+        if (event.isEndConquered()) return;
+        if (event.getEntity().level().isClientSide()) return;
 
-        if(!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+        if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
 
         PacketDistributor.sendToPlayer(serverPlayer, new GravesUpdateResponsePayload(GraveUtil.getGravesFromServer(serverPlayer)));
 

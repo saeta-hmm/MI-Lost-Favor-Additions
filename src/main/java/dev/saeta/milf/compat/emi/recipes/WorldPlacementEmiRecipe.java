@@ -26,7 +26,7 @@ public class WorldPlacementEmiRecipe implements EmiRecipe {
     public final ItemStack output;
     public final ResourceLocation id;
 
-    public WorldPlacementEmiRecipe(RecipeHolder<WorldPlacementRecipe> holder){
+    public WorldPlacementEmiRecipe(RecipeHolder<WorldPlacementRecipe> holder) {
         WorldPlacementRecipe worldPlacementRecipe = holder.value();
 
         this.ingredients = worldPlacementRecipe.inputs();
@@ -44,7 +44,6 @@ public class WorldPlacementEmiRecipe implements EmiRecipe {
     public @Nullable ResourceLocation getId() {
         return id;
     }
-
 
 
     @Override
@@ -77,20 +76,20 @@ public class WorldPlacementEmiRecipe implements EmiRecipe {
 
         int size = getInputs().size();
 
-        if(size >= 4){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(3), 46,46, EmiSlot.GENERIC));
+        if (size >= 4) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(3), 46, 46, EmiSlot.GENERIC));
         }
-        if(size >= 3){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 46,0, EmiSlot.GENERIC));
+        if (size >= 3) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 46, 0, EmiSlot.GENERIC));
         }
-        if(size >= 2){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 0,46, EmiSlot.GENERIC));
+        if (size >= 2) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 0, 46, EmiSlot.GENERIC));
         }
-        if(size >= 1){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 0,0, EmiSlot.GENERIC));
+        if (size >= 1) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 0, 0, EmiSlot.GENERIC));
         }
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 19,19, EmiSlot.GENERIC).customSize(26,26).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 19, 19, EmiSlot.GENERIC).customSize(26, 26).recipeContext(this));
 
         //widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.WOOD, 45, 29, stirs));
 

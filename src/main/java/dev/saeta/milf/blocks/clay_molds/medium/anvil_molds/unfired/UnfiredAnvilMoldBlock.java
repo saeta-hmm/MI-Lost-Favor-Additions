@@ -22,7 +22,6 @@ public class UnfiredAnvilMoldBlock extends AbstractAnvilMoldBlock {
     }
 
 
-
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new UnfiredAnvilMoldBlockEntity(pos, state);

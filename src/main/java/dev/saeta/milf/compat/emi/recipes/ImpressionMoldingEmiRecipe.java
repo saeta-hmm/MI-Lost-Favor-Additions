@@ -29,7 +29,7 @@ public class ImpressionMoldingEmiRecipe implements EmiRecipe {
     public final ResourceLocation id;
 
 
-    public ImpressionMoldingEmiRecipe(RecipeHolder<ImpressionMoldingRecipe> holder){
+    public ImpressionMoldingEmiRecipe(RecipeHolder<ImpressionMoldingRecipe> holder) {
         ImpressionMoldingRecipe impressionMoldingRecipe = holder.value();
 
         this.input = impressionMoldingRecipe.input1();
@@ -81,12 +81,12 @@ public class ImpressionMoldingEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.IMPRESSION_MOLDING, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23,0, EmiSlot.CLAY).catalyst(true));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23, 0, EmiSlot.CLAY).catalyst(true));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 23,23, EmiSlot.CLAY));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 23, 23, EmiSlot.CLAY));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 2,44, EmiSlot.CLAY).recipeContext(this).catalyst(true));
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 44,44, EmiSlot.CLAY).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 2, 44, EmiSlot.CLAY).recipeContext(this).catalyst(true));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 44, 44, EmiSlot.CLAY).recipeContext(this));
 
 
     }

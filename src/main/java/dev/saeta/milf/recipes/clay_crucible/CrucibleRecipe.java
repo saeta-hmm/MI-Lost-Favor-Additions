@@ -5,7 +5,10 @@ import net.neoforged.neoforge.fluids.FluidStack;
 
 public interface CrucibleRecipe {
     SizedIngredient input1();
+
     SizedIngredient input2();
+
     FluidStack output();
+
     int time();
 }

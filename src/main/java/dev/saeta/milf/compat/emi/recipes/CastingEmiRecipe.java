@@ -34,14 +34,14 @@ public class CastingEmiRecipe implements EmiRecipe {
     public final ResourceLocation id;
     public final int time;
 
-    public CastingEmiRecipe(RecipeHolder<CastingRecipe> holder){
+    public CastingEmiRecipe(RecipeHolder<CastingRecipe> holder) {
         CastingRecipe castingRecipe = holder.value();
 
         this.mold = castingRecipe.mold();
         this.output = castingRecipe.output();
         this.fluid = castingRecipe.fluid();
         this.time = castingRecipe.time();
-        this.molfRemains =castingRecipe.moldRemains();
+        this.molfRemains = castingRecipe.moldRemains();
 
         this.id = holder.id();
     }
@@ -63,7 +63,7 @@ public class CastingEmiRecipe implements EmiRecipe {
         catalysts.add(EmiIngredient.of(MILFItemTags.HAMMERS));
 
         ItemStack filledMold = new ItemStack(mold.getItems()[0].getItem());
-        filledMold.set(MILFDataComponents.CAST_RESULT, new StoredItem(output.copy()) );
+        filledMold.set(MILFDataComponents.CAST_RESULT, new StoredItem(output.copy()));
 
         catalysts.add(EmiStack.of(filledMold));
 
@@ -75,7 +75,7 @@ public class CastingEmiRecipe implements EmiRecipe {
         List<EmiIngredient> inputs = new ArrayList<>();
         inputs.add(EmiIngredient.of(mold));
         FluidStack[] fluids = fluid.getFluids();
-        inputs.add(EmiIngredient.of(Arrays.stream(fluids).map( fluidStack -> EmiStack.of(fluidStack.getFluid()).setAmount(fluidStack.getAmount())).toList()));
+        inputs.add(EmiIngredient.of(Arrays.stream(fluids).map(fluidStack -> EmiStack.of(fluidStack.getFluid()).setAmount(fluidStack.getAmount())).toList()));
 
         return inputs;
     }
@@ -104,22 +104,22 @@ public class CastingEmiRecipe implements EmiRecipe {
         widgets.add(new MILFEmiTextureWidget(EmiTexture.CASTING, 0, 0));
 
         widgets.addTank(getInputs().get(1), 19, 6, 10, 14, (int) getInputs().get(0).getAmount()).drawBack(false);
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 15,31, EmiSlot.CRUCIBLE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 15, 31, EmiSlot.CRUCIBLE));
 
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 79,4, EmiSlot.CRUCIBLE));
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 79, 4, EmiSlot.CRUCIBLE));
 
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(1), 79,31, EmiSlot.CRUCIBLE));
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(1), 79, 31, EmiSlot.CRUCIBLE));
 
-        var outputWidget = new MILFEmiSlotWidget(getOutputs().get(0), 90,58, EmiSlot.CRUCIBLE);
+        var outputWidget = new MILFEmiSlotWidget(getOutputs().get(0), 90, 58, EmiSlot.CRUCIBLE);
 
-        if(mold.test(MILFBlocks.CLAY_MOLD_ROD.toStack())) {
+        if (mold.test(MILFBlocks.CLAY_MOLD_ROD.toStack())) {
             outputWidget.cycleAmount(1, 4);
         } else if (mold.test(MILFBlocks.CLAY_MOLD_INGOT.toStack())) {
             outputWidget.cycleAmount(1, 3);
         }
 
         widgets.add(outputWidget.recipeContext(this));
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(1), 68,58, EmiSlot.CRUCIBLE).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(1), 68, 58, EmiSlot.CRUCIBLE).recipeContext(this));
 
         widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.CRUCIBLE, 45, 29, time));
 

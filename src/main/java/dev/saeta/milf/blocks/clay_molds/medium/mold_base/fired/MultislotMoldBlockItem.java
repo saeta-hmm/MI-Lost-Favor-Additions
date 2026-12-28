@@ -31,13 +31,14 @@ public class MultislotMoldBlockItem extends BlockItem implements CapabilityProvi
 
         MultiFluidContents fluids = stack.getOrDefault(MILFDataComponents.FLUIDS, MultiFluidContents.EMPTY);
 
-        for(FluidStack fluidStack : fluids.fluids()){
-            if(!fluidStack.isEmpty()) tooltipComponents.add(Component.translatable("milf.tooltip.fluid", fluidStack.getHoverName(), fluidStack.getAmount(), capacity));
+        for (FluidStack fluidStack : fluids.fluids()) {
+            if (!fluidStack.isEmpty())
+                tooltipComponents.add(Component.translatable("milf.tooltip.fluid", fluidStack.getHoverName(), fluidStack.getAmount(), capacity));
         }
 
         ItemContainerContents stacks = stack.getOrDefault(MILFDataComponents.STACKS, ItemContainerContents.EMPTY);
 
-        for(ItemStack castResultItem : stacks.nonEmptyItemsCopy()){
+        for (ItemStack castResultItem : stacks.nonEmptyItemsCopy()) {
             tooltipComponents.add(Component.translatable("milf.tooltip.mold", castResultItem.getHoverName()));
         }
 

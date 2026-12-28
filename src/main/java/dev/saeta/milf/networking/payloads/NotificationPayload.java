@@ -11,7 +11,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 
-public record NotificationPayload(Component text, int lifespan) implements CustomPacketPayload{
+public record NotificationPayload(Component text, int lifespan) implements CustomPacketPayload {
 
     public final static CustomPacketPayload.Type<NotificationPayload> TYPE = new CustomPacketPayload.Type<>(MILostFavor.locate("notification"));
 
@@ -33,5 +33,5 @@ public record NotificationPayload(Component text, int lifespan) implements Custo
 
         };
     }
-    
+
 }

@@ -14,13 +14,13 @@ public class FlammableBEIgnition {
 
     @SubscribeEvent
     public static void onBlockToolModification(BlockEvent.BlockToolModificationEvent event) {
-        if(event.getItemAbility() == ItemAbilities.FIRESTARTER_LIGHT ) {
+        if (event.getItemAbility() == ItemAbilities.FIRESTARTER_LIGHT) {
             BlockEntity blockEntity = event.getLevel().getBlockEntity(event.getPos());
-            if(blockEntity instanceof FlammableBlockEntity flammableBlockEntity) {
+            if (blockEntity instanceof FlammableBlockEntity flammableBlockEntity) {
 
-                if(flammableBlockEntity.canBeIgnited() && !flammableBlockEntity.isLit()) {
+                if (flammableBlockEntity.canBeIgnited() && !flammableBlockEntity.isLit()) {
 
-                    if(!event.isSimulated()){
+                    if (!event.isSimulated()) {
                         flammableBlockEntity.ignite();
                     }
 

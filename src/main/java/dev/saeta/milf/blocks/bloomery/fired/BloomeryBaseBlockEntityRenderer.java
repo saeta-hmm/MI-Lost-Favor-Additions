@@ -3,10 +3,10 @@ package dev.saeta.milf.blocks.bloomery.fired;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.fire_pit.FirePitBlockEntity;
 import dev.saeta.milf.registries.MILFItemTags;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -25,11 +25,11 @@ import org.joml.Matrix4f;
 
 public class BloomeryBaseBlockEntityRenderer implements BlockEntityRenderer<BloomeryBaseBlockEntity> {
 
-    private final static float MIN_X = (float) 0 /16;
-    private final static float MAX_X = (float) 16 /16;
-    private final static float MIN_Z = (float) 0 /16;
-    private final static float MAX_Z = (float) 16 /16;
-    private final static float MIN_Y = (float) 13 /16;
+    private final static float MIN_X = (float) 0 / 16;
+    private final static float MAX_X = (float) 16 / 16;
+    private final static float MIN_Z = (float) 0 / 16;
+    private final static float MAX_Z = (float) 16 / 16;
+    private final static float MIN_Y = (float) 13 / 16;
 
     private static ItemRenderer itemRenderer;
 
@@ -44,7 +44,7 @@ public class BloomeryBaseBlockEntityRenderer implements BlockEntityRenderer<Bloo
 
         ItemStack coalStack = itemHandler.getStackInSlot(2);
 
-        if(!coalStack.isEmpty()){
+        if (!coalStack.isEmpty()) {
 
             poseStack.pushPose();
 
@@ -82,7 +82,7 @@ public class BloomeryBaseBlockEntityRenderer implements BlockEntityRenderer<Bloo
         int seed = pos.hashCode();
         int itemNumber = 0;
 
-        if(!stack0.isEmpty()){
+        if (!stack0.isEmpty()) {
             poseStack.pushPose();
             for (int i = 0; i < stack0.getCount(); i++) {
                 renderSingleItem(stack0, i, seed, poseStack, packedLight, packedOverlay, bufferSource, blockEntity.getLevel());
@@ -94,7 +94,7 @@ public class BloomeryBaseBlockEntityRenderer implements BlockEntityRenderer<Bloo
 
         ItemStack stack1 = itemHandler.getStackInSlot(1);
 
-        if(!stack1.isEmpty()){
+        if (!stack1.isEmpty()) {
             poseStack.pushPose();
             for (int i = itemNumber; i < stack1.getCount() + itemNumber; i++) {
                 renderSingleItem(stack1, i, seed, poseStack, packedLight, packedOverlay, bufferSource, blockEntity.getLevel());
@@ -108,7 +108,7 @@ public class BloomeryBaseBlockEntityRenderer implements BlockEntityRenderer<Bloo
     private void renderSingleItem(ItemStack stack, int index, int seed, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level) {
 
         poseStack.pushPose();
-        poseStack.translate(0.5, (double) 15 / 16 + 1/64f, 0.5);
+        poseStack.translate(0.5, (double) 15 / 16 + 1 / 64f, 0.5);
         poseStack.scale(0.8F, 0.8F, 0.8F);
         poseStack.translate(0, 0.65 / 16f * index, 0);
         poseStack.mulPose(Axis.XN.rotationDegrees(90));

@@ -32,9 +32,9 @@ public record WorldInteractionBlockRefillPayload(BlockPos pos) implements Custom
             ServerLevel level = (ServerLevel) player.level();
             BlockEntity blockEntity = level.getBlockEntity(payload.pos);
 
-            if(!(blockEntity instanceof WorldInteractionBlockEntity worldInteractionBlockEntity)) return;
+            if (!(blockEntity instanceof WorldInteractionBlockEntity worldInteractionBlockEntity)) return;
 
-            if(worldInteractionBlockEntity.tryInsert(player.getOffhandItem().copyWithCount(1))){
+            if (worldInteractionBlockEntity.tryInsert(player.getOffhandItem().copyWithCount(1))) {
                 player.getOffhandItem().shrink(1);
                 player.inventoryMenu.broadcastChanges();
 

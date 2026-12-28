@@ -35,7 +35,8 @@ public class AnvilMoldBlock extends AbstractAnvilMoldBlock implements Capability
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (level.isClientSide()) return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_ANVIL_FULL.get(), AnvilMoldBlockEntity::clientTick);
+        if (level.isClientSide())
+            return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_ANVIL_FULL.get(), AnvilMoldBlockEntity::clientTick);
         return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_ANVIL_FULL.get(), AnvilMoldBlockEntity::serverTick);
     }
 
@@ -51,8 +52,9 @@ public class AnvilMoldBlock extends AbstractAnvilMoldBlock implements Capability
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(interactWithFluidHandler(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
-        if(tryExtract(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
+        if (interactWithFluidHandler(stack, state, level, pos, player, hand, hitResult))
+            return ItemInteractionResult.SUCCESS;
+        if (tryExtract(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
@@ -62,17 +64,17 @@ public class AnvilMoldBlock extends AbstractAnvilMoldBlock implements Capability
         event.registerBlockEntity(
                 Capabilities.FluidHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_ANVIL_FULL.get(),
-                ( blockEntity,  direction) -> blockEntity.getFluidTank()
+                (blockEntity, direction) -> blockEntity.getFluidTank()
         );
 
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_ANVIL_FULL.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 
-    public static class AnvilMoldBlockItem extends AbstractClayMoldBlockItem{
+    public static class AnvilMoldBlockItem extends AbstractClayMoldBlockItem {
 
         public AnvilMoldBlockItem(Block block, Properties properties) {
             super(block, properties, 4000);

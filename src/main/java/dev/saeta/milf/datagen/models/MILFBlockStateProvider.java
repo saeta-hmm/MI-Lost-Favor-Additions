@@ -86,21 +86,20 @@ public class MILFBlockStateProvider extends BlockStateProvider {
 
         horizontalBlock(MILFBlocks.KISUNY_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/kisuny_plush")));
         horizontalBlock(MILFBlocks.SAETA_PLUSH.get(), models().getExistingFile(MILostFavor.locate("block/saeta_plush")));
-        horizontalBlock(MILFBlocks.IMPROVED_WORKBENCH.get(), models().getExistingFile(MILostFavor.locate("block/improved_workbench")));
 
         simpleBlockWithItem(MILFBlocks.BURNING_COAL.get(),
                 models().withExistingParent(MILFBlocks.BURNING_COAL.getId().getPath(), mcLoc("block/cube_all"))
-                        .texture("all",MILostFavor.locate("block/burning_coal_block"))
+                        .texture("all", MILostFavor.locate("block/burning_coal_block"))
         );
 
         simpleBlockWithItem(MILFBlocks.MOLDED_BLOCK.get(),
                 models().withExistingParent(MILFBlocks.MOLDED_BLOCK.getId().getPath(), mcLoc("block/cube_all"))
-                        .texture("all",MILostFavor.locate("block/pottery_clay"))
+                        .texture("all", MILostFavor.locate("block/pottery_clay"))
         );
 
         simpleBlockWithItem(MILFBlocks.CHISELED_BLOCK.get(),
                 models().withExistingParent(MILFBlocks.CHISELED_BLOCK.getId().getPath(), mcLoc("block/cube_all"))
-                        .texture("all",mcLoc("block/stone"))
+                        .texture("all", mcLoc("block/stone"))
         );
 
         simpleBlockWithItem(MILFBlocks.POTTERY_CLAY.get(), cubeAll(MILFBlocks.POTTERY_CLAY.get()));
@@ -110,7 +109,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(MILFBlocks.EVERBURNING_ROOTS_VEINS.get(), cubeAll(MILFBlocks.EVERBURNING_ROOTS_VEINS.get()));
         simpleBlockWithItem(MILFBlocks.EVERBURNING_ROOTS_HEART.get(), cubeAll(MILFBlocks.EVERBURNING_ROOTS_HEART.get()));
 
-        simpleBlockWithItem(MILFBlocks.EVERBURNING_ROOTS_VINE_BLOCK.get(), models().leaves(MILFBlocks.EVERBURNING_ROOTS_VINE_BLOCK.getId().getPath(), MILostFavor.locate("block/everburning_roots_vine" )).renderType("cutout"));
+        simpleBlockWithItem(MILFBlocks.EVERBURNING_ROOTS_VINE_BLOCK.get(), models().leaves(MILFBlocks.EVERBURNING_ROOTS_VINE_BLOCK.getId().getPath(), MILostFavor.locate("block/everburning_roots_vine")).renderType("cutout"));
 
         everburningRootsVine(MILFBlocks.EVERBURNING_ROOTS_VINE);
 
@@ -166,61 +165,61 @@ public class MILFBlockStateProvider extends BlockStateProvider {
 
     }
 
-    private void everburningRootsVine(DeferredBlock<? extends Block> block){
+    private void everburningRootsVine(DeferredBlock<? extends Block> block) {
         ModelFile everburningRootsVine = models().withExistingParent("everburning_roots_vine", mcLoc("block/glow_lichen")).texture("glow_lichen", MILostFavor.locate("block/everburning_roots_vine")).renderType("cutout");
 
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
 
-        for (Direction direction : Direction.values()){
-            int rotationX=0;
-            int rotationY=0;
+        for (Direction direction : Direction.values()) {
+            int rotationX = 0;
+            int rotationY = 0;
 
-            switch (direction){
+            switch (direction) {
                 case DOWN -> {
-                    rotationX=90;
+                    rotationX = 90;
                 }
                 case UP -> {
-                    rotationX=270;
+                    rotationX = 270;
                 }
                 case NORTH -> {
                 }
                 case SOUTH -> {
-                    rotationY=180;
+                    rotationY = 180;
                 }
                 case WEST -> {
-                    rotationY=270;
+                    rotationY = 270;
                 }
                 case EAST -> {
-                    rotationY=90;
+                    rotationY = 90;
                 }
             }
 
-            builder.part().modelFile(everburningRootsVine).rotationY(rotationY).rotationX(rotationX).addModel().condition(MultifaceBlock.getFaceProperty(direction) ,true).end();
+            builder.part().modelFile(everburningRootsVine).rotationY(rotationY).rotationX(rotationX).addModel().condition(MultifaceBlock.getFaceProperty(direction), true).end();
         }
     }
 
-    private void unfiredAnvilHalfMold(DeferredBlock<? extends Block> block){
+    private void unfiredAnvilHalfMold(DeferredBlock<? extends Block> block) {
         getVariantBuilder(block.get()).forAllStates(state -> {
 
-            ModelFile model;
-            if(state.getValue(UnfiredAnvilMoldHalfBlock.VERTICAL)){
-                model=models().getExistingFile(MILostFavor.locate("block/unfired_clay_mold_anvil_half_vertical"));
-            } else if(state.getValue(AbstractMoldBaseBlock.FIRE_PIT_PART)) {
-                model=models().getExistingFile(MILostFavor.locate("block/unfired_clay_mold_anvil_half_fire_pit_part"));
-            } else {
-                model =  models().getExistingFile(MILostFavor.locate("block/unfired_clay_mold_anvil_half"));
-            }
+                    ModelFile model;
+                    if (state.getValue(UnfiredAnvilMoldHalfBlock.VERTICAL)) {
+                        model = models().getExistingFile(MILostFavor.locate("block/unfired_clay_mold_anvil_half_vertical"));
+                    } else if (state.getValue(AbstractMoldBaseBlock.FIRE_PIT_PART)) {
+                        model = models().getExistingFile(MILostFavor.locate("block/unfired_clay_mold_anvil_half_fire_pit_part"));
+                    } else {
+                        model = models().getExistingFile(MILostFavor.locate("block/unfired_clay_mold_anvil_half"));
+                    }
 
-            return ConfiguredModel.builder()
-                .modelFile(model)
-                .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
-                .build();
-        }
+                    return ConfiguredModel.builder()
+                            .modelFile(model)
+                            .rotationY(((int) state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot() + 180) % 360)
+                            .build();
+                }
 
         );
     }
 
-    private void firePit(DeferredBlock<FirePitBlock> block, ModelFile.ExistingModelFile baseModel){
+    private void firePit(DeferredBlock<FirePitBlock> block, ModelFile.ExistingModelFile baseModel) {
         getMultipartBuilder(block.get())
                 .part()
                 .modelFile(baseModel)
@@ -252,7 +251,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
                 .end();
     }
 
-    private void clayCrucible(DeferredBlock<ClayCrucibleBlock> block){
+    private void clayCrucible(DeferredBlock<ClayCrucibleBlock> block) {
         getMultipartBuilder(block.get())
 
                 .part()
@@ -293,7 +292,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
             DeferredBlock<? extends AbstractFiredMoldBaseBlock> block,
             ResourceLocation overlay,
             ResourceLocation overlay_overlay
-    ){
+    ) {
 
         String blockName = block.getId().getPath();
 
@@ -302,10 +301,10 @@ public class MILFBlockStateProvider extends BlockStateProvider {
             String variantName = "block/" + blockName + (isFirePitPart ? "_fire_pit" : "_normal");
 
             BlockModelBuilder model = isFirePitPart ?
-                    models().withExistingParent(variantName, MILostFavor.locate("block/clay_mold_base_fire_pit_part")):
+                    models().withExistingParent(variantName, MILostFavor.locate("block/clay_mold_base_fire_pit_part")) :
                     models().withExistingParent(variantName, MILostFavor.locate("block/clay_mold_base"));
 
-            if (!isFirePitPart){
+            if (!isFirePitPart) {
                 itemModels().withExistingParent("item/" + blockName, model.getLocation());
             }
 
@@ -320,7 +319,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
 
     }
 
-    private void unfiredBaseMold(DeferredBlock<UnfiredMoldBaseBlock> block, ResourceLocation overlay){
+    private void unfiredBaseMold(DeferredBlock<UnfiredMoldBaseBlock> block, ResourceLocation overlay) {
 
         String blockName = block.getId().getPath();
 
@@ -329,10 +328,10 @@ public class MILFBlockStateProvider extends BlockStateProvider {
             String variantName = "block/" + blockName + (isFirePitPart ? "_fire_pit" : "_normal");
 
             BlockModelBuilder model = isFirePitPart ?
-                    models().withExistingParent(variantName, MILostFavor.locate("block/unfired_clay_mold_base_fire_pit_part")):
+                    models().withExistingParent(variantName, MILostFavor.locate("block/unfired_clay_mold_base_fire_pit_part")) :
                     models().withExistingParent(variantName, MILostFavor.locate("block/unfired_clay_mold_base"));
 
-            if (!isFirePitPart){
+            if (!isFirePitPart) {
                 itemModels().withExistingParent("item/" + blockName, model.getLocation());
             }
 
@@ -354,7 +353,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
     ) {
         getVariantBuilder(block.get()).forAllStates(state -> {
 
-                    ModelFile model = state.getValue(property) ? modelWhenTrue :modelWhenFalse;
+                    ModelFile model = state.getValue(property) ? modelWhenTrue : modelWhenFalse;
 
                     return ConfiguredModel.builder()
                             .modelFile(model)
@@ -373,7 +372,7 @@ public class MILFBlockStateProvider extends BlockStateProvider {
     ) {
         getVariantBuilder(block.get()).forAllStates(state -> {
 
-                    ModelFile model = state.getValue(property) ? modelWhenTrue :modelWhenFalse;
+                    ModelFile model = state.getValue(property) ? modelWhenTrue : modelWhenFalse;
 
                     return ConfiguredModel.builder().modelFile(model).build();
                 }

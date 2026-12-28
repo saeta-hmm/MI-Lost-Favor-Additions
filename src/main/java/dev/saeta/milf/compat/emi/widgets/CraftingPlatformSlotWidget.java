@@ -7,7 +7,7 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 
 import java.util.List;
 
-public class CraftingPlatformSlotWidget extends MILFEmiSlotWidget{
+public class CraftingPlatformSlotWidget extends MILFEmiSlotWidget {
 
     public final int zOffset;
     public boolean isMissing = false;
@@ -28,7 +28,6 @@ public class CraftingPlatformSlotWidget extends MILFEmiSlotWidget{
     }
 
 
-
     @Override
     public boolean shouldDrawSlotHighlight(int mouseX, int mouseY) {
         return false;
@@ -41,11 +40,11 @@ public class CraftingPlatformSlotWidget extends MILFEmiSlotWidget{
 
     @Override
     public void drawStack(GuiGraphics draw, int mouseX, int mouseY, float delta) {
-        if(isMissing) {
+        if (isMissing) {
             RenderSystem.setShaderColor(0.95f, 0.22f, 0.22f, 1f);
             stack.render(draw, x, y, delta, EmiIngredient.RENDER_ICON);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-        }else{
+        } else {
             stack.render(draw, x, y, delta, EmiIngredient.RENDER_ICON);
 
         }

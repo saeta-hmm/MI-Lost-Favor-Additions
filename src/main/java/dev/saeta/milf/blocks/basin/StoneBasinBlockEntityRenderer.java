@@ -3,8 +3,8 @@ package dev.saeta.milf.blocks.basin;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.registries.MILFDataComponents;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
@@ -25,12 +25,12 @@ import org.joml.Matrix4f;
 public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneBasinBlockEntity> {
     private static ItemRenderer itemRenderer;
 
-    private final static float MIN_X = (float) 4 /16;
-    private final static float MAX_X = (float) 12 /16;
-    private final static float MIN_Z = (float) 4 /16;
-    private final static float MAX_Z = (float) 12 /16;
-    private final static float MIN_Y = (float) 1.1 /16;
-    private final static float MAX_Y = (float) 4.5 /16;
+    private final static float MIN_X = (float) 4 / 16;
+    private final static float MAX_X = (float) 12 / 16;
+    private final static float MIN_Z = (float) 4 / 16;
+    private final static float MAX_Z = (float) 12 / 16;
+    private final static float MIN_Y = (float) 1.1 / 16;
+    private final static float MAX_Y = (float) 4.5 / 16;
 
     public StoneBasinBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         itemRenderer = context.getItemRenderer();
@@ -45,13 +45,13 @@ public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneB
         for (int i = 0; i < itemHandler.getSlots(); i++) {
             ItemStack stack = itemHandler.getStackInSlot(i);
 
-            if(!stack.isEmpty()) {
+            if (!stack.isEmpty()) {
                 int seed = stack.getOrDefault(MILFDataComponents.RANDOM_SEED, 109);
                 renderSingleItem(stack, i, seed, partialTick, poseStack, packedLight, packedOverlay, bufferSource, blockEntity);
             }
         }
 
-        if(!fluidTank.isEmpty()){
+        if (!fluidTank.isEmpty()) {
 
             FluidStack fluidStack = fluidTank.getFluid().copy();
 
@@ -60,7 +60,7 @@ public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneB
             TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture());
 
 
-            float percent = (float) fluidStack.getAmount() / 500 * (1-blockEntity.getCurrentProgress());
+            float percent = (float) fluidStack.getAmount() / 500 * (1 - blockEntity.getCurrentProgress());
             float maxY = MIN_Y + (percent * (MAX_Y - MIN_Y));
 
             int color = extensions.getTintColor(fluidStack);
@@ -87,26 +87,26 @@ public class StoneBasinBlockEntityRenderer implements BlockEntityRenderer<StoneB
 
     }
 
-    private void renderSingleItem(ItemStack stack, int index, int seed, float partialTick,  PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, StoneBasinBlockEntity blockEntity) {
+    private void renderSingleItem(ItemStack stack, int index, int seed, float partialTick, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, StoneBasinBlockEntity blockEntity) {
 
         poseStack.pushPose();
-        poseStack.translate(0.5, (double) 1 / 16 + 1/64f, 0.5);
+        poseStack.translate(0.5, (double) 1 / 16 + 1 / 64f, 0.5);
         poseStack.scale(0.8f, 0.8f, 0.8f);
-        if(stack.getItem() instanceof BlockItem) poseStack.scale(0.8f, 0.8f, 0.8f);
+        if (stack.getItem() instanceof BlockItem) poseStack.scale(0.8f, 0.8f, 0.8f);
         poseStack.translate(0, 1.5 / 16 * index * 0.5, 0);
 
         float offsetProgress = RenderUtil.EasingFunctions.easeInOutQuad(blockEntity.getInterpolatedOffset(partialTick));
 
         float stackRotation = RenderUtil.getInterpolatedProgress(15 + seed % 15) * offsetProgress;
         stackRotation = RenderUtil.EasingFunctions.easeInOutSine(stackRotation);
-        stackRotation =RenderUtil.mapProgressTo010(stackRotation);
+        stackRotation = RenderUtil.mapProgressTo010(stackRotation);
 
 
         poseStack.mulPose(Axis.XN.rotationDegrees(90));
         poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.abs(Math.sin(seed + index * 109109) % 1) * 360)));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(blockEntity.getInterpolatedStirAngle(partialTick) ));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(blockEntity.getInterpolatedStirAngle(partialTick)));
 
-        poseStack.translate(offsetProgress*0.162, 0, 0);
+        poseStack.translate(offsetProgress * 0.162, 0, 0);
         poseStack.mulPose(Axis.XP.rotationDegrees(offsetProgress * 35));
 
         poseStack.mulPose(Axis.YP.rotationDegrees(stackRotation * 17));

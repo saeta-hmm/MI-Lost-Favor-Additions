@@ -1,5 +1,6 @@
 package dev.saeta.milf.blocks.kiln.fired;
 
+import dev.saeta.handbaglib.util.RecipeUtil;
 import dev.saeta.milf.blocks.AbstractBEItemHandler;
 import dev.saeta.milf.blocks.ItemHandlerBlockEntity;
 import dev.saeta.milf.blocks.ProgressProvider;
@@ -10,7 +11,6 @@ import dev.saeta.milf.recipes.SingleRecipeInput;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFRecipeTypes;
-import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -51,7 +51,7 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
             ItemStack singleItem = stack.copyWithCount(1);
 
             var furnaceRecipe = RecipeUtil.getValidRecipe(level, RecipeType.SMELTING, new net.minecraft.world.item.crafting.SingleRecipeInput(singleItem));
-            if(furnaceRecipe.isPresent()) return true;
+            if (furnaceRecipe.isPresent()) return true;
 
             var recipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.KILN_SMELTING, new SingleRecipeInput(singleItem));
 
@@ -63,13 +63,13 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
         @Override
         protected void onContentsChanged(int slot) {
 
-            if(level == null) return;
+            if (level == null) return;
 
             ItemStack stack = getStackInSlot(slot);
 
             if (stack.isEmpty()) {
                 progress = 0;
-                hasItemForExtraction=false;
+                hasItemForExtraction = false;
                 requiresBellows = false;
                 level.setBlock(worldPosition, getBlockState().setValue(KilnBlock.CONTAINS_BLOCK, false), Block.UPDATE_NONE);
                 setChanged();
@@ -80,16 +80,16 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
 
             var recipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.KILN_SMELTING, new SingleRecipeInput(singleItem));
 
-            if(recipe.isPresent()){
+            if (recipe.isPresent()) {
                 level.setBlock(worldPosition, getBlockState().setValue(KilnBlock.CONTAINS_BLOCK, true), Block.UPDATE_NONE);
-                if(recipe.get().value().requiresBellows()) requiresBellows = true;
+                if (recipe.get().value().requiresBellows()) requiresBellows = true;
                 setChanged();
                 return;
             }
 
             var furnaceRecipe = RecipeUtil.getValidRecipe(level, RecipeType.SMELTING, new net.minecraft.world.item.crafting.SingleRecipeInput(singleItem));
 
-            if(furnaceRecipe.isPresent()){
+            if (furnaceRecipe.isPresent()) {
                 level.setBlock(worldPosition, getBlockState().setValue(KilnBlock.CONTAINS_BLOCK, true), Block.UPDATE_NONE);
                 setChanged();
                 return;
@@ -99,8 +99,8 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
 
         @Override
         protected boolean testInput(ItemStack stack) {
-            if(level == null) return false;
-            if(!(stack.getItem() instanceof BlockItem)) return false;
+            if (level == null) return false;
+            if (!(stack.getItem() instanceof BlockItem)) return false;
             return !level.getBlockState(worldPosition.above()).is(MILFBlocks.CLAY_CRUCIBLE);
         }
 
@@ -136,38 +136,38 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
         return Direction.UP;
     }
 
-    public void passBellowsTick(){
-        if(level == null) return;
+    public void passBellowsTick() {
+        if (level == null) return;
 
-        if(level.getBlockEntity(worldPosition.below()) instanceof BloomeryBaseBlockEntity bloomeryBaseBlockEntity){
-            if(bloomeryBaseBlockEntity.isLit()){
+        if (level.getBlockEntity(worldPosition.below()) instanceof BloomeryBaseBlockEntity bloomeryBaseBlockEntity) {
+            if (bloomeryBaseBlockEntity.isLit()) {
                 bloomeryBaseBlockEntity.handleTick();
             }
 
             return;
         }
 
-        if(!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
+        if (!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
 
-        if(!firePitBlockEntity.isLit()) return;
+        if (!firePitBlockEntity.isLit()) return;
 
 
-        if(isInProgress()) {
+        if (isInProgress()) {
             progress++;
-            if(level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_PIT)){
+            if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_PIT)) {
                 firePitBlockEntity.increaseBurnTicks(3);
-            } else if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_FIRE_PIT)){
+            } else if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_FIRE_PIT)) {
                 firePitBlockEntity.increaseBurnTicks(1);
             }
 
             return;
         }
 
-        if((level.getBlockEntity(worldPosition.above()) instanceof ClayCrucibleBlockEntity clayCrucibleBlockEntity)){
+        if ((level.getBlockEntity(worldPosition.above()) instanceof ClayCrucibleBlockEntity clayCrucibleBlockEntity)) {
             clayCrucibleBlockEntity.increaseProgress();
-            if(level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_PIT)){
+            if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_PIT)) {
                 firePitBlockEntity.increaseBurnTicks(8);
-            } else if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_FIRE_PIT)){
+            } else if (level.getBlockState(worldPosition.below()).is(MILFBlocks.FIRE_FIRE_PIT)) {
                 clayCrucibleBlockEntity.increaseProgress();
                 firePitBlockEntity.increaseBurnTicks(4);
             }
@@ -176,31 +176,31 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
 
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, KilnBlockEntity kilnBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, KilnBlockEntity kilnBlockEntity) {
         kilnBlockEntity.tick();
     }
 
-    private void tick(){
-        if(level == null) return;
-        if(!containsBlock()) return;
-        if(hasItemForExtraction) return;
-        if(!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
+    private void tick() {
+        if (level == null) return;
+        if (!containsBlock()) return;
+        if (hasItemForExtraction) return;
+        if (!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
 
-        if(!firePitBlockEntity.isLit()) return;
+        if (!firePitBlockEntity.isLit()) return;
 
-        if(!requiresBellows) {
+        if (!requiresBellows) {
             progress++;
         }
 
-        if(progress >= MAX_PROGRESS){
+        if (progress >= MAX_PROGRESS) {
 
             RecipeManager recipeManager = level.getRecipeManager();
 
-            progress=0;
-            requiresBellows=false;
+            progress = 0;
+            requiresBellows = false;
             ItemStack input = itemHandler.getStackInSlot(INPUT_SLOT);
 
-            var furnaceRecipeInput =  new net.minecraft.world.item.crafting.SingleRecipeInput(input);
+            var furnaceRecipeInput = new net.minecraft.world.item.crafting.SingleRecipeInput(input);
 
             var smeltingRecipeOutput = recipeManager.getRecipeFor(
                     RecipeType.SMELTING,
@@ -208,9 +208,9 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
                     level
             );
 
-            if(smeltingRecipeOutput.isPresent()){
+            if (smeltingRecipeOutput.isPresent()) {
                 itemHandler.setStackInSlot(INPUT_SLOT, smeltingRecipeOutput.get().value().assemble(furnaceRecipeInput, level.registryAccess()));
-                hasItemForExtraction =true;
+                hasItemForExtraction = true;
                 setChanged();
                 return;
             }
@@ -223,47 +223,48 @@ public class KilnBlockEntity extends ItemHandlerBlockEntity implements ProgressP
                     level
             );
 
-            if(ownRecipeOutput.isPresent()){
+            if (ownRecipeOutput.isPresent()) {
                 itemHandler.setStackInSlot(INPUT_SLOT, ownRecipeOutput.get().value().assemble(recipeInput, level.registryAccess()));
-                hasItemForExtraction =true;
+                hasItemForExtraction = true;
                 setChanged();
                 return;
             }
         }
 
-        if(progress %10 == 0){
+        if (progress % 10 == 0) {
             setChanged();
         }
     }
 
-    public boolean isInProgress(){
+    public boolean isInProgress() {
         return progress > 0 || (!itemHandler.getStackInSlot(0).isEmpty() && requiresBellows && !hasItemForExtraction);
     }
 
     @Override
-    public float getCurrentProgress(){
+    public float getCurrentProgress() {
         return (float) progress / MAX_PROGRESS;
     }
 
-    private boolean containsBlock(){
+    private boolean containsBlock() {
         return getBlockState().getValue(KilnBlock.CONTAINS_BLOCK);
     }
 
-    public void spawnBellowsParticles(){
+    public void spawnBellowsParticles() {
 
-        if(!(level instanceof ServerLevel serverLevel)) return;
+        if (!(level instanceof ServerLevel serverLevel)) return;
 
-        if(!(serverLevel.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
+        if (!(serverLevel.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity))
+            return;
 
-        if(!firePitBlockEntity.isLit()) return;
+        if (!firePitBlockEntity.isLit()) return;
 
-        Direction back =getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite();
+        Direction back = getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).getOpposite();
 
         double spawnOffset = 0.7;
 
-        double posX = worldPosition.getX()+ 0.5 + back.getStepX() * spawnOffset;
+        double posX = worldPosition.getX() + 0.5 + back.getStepX() * spawnOffset;
         double posY = worldPosition.getY() + 0.5;
-        double posZ= worldPosition.getZ()+ 0.5+ back.getStepZ() * spawnOffset;
+        double posZ = worldPosition.getZ() + 0.5 + back.getStepZ() * spawnOffset;
 
         serverLevel.sendParticles(
                 ParticleTypes.CAMPFIRE_COSY_SMOKE,

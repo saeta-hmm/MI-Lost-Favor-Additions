@@ -3,7 +3,6 @@ package dev.saeta.milf.networking.payloads;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.networking.CommonCodecs;
 import dev.saeta.milf.registries.MILFItemTags;
-import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -39,15 +38,15 @@ public record MSSSecondOrderPayload(Vec3 pos) implements CustomPacketPayload {
             ServerLevel level = (ServerLevel) player.level();
 
 
-            if(!player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) return;
+            if (!player.getMainHandItem().is(MILFItemTags.REALITY_DESTABILIZERS)) return;
 
             ItemStack itemStack = player.getMainHandItem();
 
-            if(player.getCooldowns().isOnCooldown(itemStack.getItem())) return;
+            if (player.getCooldowns().isOnCooldown(itemStack.getItem())) return;
 
             Vec3 tpPos = payload.pos();
 
-            if(player.position().distanceTo(tpPos) >= 40) return;
+            if (player.position().distanceTo(tpPos) >= 40) return;
 
             player.teleportTo(level, tpPos.x, tpPos.y, tpPos.z, player.getYRot(), player.getXRot());
 
@@ -58,5 +57,5 @@ public record MSSSecondOrderPayload(Vec3 pos) implements CustomPacketPayload {
 
         };
     }
-    
+
 }

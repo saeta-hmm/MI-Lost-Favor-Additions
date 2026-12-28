@@ -12,14 +12,13 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import org.apache.commons.lang3.function.TriFunction;
-
-import java.util.function.BiFunction;
 
 public interface SingleInputToolRecipe extends Recipe<SingleRecipeInput> {
 
     SizedIngredient input();
+
     ItemStack output();
+
     Ingredient tool();
 
     default boolean matches(SingleRecipeInput input, Level level) {
@@ -38,12 +37,12 @@ public interface SingleInputToolRecipe extends Recipe<SingleRecipeInput> {
         return output();
     }
 
-    class Serializer<T extends SingleInputToolRecipe> implements RecipeSerializer<T>{
+    class Serializer<T extends SingleInputToolRecipe> implements RecipeSerializer<T> {
 
         private final MapCodec<T> CODEC;
         private final StreamCodec<RegistryFriendlyByteBuf, T> STREAM_CODEC;
 
-        protected Serializer(Function3<SizedIngredient, ItemStack,Ingredient, T> factory) {
+        protected Serializer(Function3<SizedIngredient, ItemStack, Ingredient, T> factory) {
             this.CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                     SizedIngredient.FLAT_CODEC.fieldOf("input").forGetter(SingleInputToolRecipe::input),
                     ItemStack.CODEC.fieldOf("output").forGetter(SingleInputToolRecipe::output),

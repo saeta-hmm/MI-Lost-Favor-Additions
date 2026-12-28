@@ -5,13 +5,13 @@ import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.client.ShadersManager;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.AbstractUsableItemHandler;
-import dev.saeta.milf.client.ShadersManager;
 import dev.saeta.milf.networking.payloads.MSSSecondOrderPayload;
 import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -80,9 +80,9 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
     @Override
     protected void onPrimedTick() {
         super.onPrimedTick();
-        currentAlpha = Mth.approach(currentAlpha, 1, currentAlpha * currentAlpha  + 0.03f);
+        currentAlpha = Mth.approach(currentAlpha, 1, currentAlpha * currentAlpha + 0.03f);
 
-        if(shaderProgressTicks == 0) {
+        if (shaderProgressTicks == 0) {
             var screenShaderInstance = new ShadersManager.TickingShaderInstance(SCREEN_SHADER, () -> {
 
                 float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
@@ -93,7 +93,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
                 return progress;
             }, 109
             ).setPostChainHAndler((postChain, progress) -> {
-                if(progress > 0){
+                if (progress > 0) {
                     postChain.setUniform("Intensity", progress);
                     return true;
                 }
@@ -119,15 +119,15 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         ShadersManager.resetInstanceTime(SHADER);
         ShadersManager.resetInstanceTime(SCREEN_SHADER);
 
-        if(shaderProgressTicks < MAX_SHADER_TICKS / 8){
+        if (shaderProgressTicks < MAX_SHADER_TICKS / 8) {
             shaderProgressTicks++;
-        } else if (shaderProgressTicks > MAX_SHADER_TICKS / 8){
+        } else if (shaderProgressTicks > MAX_SHADER_TICKS / 8) {
             shaderProgressTicks--;
-            currentAlpha = Mth.approach(currentAlpha, 0, currentAlpha * currentAlpha  - 0.03f);
+            currentAlpha = Mth.approach(currentAlpha, 0, currentAlpha * currentAlpha - 0.03f);
         }
-        if(validPosTicks > 0){
+        if (validPosTicks > 0) {
             validPosTicks--;
-            if(validPosTicks == 0){
+            if (validPosTicks == 0) {
                 lastValidPos = null;
             }
         }
@@ -137,8 +137,8 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
     @Override
     protected void onUnprimedTick() {
         super.onUnprimedTick();
-        if(shaderProgressTicks > 0) {
-            shaderProgressTicks --;
+        if (shaderProgressTicks > 0) {
+            shaderProgressTicks--;
         }
     }
 
@@ -146,7 +146,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
     public boolean onRightClick(boolean isPress) {
         validPosTicks = 0;
         lastValidPos = null;
-        if(!isPress) currentAlpha = 0f;
+        if (!isPress) currentAlpha = 0f;
         return super.onRightClick(isPress);
     }
 
@@ -180,14 +180,14 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public void onRenderLevelStage(RenderLevelStageEvent event) {
-        if(!isPrimed) return;
+        if (!isPrimed) return;
 
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
 
             updateTpDestination();
-        } else if(event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+        } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
 
-            if(currentTpPos != null) {
+            if (currentTpPos != null) {
                 renderTpDestination();
             }
 
@@ -213,7 +213,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
             float swingProgress,
             float prepareAnimationLocalProgress,
             InteractionHand interactionHand) {
-        if(stack.is(MILFItems.MS_S_SECOND_ORDER)){
+        if (stack.is(MILFItems.MS_S_SECOND_ORDER)) {
             renderRapierHands(
                     stack,
                     poseStack,
@@ -238,7 +238,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
             MultiBufferSource multiBufferSource,
             int packedLight,
             float prepareAnimationLocalProgress
-    ){
+    ) {
 
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -246,7 +246,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
         ItemRenderer itemRenderer = minecraft.getItemRenderer();
 
         poseStack.pushPose();
@@ -261,10 +261,9 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(prepareAnimationLocalProgress);
 
 
+        poseStack.translate(0.79 - 0.2 * easedPrepareAnimationProgress, -0.84 + 0.31 * easedPrepareAnimationProgress, -0.08);
 
-        poseStack.translate(0.79 - 0.2 * easedPrepareAnimationProgress, -0.84+ 0.31 * easedPrepareAnimationProgress, -0.08);
-
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-65* easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-65 * easedPrepareAnimationProgress));
         poseStack.mulPose(Axis.XP.rotationDegrees(-180 + 70 * easedPrepareAnimationProgress));
         poseStack.mulPose(Axis.YP.rotationDegrees(49 * easedPrepareAnimationProgress));
 
@@ -316,7 +315,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
             MultiBufferSource multiBufferSource,
             int packedLight,
             float prepareAnimationLocalProgress
-    ){
+    ) {
 
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
@@ -324,7 +323,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
         ItemRenderer itemRenderer = minecraft.getItemRenderer();
 
         poseStack.pushPose();
@@ -339,10 +338,9 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(prepareAnimationLocalProgress);
 
 
+        poseStack.translate(0.69 - 0.2 * easedPrepareAnimationProgress, -0.5 + 0.31 * easedPrepareAnimationProgress, 0.9 + (-0.18 - 0.9) * easedPrepareAnimationProgress);
 
-        poseStack.translate(0.69 - 0.2 * easedPrepareAnimationProgress, -0.5+ 0.31 * easedPrepareAnimationProgress, 0.9 + (-0.18-0.9)* easedPrepareAnimationProgress);
-
-        poseStack.mulPose(Axis.ZP.rotationDegrees(-65* easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-65 * easedPrepareAnimationProgress));
         poseStack.mulPose(Axis.XP.rotationDegrees(-180 + 60 * easedPrepareAnimationProgress));
         poseStack.mulPose(Axis.YP.rotationDegrees(112 * easedPrepareAnimationProgress));
 
@@ -399,15 +397,15 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
 
-        if(player == null || !(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (player == null || !(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
 
         Vec3 position = getTargetPos(player, 8, 15);
         Camera camera = minecraft.gameRenderer.getMainCamera();
         Vec3 cameraPos = camera.getPosition();
 
-        if(position == null) {
-            if(currentTpPos != null) {
-                lastValidPos = currentTpPos.add(0,0,0);
+        if (position == null) {
+            if (currentTpPos != null) {
+                lastValidPos = currentTpPos.add(0, 0, 0);
                 validPosTicks = 8;
             }
             currentTpPos = null;
@@ -415,7 +413,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
             currentTpPos = position;
         }
 
-        if(currentTpPos == null && lastValidPos == null) {
+        if (currentTpPos == null && lastValidPos == null) {
             return;
         } else if (currentTpPos == null) {
             position = lastValidPos;
@@ -423,12 +421,12 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
 
         Vec3 finalPosition = position;
 
-        ShadersManager.getInstance(SHADER).ifPresent( staticShaderInstance -> {
+        ShadersManager.getInstance(SHADER).ifPresent(staticShaderInstance -> {
 
 
             PostChain postChain = staticShaderInstance.getPostChain();
 
-            if(postChain == null) return;
+            if (postChain == null) return;
 
             blitToShader(
                     minecraft,
@@ -472,9 +470,9 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
 
         poseStack.pushPose();
 
-        poseStack.translate(- cameraPos.x, - cameraPos.y, - cameraPos.z);
+        poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
 
-        if(minecraft.options.getCameraType() != CameraType.FIRST_PERSON) {
+        if (minecraft.options.getCameraType() != CameraType.FIRST_PERSON) {
             playerRenderer.render(
                     player,
                     rotation,
@@ -485,7 +483,7 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
             );
         }
 
-        poseStack.translate( position.x, position.y, position.z);
+        poseStack.translate(position.x, position.y, position.z);
 
         playerRenderer.render(
                 player,
@@ -505,13 +503,13 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
     private void renderTpDestination() {
         Minecraft minecraft = Minecraft.getInstance();
 
-        ShadersManager.getInstance(SHADER).ifPresent( staticShaderInstance -> {
+        ShadersManager.getInstance(SHADER).ifPresent(staticShaderInstance -> {
 
-            RenderSystem.setShaderColor(1f,1f,1f,1f);
+            RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
             PostChain postChain = staticShaderInstance.getPostChain();
 
-            if(postChain == null) return;
+            if (postChain == null) return;
 
             postChain.process(minecraft.getTimer().getGameTimeDeltaPartialTick(false));
 
@@ -561,9 +559,9 @@ public class MSSSecondOrderUseHandler extends AbstractUsableItemHandler {
 
             Vec3 blockHitLocation = blockHitResult.getLocation();
 
-            if(isBottomFace) return null;
+            if (isBottomFace) return null;
 
-            if(!isSideFace ) return blockHitLocation;
+            if (!isSideFace) return blockHitLocation;
 
             BlockPos blockPos = blockHitResult.getBlockPos();
 

@@ -1,13 +1,13 @@
 package dev.saeta.milf.client.items.mi_replacer;
 
+import dev.saeta.handbaglib.util.CommonUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
-import dev.saeta.milf.client.render_stuff.BlockActionPanel;
-import dev.saeta.milf.client.render_stuff.GenericNumberTextWidget;
+import dev.saeta.milf.client.rendering.BlockActionPanel;
+import dev.saeta.handbaglib.client.rendering.GenericNumberTextWidget;
 import dev.saeta.milf.items.MIReplacerItem;
 import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.CommonUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;

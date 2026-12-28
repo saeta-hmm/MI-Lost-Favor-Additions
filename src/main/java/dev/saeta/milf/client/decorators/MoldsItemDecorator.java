@@ -13,9 +13,9 @@ public class MoldsItemDecorator implements IItemDecorator {
     @Override
     public boolean render(GuiGraphics guiGraphics, Font font, ItemStack stack, int xOffset, int yOffset) {
 
-        ItemStack castResultItem = stack.getOrDefault(MILFDataComponents.CAST_RESULT,new StoredItem(ItemStack.EMPTY.copy()) ).stack();
+        ItemStack castResultItem = stack.getOrDefault(MILFDataComponents.CAST_RESULT, new StoredItem(ItemStack.EMPTY.copy())).stack();
 
-        if(!castResultItem.isEmpty()){
+        if (!castResultItem.isEmpty()) {
             //random bs GO!!!
 
 //            float animationProgress = RenderUtil.getInterpolatedProgress(109 * 4);
@@ -40,8 +40,7 @@ public class MoldsItemDecorator implements IItemDecorator {
 //            poseStack.translate(-xOffset - 8,-yOffset - 8, - 150);
 
 
-
-            if(castResultItem.getItem() instanceof BlockItem blockItem){
+            if (castResultItem.getItem() instanceof BlockItem blockItem) {
                 return false;
             }
 

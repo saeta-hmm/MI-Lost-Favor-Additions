@@ -3,8 +3,8 @@ package dev.saeta.milf.blocks.clay_crucible;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -31,12 +31,12 @@ public class ClayCrucibleBlockEntityRenderer implements BlockEntityRenderer<Clay
     private static BlockRenderDispatcher blockRenderDispatcher;
     private static ItemRenderer itemRenderer;
 
-    private final static float MIN_X = (float) 4 /16;
-    private final static float MAX_X = (float) 12 /16;
-    private final static float MIN_Z = (float) 4 /16;
-    private final static float MAX_Z = (float) 12 /16;
-    private final static float MIN_Y = (float) 2 /16;
-    private final static float MAX_Y = (float) 8 /16;
+    private final static float MIN_X = (float) 4 / 16;
+    private final static float MAX_X = (float) 12 / 16;
+    private final static float MIN_Z = (float) 4 / 16;
+    private final static float MAX_Z = (float) 12 / 16;
+    private final static float MIN_Y = (float) 2 / 16;
+    private final static float MAX_Y = (float) 8 / 16;
 
     private final static float KILN_PART_Y_OFFSET = ClayCrucibleBlock.KILN_PART_Y_OFFSET;
     private final static ResourceLocation BURNING_COAL_TEXTURE = MILostFavor.locate("block/burning_coal_block");
@@ -52,7 +52,7 @@ public class ClayCrucibleBlockEntityRenderer implements BlockEntityRenderer<Clay
 
         FluidTank fluidTank = blockEntity.getFluidTank();
 
-        if(!fluidTank.isEmpty()){
+        if (!fluidTank.isEmpty()) {
 
             applyKilnOffset(poseStack, blockEntity.getBlockState());
             FluidStack fluidStack = fluidTank.getFluid().copy();
@@ -60,7 +60,6 @@ public class ClayCrucibleBlockEntityRenderer implements BlockEntityRenderer<Clay
             IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluidStack.getFluid());
 
             TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture());
-
 
 
             float percent = (float) fluidStack.getAmount() / 1000;
@@ -87,7 +86,7 @@ public class ClayCrucibleBlockEntityRenderer implements BlockEntityRenderer<Clay
 
         ItemStackHandler itemHandler = blockEntity.getItemHandler();
 
-        if(blockEntity.isFull()){
+        if (blockEntity.isFull()) {
 
             applyKilnOffset(poseStack, blockEntity.getBlockState());
 
@@ -119,7 +118,7 @@ public class ClayCrucibleBlockEntityRenderer implements BlockEntityRenderer<Clay
 
         ItemStack stack0 = itemHandler.getStackInSlot(0);
 
-        if(!stack0.isEmpty()){
+        if (!stack0.isEmpty()) {
             poseStack.pushPose();
             applyKilnOffset(poseStack, blockEntity.getBlockState());
             for (int i = 0; i < stack0.getCount(); i++) {
@@ -132,7 +131,7 @@ public class ClayCrucibleBlockEntityRenderer implements BlockEntityRenderer<Clay
 
         ItemStack stack1 = itemHandler.getStackInSlot(1);
 
-        if(!stack1.isEmpty()){
+        if (!stack1.isEmpty()) {
             poseStack.pushPose();
             applyKilnOffset(poseStack, blockEntity.getBlockState());
             for (int i = itemNumber; i < stack1.getCount() + itemNumber; i++) {
@@ -144,15 +143,15 @@ public class ClayCrucibleBlockEntityRenderer implements BlockEntityRenderer<Clay
 
     }
 
-    private void applyKilnOffset(PoseStack poseStack, BlockState state){
-        if(state.getValue(ClayCrucibleBlock.KILN_PART)) poseStack.translate(0, KILN_PART_Y_OFFSET, 0);
+    private void applyKilnOffset(PoseStack poseStack, BlockState state) {
+        if (state.getValue(ClayCrucibleBlock.KILN_PART)) poseStack.translate(0, KILN_PART_Y_OFFSET, 0);
 
     }
 
     private void renderSingleItem(ItemStack stack, int index, int seed, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level) {
 
         poseStack.pushPose();
-        poseStack.translate(0.5, (double) 1 / 16 + 1/64f, 0.5);
+        poseStack.translate(0.5, (double) 1 / 16 + 1 / 64f, 0.5);
         poseStack.scale(0.8F, 0.8F, 0.8F);
         poseStack.translate(0, 1.5 / 16 * index * 0.5, 0);
         poseStack.mulPose(Axis.XN.rotationDegrees(90));

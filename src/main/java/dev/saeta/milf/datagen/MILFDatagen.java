@@ -22,7 +22,7 @@ import java.util.concurrent.CompletableFuture;
 public class MILFDatagen {
 
     @SubscribeEvent
-    public static void gatherData(GatherDataEvent event){
+    public static void gatherData(GatherDataEvent event) {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
@@ -47,7 +47,7 @@ public class MILFDatagen {
                 )
         );
 
-        MILFBlockTagsProvider blockTagsProvider = new MILFBlockTagsProvider(packOutput,lookupProvider, existingFileHelper);
+        MILFBlockTagsProvider blockTagsProvider = new MILFBlockTagsProvider(packOutput, lookupProvider, existingFileHelper);
 
         generator.addProvider(
                 event.includeServer(),
@@ -56,7 +56,7 @@ public class MILFDatagen {
 
         generator.addProvider(
                 event.includeServer(),
-                new MILFItemTagsProvider(packOutput,lookupProvider,blockTagsProvider.contentsGetter(), existingFileHelper)
+                new MILFItemTagsProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper)
         );
     }
 }

@@ -21,7 +21,6 @@ import org.jetbrains.annotations.Nullable;
 public abstract class ItemHandlerBlockEntity extends BlockEntity {
 
 
-
     public ItemHandlerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
         super(type, pos, blockState);
 
@@ -29,7 +28,7 @@ public abstract class ItemHandlerBlockEntity extends BlockEntity {
 
     public abstract AbstractBEItemHandler getItemHandler();
 
-    public boolean canInsert(ItemStack stack){
+    public boolean canInsert(ItemStack stack) {
         ItemStack remaining = stack.copy();
         for (int i = 0; i < getItemHandler().getSlots() && !remaining.isEmpty(); i++) {
             remaining = getItemHandler().insertItem(i, remaining, true);
@@ -48,34 +47,34 @@ public abstract class ItemHandlerBlockEntity extends BlockEntity {
 
     public abstract boolean canExtract();
 
-    public boolean canExtractSlot(int slot){
+    public boolean canExtractSlot(int slot) {
         return true;
     }
 
     public abstract boolean shouldDropContent();
 
-    public boolean shouldDropSlot(int slot){
+    public boolean shouldDropSlot(int slot) {
         return true;
     }
 
-    public boolean reverseExtractOrder(){
+    public boolean reverseExtractOrder() {
         return false;
     }
 
     @NotNull
     public abstract BlockPos getOutputPos();
 
-    public Direction getOutputDirection(){
+    public Direction getOutputDirection() {
         return null;
     }
 
-    public void dropContent(BlockPos pos, Level level){
-        if(!shouldDropContent()) return;
+    public void dropContent(BlockPos pos, Level level) {
+        if (!shouldDropContent()) return;
         for (int i = 0; i < getItemHandler().getSlots(); i++) {
-            if(!shouldDropSlot(i)) continue;
-            if(getItemHandler().getStackInSlot(i).isEmpty()) continue;
+            if (!shouldDropSlot(i)) continue;
+            if (getItemHandler().getStackInSlot(i).isEmpty()) continue;
             ItemStack stack = getItemHandler().extractItem(i, getItemHandler().getSlotLimit(i), false);
-            if(!stack.isEmpty()){
+            if (!stack.isEmpty()) {
                 Block.popResource(level, pos, stack);
             }
         }
@@ -100,7 +99,7 @@ public abstract class ItemHandlerBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
 
-        if(tag.contains("items", Tag.TAG_LIST)){
+        if (tag.contains("items", Tag.TAG_LIST)) {
             ListTag itemStacks = tag.getList("items", Tag.TAG_COMPOUND);
 
 
@@ -117,7 +116,7 @@ public abstract class ItemHandlerBlockEntity extends BlockEntity {
     @Override
     public void setChanged() {
         super.setChanged();
-        if(level != null && !level.isClientSide() && level.isLoaded(worldPosition)){
+        if (level != null && !level.isClientSide() && level.isLoaded(worldPosition)) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }
     }
@@ -131,7 +130,6 @@ public abstract class ItemHandlerBlockEntity extends BlockEntity {
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveWithoutMetadata(registries);
     }
-
 
 
 }

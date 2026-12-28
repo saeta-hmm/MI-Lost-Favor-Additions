@@ -1,12 +1,12 @@
 package dev.saeta.milf.items.grecall_concoction;
 
+import dev.saeta.handbaglib.util.ServerScheduler;
 import dev.saeta.milf.networking.ClientRequestsManager;
 import dev.saeta.milf.networking.data.GrecallConcoctionTier;
 import dev.saeta.milf.networking.payloads.GrecallConcoctionRequestPayload;
 import dev.saeta.milf.registries.MILFSounds;
 import dev.saeta.milf.util.GraveUtil;
 import dev.saeta.milf.util.NotificationUtil;
-import dev.saeta.milf.util.ServerScheduler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,7 +50,7 @@ public class GrecallConcoctionT2Item extends Item {
 
         var lastGrave = GraveUtil.getLastGrave(player);
 
-        if(lastGrave == null) {
+        if (lastGrave == null) {
             NotificationUtil.sendNotification(player, Component.translatable("milf.grecall_concoction.no_grave"), 100);
             return stack;
         }

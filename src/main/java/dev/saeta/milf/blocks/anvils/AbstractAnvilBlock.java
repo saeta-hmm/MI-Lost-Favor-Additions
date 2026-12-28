@@ -1,28 +1,19 @@
 package dev.saeta.milf.blocks.anvils;
 
-import dev.saeta.milf.blocks.DirectionalItemHandlerBlock;
 import dev.saeta.milf.blocks.DirectionalWorldInteractionBlock;
-import dev.saeta.milf.capabilities.CapabilityProvider;
-import dev.saeta.milf.registries.MILFItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.HashMap;
 
-public abstract class AbstractAnvilBlock extends DirectionalWorldInteractionBlock{
+public abstract class AbstractAnvilBlock extends DirectionalWorldInteractionBlock {
 
     private static final HashMap<Direction, VoxelShape> SHAPES = new HashMap<>();
 

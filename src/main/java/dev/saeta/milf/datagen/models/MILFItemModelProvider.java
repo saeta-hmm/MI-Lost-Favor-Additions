@@ -119,7 +119,6 @@ public class MILFItemModelProvider extends ItemModelProvider {
         simpleBlockItemModel(MILFBlocks.KISUNY_PLUSH);
         simpleBlockItemModel(MILFBlocks.BRAZEN_BULL);
         simpleBlockItemModel(MILFBlocks.REDACTED_BLOCK);
-        simpleBlockItemModel(MILFBlocks.IMPROVED_WORKBENCH);
         simpleBlockItemModel(MILFBlocks.CRAFTING_PLATFORM);
         simpleBlockItemModel(MILFBlocks.CHOPPING_BLOCK);
         simpleBlockItemModel(MILFBlocks.TANNING_RACK);
@@ -149,10 +148,9 @@ public class MILFItemModelProvider extends ItemModelProvider {
                 .end();
 
 
-
     }
 
-    private void simpleBlockItemModel(DeferredBlock<? extends Block> block){
+    private void simpleBlockItemModel(DeferredBlock<? extends Block> block) {
         String blockId = block.getId().getPath();
         withExistingParent(blockId, MILostFavor.locate("block/" + blockId));
     }
@@ -163,7 +161,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         moldBlockItem(
                 block,
                 MILostFavor.locate("item/" + block.getId().getPath()),
-                MILostFavor.locate("item/"+ block.getId().getPath()+"_overlay")
+                MILostFavor.locate("item/" + block.getId().getPath() + "_overlay")
         );
     }
 
@@ -172,7 +170,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
             ResourceLocation baseTexture,
             ResourceLocation fluidTexture
 
-    ){
+    ) {
         withExistingParent(block.getId().getPath(), ResourceLocation.fromNamespaceAndPath("neoforge", "default"))
                 .customLoader(DynamicFluidContainerModelBuilder::begin)
                 .fluid(MILFFluids.DUMMY_FLUID.get())

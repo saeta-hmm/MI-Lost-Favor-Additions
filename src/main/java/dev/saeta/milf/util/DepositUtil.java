@@ -14,12 +14,12 @@ public class DepositUtil {
 
     public static HashMap<Deposit, ArrayList<BlockPos>> getAllDepositsInRange(Deposit[] deposits, BlockPos startPos, ServerLevel level, int range) {
 
-        HashMap<Deposit,  ArrayList<BlockPos>> depositToPosArrayMap = new HashMap<>();
-        Map<String,  Deposit> nameToDepositMap = new HashMap<>();
+        HashMap<Deposit, ArrayList<BlockPos>> depositToPosArrayMap = new HashMap<>();
+        Map<String, Deposit> nameToDepositMap = new HashMap<>();
 
 
-        for(Deposit deposit : deposits) {
-            for(String depositName : deposit.getDepositNames()) {
+        for (Deposit deposit : deposits) {
+            for (String depositName : deposit.getDepositNames()) {
                 nameToDepositMap.put(depositName, deposit);
             }
             depositToPosArrayMap.put(deposit, new ArrayList<>());

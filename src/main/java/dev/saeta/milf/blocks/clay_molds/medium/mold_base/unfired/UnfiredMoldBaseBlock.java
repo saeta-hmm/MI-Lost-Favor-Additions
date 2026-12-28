@@ -46,7 +46,7 @@ public class UnfiredMoldBaseBlock extends AbstractMoldBaseBlock implements Capab
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if(newState.is(MILFBlockTags.UNFIRED_MOLDS)) return;
+        if (newState.is(MILFBlockTags.UNFIRED_MOLDS)) return;
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
@@ -55,7 +55,7 @@ public class UnfiredMoldBaseBlock extends AbstractMoldBaseBlock implements Capab
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.UNFIRED_MOLD_BASE.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 }

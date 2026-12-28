@@ -60,7 +60,7 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
 
     @Override
     public BlockState getCurrentInputBlockState() {
-        if(!(currentInputBlockItem.getItem() instanceof BlockItem blockItem)) return getBlockState();
+        if (!(currentInputBlockItem.getItem() instanceof BlockItem blockItem)) return getBlockState();
 
         return blockItem.getBlock().defaultBlockState();
     }
@@ -72,7 +72,7 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
         ResourceLocation blockKey = BuiltInRegistries.BLOCK.getKey(currentOutputBlock);
         tag.putString("currentOutputBlock", blockKey.toString());
 
-        tag.put("currentInputBlockItem",currentInputBlockItem.save(registries));
+        tag.put("currentInputBlockItem", currentInputBlockItem.save(registries));
 
     }
 
@@ -85,7 +85,7 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
             currentOutputBlock = BuiltInRegistries.BLOCK.get(blockKey);
         }
 
-        if(tag.contains("currentInputBlockItem")){
+        if (tag.contains("currentInputBlockItem")) {
             currentInputBlockItem = ItemStack.parse(registries, tag.getCompound("currentInputBlockItem")).orElse(new ItemStack(Blocks.STONE));
         }
 
@@ -94,7 +94,7 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
     @Override
     public void setChanged() {
         super.setChanged();
-        if(level != null && !level.isClientSide() && level.isLoaded(worldPosition)){
+        if (level != null && !level.isClientSide() && level.isLoaded(worldPosition)) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }
     }
@@ -110,8 +110,8 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
     }
 
     @Override
-    public void updateOutput(){
-        if(level == null){
+    public void updateOutput() {
+        if (level == null) {
             currentOutputBlock = Blocks.AIR;
             return;
         }
@@ -125,10 +125,10 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
 
         var recipe = recipeManager.getRecipeFor(MILFRecipeTypes.POTTERY, shapingRecipeInput, level);
 
-        if(recipe.isPresent()){
+        if (recipe.isPresent()) {
             Item outputItem = recipe.get().value().getResultItem(level.registryAccess()).getItem();
 
-            if(outputItem instanceof BlockItem outputBlockItem){
+            if (outputItem instanceof BlockItem outputBlockItem) {
                 currentOutputBlock = outputBlockItem.getBlock();
             } else {
                 currentOutputBlock = Blocks.AIR;
@@ -141,9 +141,9 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
     }
 
     @Override
-    public void handleHit(Direction face, Player player){
+    public void handleHit(Direction face, Player player) {
 
-        if(!(level instanceof ServerLevel serverLevel)) return;
+        if (!(level instanceof ServerLevel serverLevel)) return;
 
         BlockState inputBlockState = getCurrentInputBlockState();
 
@@ -151,7 +151,7 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
         int y = worldPosition.getY();
         int z = worldPosition.getZ();
 
-        if(!currentOutputBlock.defaultBlockState().isAir() && !player.isShiftKeyDown()) {
+        if (!currentOutputBlock.defaultBlockState().isAir() && !player.isShiftKeyDown()) {
 
             BlockState stateToPlace = currentOutputBlock.getStateForPlacement(new BlockPlaceContext(
                     level,
@@ -166,7 +166,7 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
                     )
             ));
 
-            if(stateToPlace == null) return;
+            if (stateToPlace == null) return;
 
             level.setBlock(
                     worldPosition,
@@ -181,18 +181,17 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
                     0.2, 0.2, 0.2,
                     0.4
             );
-            level.playSound(null, worldPosition, SoundEvents.MANGROVE_ROOTS_STEP, SoundSource.BLOCKS, 1f,0.6f + (float) level.random.nextInt(1, 3) / 10);
+            level.playSound(null, worldPosition, SoundEvents.MANGROVE_ROOTS_STEP, SoundSource.BLOCKS, 1f, 0.6f + (float) level.random.nextInt(1, 3) / 10);
             currentOutputBlock = Blocks.AIR;
             setChanged();
             return;
         }
 
 
-
         int sideChippedValue = getBlockState().getValue(ChiseledBlock.SIDE_LAYERS_CHIPPED);
         int topChippedValue = getBlockState().getValue(ChiseledBlock.TOP_LAYERS_CHIPPED);
 
-        switch (face){
+        switch (face) {
             case DOWN -> {
             }
             case UP -> {
@@ -250,29 +249,29 @@ public class MoldedBlockEntity extends AbstractShapeableBlockEntity {
         updateOutput();
     }
 
-    private void handleSideHit(int chippedValue){
-        if(level == null) return;
+    private void handleSideHit(int chippedValue) {
+        if (level == null) return;
 
-        if(chippedValue == 7){
-            level.playSound(null, worldPosition, SoundEvents.MANGROVE_ROOTS_STEP, SoundSource.BLOCKS, 1f,0.2f + (float) level.random.nextInt(1, 3) / 10);
-            level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(),  Block.UPDATE_NONE);
+        if (chippedValue == 7) {
+            level.playSound(null, worldPosition, SoundEvents.MANGROVE_ROOTS_STEP, SoundSource.BLOCKS, 1f, 0.2f + (float) level.random.nextInt(1, 3) / 10);
+            level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_NONE);
             return;
         }
 
-        level.playSound(null, worldPosition, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 1f,0.2f + (float) level.random.nextInt(1, 3) / 10);
+        level.playSound(null, worldPosition, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 1f, 0.2f + (float) level.random.nextInt(1, 3) / 10);
         level.setBlock(worldPosition, getBlockState().setValue(ChiseledBlock.SIDE_LAYERS_CHIPPED, chippedValue + 1), Block.UPDATE_NONE);
     }
 
-    private void handleTopHit(int chippedValue){
-        if(level == null) return;
+    private void handleTopHit(int chippedValue) {
+        if (level == null) return;
 
-        if(chippedValue == 15){
-            level.playSound(null, worldPosition, SoundEvents.MANGROVE_ROOTS_STEP, SoundSource.BLOCKS, 1f,0.2f + (float) level.random.nextInt(1, 3) / 10);
-            level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(),  Block.UPDATE_NONE);
+        if (chippedValue == 15) {
+            level.playSound(null, worldPosition, SoundEvents.MANGROVE_ROOTS_STEP, SoundSource.BLOCKS, 1f, 0.2f + (float) level.random.nextInt(1, 3) / 10);
+            level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_NONE);
             return;
         }
 
-        level.playSound(null, worldPosition, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 1f,0.2f + (float) level.random.nextInt(1, 3) / 10);
+        level.playSound(null, worldPosition, SoundEvents.MUD_BREAK, SoundSource.BLOCKS, 1f, 0.2f + (float) level.random.nextInt(1, 3) / 10);
         level.setBlock(worldPosition, getBlockState().setValue(ChiseledBlock.TOP_LAYERS_CHIPPED, chippedValue + 1), Block.UPDATE_NONE);
     }
 }

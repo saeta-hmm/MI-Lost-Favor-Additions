@@ -9,10 +9,9 @@ public enum AnvilTier implements StringRepresentable {
 
     private final String name;
 
-    AnvilTier(String name){
+    AnvilTier(String name) {
         this.name = name;
     }
-
 
 
     @Override

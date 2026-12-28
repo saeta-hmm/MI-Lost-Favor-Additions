@@ -23,7 +23,7 @@ public class MILFSounds {
         return soundEvent;
     }
 
-    public static void register(IEventBus eventBus){
+    public static void register(IEventBus eventBus) {
         SOUND_EVENTS.register(eventBus);
     }
 

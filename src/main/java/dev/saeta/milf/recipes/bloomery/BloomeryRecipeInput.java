@@ -3,7 +3,7 @@ package dev.saeta.milf.recipes.bloomery;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
 
-public record BloomeryRecipeInput (ItemStack input1, ItemStack input2) implements RecipeInput {
+public record BloomeryRecipeInput(ItemStack input1, ItemStack input2) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return switch (index) {

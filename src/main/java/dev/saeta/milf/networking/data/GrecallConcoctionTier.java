@@ -10,7 +10,7 @@ public enum GrecallConcoctionTier {
 
     private final int id;
 
-    GrecallConcoctionTier(int id){
+    GrecallConcoctionTier(int id) {
         this.id = id;
     }
 

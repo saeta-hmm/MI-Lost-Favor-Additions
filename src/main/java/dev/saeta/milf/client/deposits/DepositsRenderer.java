@@ -1,11 +1,11 @@
 package dev.saeta.milf.client.deposits;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.render_stuff.GenericNumberTextWidget;
-import dev.saeta.milf.client.render_stuff.TimerWidget;
+import dev.saeta.handbaglib.client.rendering.GenericNumberTextWidget;
+import dev.saeta.handbaglib.client.rendering.TimerWidget;
 import dev.saeta.milf.data.Deposit;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -42,9 +42,9 @@ public class DepositsRenderer {
     private final static GenericNumberTextWidget distanceWidget = new GenericNumberTextWidget(0xFFaea994).stripDecimalPart().centered();
     private final static GenericNumberTextWidget timerWidget = new TimerWidget(0xFFaea994).centered();
 
-    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
+    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 
-        if(!depositBundles.isEmpty()) {
+        if (!depositBundles.isEmpty()) {
 
             for (DepositsRenderBundle bundle : depositBundles) {
                 bundle.render(guiGraphics, deltaTracker);
@@ -66,15 +66,15 @@ public class DepositsRenderer {
     }
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event){
-        if(!depositBundles.isEmpty()) {
+    public static void onClientTick(ClientTickEvent.Pre event) {
+        if (!depositBundles.isEmpty()) {
 
             resetTargetPos();
 
             depositBundles.removeIf(DepositsRenderBundle::tick);
 
             orderTicks++;
-            if(orderTicks % 9 == 0){
+            if (orderTicks % 9 == 0) {
                 orderTicks = 0;
                 reorderDeposits();
             }
@@ -82,12 +82,12 @@ public class DepositsRenderer {
         }
     }
 
-    private static void resetTargetPos(){
+    private static void resetTargetPos() {
 
-        if(Minecraft.getInstance().player == null) return;
+        if (Minecraft.getInstance().player == null) return;
 
         targetDepositPos = depositBundles.stream().flatMap(buncle ->
-            buncle.deposits.values().stream()
+                buncle.deposits.values().stream()
         ).flatMap(List::stream).sorted(Comparator.comparingDouble(blockPos ->
                 blockPos.distSqr(Minecraft.getInstance().player.getOnPos()))
         ).filter(blockPos -> {
@@ -97,13 +97,13 @@ public class DepositsRenderer {
 
     }
 
-    private static void reorderDeposits(){
+    private static void reorderDeposits() {
         Player player = Minecraft.getInstance().player;
-        if(player == null) return;
+        if (player == null) return;
 
         ArrayList<BlockPos> deposits = new ArrayList<>();
-        for(DepositsRenderBundle bundle : depositBundles){
-            for(ArrayList<BlockPos> blockPosList : bundle.deposits.values()){
+        for (DepositsRenderBundle bundle : depositBundles) {
+            for (ArrayList<BlockPos> blockPosList : bundle.deposits.values()) {
                 deposits.addAll(blockPosList);
             }
         }
@@ -115,7 +115,7 @@ public class DepositsRenderer {
         }
     }
 
-    private static class DepositsRenderBundle{
+    private static class DepositsRenderBundle {
 
         private final HashSet<BlockPos> revealedDeposits = new HashSet<>();
         private int revealedDistance;
@@ -130,21 +130,21 @@ public class DepositsRenderer {
             this.lifespan = lifespan;
         }
 
-        public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
+        public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 
             PoseStack poseStack = guiGraphics.pose();
 
-            if(Minecraft.getInstance().player == null) return;
-            for(Map.Entry<Deposit, ArrayList<BlockPos>> entry : deposits.entrySet()){
+            if (Minecraft.getInstance().player == null) return;
+            for (Map.Entry<Deposit, ArrayList<BlockPos>> entry : deposits.entrySet()) {
                 Deposit deposit = entry.getKey();
                 ArrayList<BlockPos> depositBlockPosArray = entry.getValue();
 
-                for(BlockPos blockPos : depositBlockPosArray){
+                for (BlockPos blockPos : depositBlockPosArray) {
 
-                    if(blockPos.distSqr(Minecraft.getInstance().player.getOnPos()) >= revealedDistance*revealedDistance){
+                    if (blockPos.distSqr(Minecraft.getInstance().player.getOnPos()) >= revealedDistance * revealedDistance) {
                         continue;
                     } else {
-                        if(revealedDeposits.add(blockPos)){
+                        if (revealedDeposits.add(blockPos)) {
                             float soundPitch = Math.min(1.4f, 0.8f + revealedDeposits.size() * 0.05f);
                             float soundVolume = (float) Math.max(0.3f, (700 - Math.sqrt(blockPos.distSqr(Minecraft.getInstance().player.getOnPos()))) / 500f);
                             Minecraft.getInstance().player.playSound(SoundEvents.ITEM_PICKUP, soundVolume, soundPitch);
@@ -153,17 +153,17 @@ public class DepositsRenderer {
 
                     Vec3 screenPos = RenderUtil.projectPosToScreen(blockPos.getCenter());
 
-                    if(screenPos != null && !blockPos.equals(targetDepositPos)){
+                    if (screenPos != null && !blockPos.equals(targetDepositPos)) {
 
                         poseStack.pushPose();
-                        poseStack.translate(screenPos.x, screenPos.y, -(depositOrder.getOrDefault(blockPos, 1)+1)*2);
-                        guiGraphics.blit(GUI_TEXTURE, -19,-17,38,34,0,0, 38, 34, 38, 34);
+                        poseStack.translate(screenPos.x, screenPos.y, -(depositOrder.getOrDefault(blockPos, 1) + 1) * 2);
+                        guiGraphics.blit(GUI_TEXTURE, -19, -17, 38, 34, 0, 0, 38, 34, 38, 34);
                         ItemStack oreStack = deposit.oreItem().getDefaultInstance();
 
                         BakedModel model = Minecraft.getInstance().getItemRenderer().getModel(oreStack, null, null, 0);
                         TextureAtlasSprite sprite = model.getParticleIcon(ModelData.EMPTY);
 
-                        poseStack.translate(0,0,1);
+                        poseStack.translate(0, 0, 1);
 
                         guiGraphics.blit(-8, -8, 0, 16, 16, sprite);
                         poseStack.popPose();
@@ -176,21 +176,21 @@ public class DepositsRenderer {
             }
         }
 
-        public void renderTarget(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
-            if(targetDepositPos != null && revealedDeposits.contains(targetDepositPos)){
+        public void renderTarget(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
+            if (targetDepositPos != null && revealedDeposits.contains(targetDepositPos)) {
 
                 PoseStack poseStack = guiGraphics.pose();
 
                 Vec3 screenPos = RenderUtil.projectPosToScreen(targetDepositPos.getCenter());
-                if(screenPos != null){
+                if (screenPos != null) {
                     poseStack.pushPose();
                     poseStack.translate(screenPos.x, screenPos.y, 0);
 
-                    guiGraphics.blit(GUI_TEXTURE_ACTIVE, -19,-17,38,34,0,0, 38, 34, 38, 34);
+                    guiGraphics.blit(GUI_TEXTURE_ACTIVE, -19, -17, 38, 34, 0, 0, 38, 34, 38, 34);
 
                     poseStack.translate(0.5, 8, 10);
                     double distanceToDeposit = Minecraft.getInstance().player.position().distanceTo(targetDepositPos.getCenter());
-                    distanceWidget.render(0,0,guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), distanceToDeposit);
+                    distanceWidget.render(0, 0, guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), distanceToDeposit);
 
                     poseStack.popPose();
                 }
@@ -202,17 +202,17 @@ public class DepositsRenderer {
             PoseStack poseStack = guiGraphics.pose();
 
             poseStack.pushPose();
-            poseStack.translate((float) guiGraphics.guiWidth() /2, guiGraphics.guiHeight() - 42 - 13 * (index+1), 0);
-            guiGraphics.blit(GUI_TEXTURE_TIMER, -20,0,40,13,0,0, 40, 13, 40, 13);
+            poseStack.translate((float) guiGraphics.guiWidth() / 2, guiGraphics.guiHeight() - 42 - 13 * (index + 1), 0);
+            guiGraphics.blit(GUI_TEXTURE_TIMER, -20, 0, 40, 13, 0, 0, 40, 13, 40, 13);
             poseStack.translate(0.5, 0, 10);
 
-            timerWidget.render(0,4,guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), (float)lifespan/20f - ((float) (lifespan-ticks)/20f)  );
+            timerWidget.render(0, 4, guiGraphics, deltaTracker.getGameTimeDeltaPartialTick(false), (float) lifespan / 20f - ((float) (lifespan - ticks) / 20f));
 
             poseStack.popPose();
         }
 
-        public boolean tick(){
-            revealedDistance+= ticks / 38;
+        public boolean tick() {
+            revealedDistance += ticks / 38;
             ticks--;
             return ticks <= 0;
         }

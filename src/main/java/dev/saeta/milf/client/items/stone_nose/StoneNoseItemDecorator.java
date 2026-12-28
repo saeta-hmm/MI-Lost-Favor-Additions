@@ -21,14 +21,20 @@ public class StoneNoseItemDecorator implements IItemDecorator {
     @Override
     public boolean render(GuiGraphics guiGraphics, Font font, ItemStack stack, int xOffset, int yOffset) {
         ResourceLocation depositId = stack.get(MILFDataComponents.DEPOSIT_ID);
-        if (depositId == null) {return false;}
+        if (depositId == null) {
+            return false;
+        }
 
         ClientLevel level = Minecraft.getInstance().level;
-        if(level == null){return false;}
+        if (level == null) {
+            return false;
+        }
 
         Deposit deposit = level.registryAccess().registry(MILFRegistryKeys.DEPOSITS).map(registry -> registry.get(depositId)).orElse(null);
 
-        if(deposit == null){return false;}
+        if (deposit == null) {
+            return false;
+        }
 
         PoseStack poseStack = guiGraphics.pose();
         poseStack.pushPose();

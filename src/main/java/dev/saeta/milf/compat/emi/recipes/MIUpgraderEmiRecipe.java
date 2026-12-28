@@ -56,7 +56,7 @@ public class MIUpgraderEmiRecipe implements EmiRecipe {
     public List<EmiIngredient> getInputs() {
         List<EmiIngredient> inputs = new ArrayList<>();
         inputs.add(EmiIngredient.of(inputBlock).setAmount(1));
-        for(SizedIngredient ingredient : upgradeMaterials) {
+        for (SizedIngredient ingredient : upgradeMaterials) {
             inputs.add(EmiIngredient.of(ingredient.ingredient()).setAmount(ingredient.count()));
         }
         return inputs;
@@ -95,24 +95,24 @@ public class MIUpgraderEmiRecipe implements EmiRecipe {
 
         //widgets.add(new MILFEmiSlotWidget(getCatalysts().get(1), 8,8, EmiSlot.STONE).drawBack(false).catalyst(true));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 10,58, EmiSlot.STONE).drawBack(false));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 10, 58, EmiSlot.STONE).drawBack(false));
 
         int size = getInputs().size();
 
-        if(size >= 5){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(4), 49,36, EmiSlot.STONE).drawBack(false));
+        if (size >= 5) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(4), 49, 36, EmiSlot.STONE).drawBack(false));
         }
-        if(size >= 4){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(3), 32,19, EmiSlot.STONE).drawBack(false));
+        if (size >= 4) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(3), 32, 19, EmiSlot.STONE).drawBack(false));
         }
-        if(size >= 3){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 49,19, EmiSlot.STONE).drawBack(false));
+        if (size >= 3) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 49, 19, EmiSlot.STONE).drawBack(false));
         }
-        if(size >= 2){
-            widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 32,36, EmiSlot.STONE).drawBack(false));
+        if (size >= 2) {
+            widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 32, 36, EmiSlot.STONE).drawBack(false));
         }
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 123,3, EmiSlot.STONE).recipeContext(this).drawBack(false));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 123, 3, EmiSlot.STONE).recipeContext(this).drawBack(false));
 
 
     }

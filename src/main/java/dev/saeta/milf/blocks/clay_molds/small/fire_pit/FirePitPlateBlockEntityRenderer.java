@@ -31,7 +31,7 @@ public class FirePitPlateBlockEntityRenderer implements BlockEntityRenderer<Fire
     @Override
     public void render(FirePitPlateBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         Level level = blockEntity.getLevel();
-        if(level == null) return;
+        if (level == null) return;
 
         BlockPos pos = blockEntity.getBlockPos();
 
@@ -39,11 +39,11 @@ public class FirePitPlateBlockEntityRenderer implements BlockEntityRenderer<Fire
 
         ItemStack nePlateStack = itemHandler.getStackInSlot(FirePitPlateBlockEntity.NE_PLATE_SLOT);
 
-        if(!nePlateStack.isEmpty() && nePlateStack.getItem() instanceof BlockItem blockItem){
+        if (!nePlateStack.isEmpty() && nePlateStack.getItem() instanceof BlockItem blockItem) {
 
             BlockState blockToRender = blockItem.getBlock().defaultBlockState();
             poseStack.pushPose();
-            poseStack.translate(-PLATE_OFFSET,Y_OFFSET,-PLATE_OFFSET);
+            poseStack.translate(-PLATE_OFFSET, Y_OFFSET, -PLATE_OFFSET);
             renderPlate(level, pos, blockToRender, poseStack, bufferSource, packedOverlay);
             poseStack.popPose();
 
@@ -51,11 +51,11 @@ public class FirePitPlateBlockEntityRenderer implements BlockEntityRenderer<Fire
 
         ItemStack nwPlateStack = itemHandler.getStackInSlot(FirePitPlateBlockEntity.NW_PLATE_SLOT);
 
-        if(!nwPlateStack.isEmpty() && nwPlateStack.getItem() instanceof BlockItem blockItem){
+        if (!nwPlateStack.isEmpty() && nwPlateStack.getItem() instanceof BlockItem blockItem) {
 
             BlockState blockToRender = blockItem.getBlock().defaultBlockState();
             poseStack.pushPose();
-            poseStack.translate(PLATE_OFFSET,Y_OFFSET,-PLATE_OFFSET);
+            poseStack.translate(PLATE_OFFSET, Y_OFFSET, -PLATE_OFFSET);
             renderPlate(level, pos, blockToRender, poseStack, bufferSource, packedOverlay);
             poseStack.popPose();
 
@@ -63,11 +63,11 @@ public class FirePitPlateBlockEntityRenderer implements BlockEntityRenderer<Fire
 
         ItemStack sePlateStack = itemHandler.getStackInSlot(FirePitPlateBlockEntity.SE_PLATE_SLOT);
 
-        if(!sePlateStack.isEmpty() && sePlateStack.getItem() instanceof BlockItem blockItem){
+        if (!sePlateStack.isEmpty() && sePlateStack.getItem() instanceof BlockItem blockItem) {
 
             BlockState blockToRender = blockItem.getBlock().defaultBlockState();
             poseStack.pushPose();
-            poseStack.translate(-PLATE_OFFSET,Y_OFFSET,PLATE_OFFSET);
+            poseStack.translate(-PLATE_OFFSET, Y_OFFSET, PLATE_OFFSET);
             renderPlate(level, pos, blockToRender, poseStack, bufferSource, packedOverlay);
             poseStack.popPose();
 
@@ -75,22 +75,22 @@ public class FirePitPlateBlockEntityRenderer implements BlockEntityRenderer<Fire
 
         ItemStack swPlateStack = itemHandler.getStackInSlot(FirePitPlateBlockEntity.SW_PLATE_SLOT);
 
-        if(!swPlateStack.isEmpty() && swPlateStack.getItem() instanceof BlockItem blockItem){
+        if (!swPlateStack.isEmpty() && swPlateStack.getItem() instanceof BlockItem blockItem) {
 
             BlockState blockToRender = blockItem.getBlock().defaultBlockState();
             poseStack.pushPose();
-            poseStack.translate(PLATE_OFFSET,Y_OFFSET,PLATE_OFFSET);
+            poseStack.translate(PLATE_OFFSET, Y_OFFSET, PLATE_OFFSET);
             renderPlate(level, pos, blockToRender, poseStack, bufferSource, packedOverlay);
             poseStack.popPose();
 
         }
     }
 
-    private void renderPlate(Level level,BlockPos pos, BlockState blockToRender, PoseStack poseStack, MultiBufferSource bufferSource, int packedOverlay){
+    private void renderPlate(Level level, BlockPos pos, BlockState blockToRender, PoseStack poseStack, MultiBufferSource bufferSource, int packedOverlay) {
 
         BakedModel model = blockRenderDispatcher.getBlockModel(blockToRender);
 
-        for(RenderType renderType : model.getRenderTypes(blockToRender, randomSource, ModelData.EMPTY)){
+        for (RenderType renderType : model.getRenderTypes(blockToRender, randomSource, ModelData.EMPTY)) {
             blockRenderDispatcher.getModelRenderer().tesselateBlock(
                     level,
                     model,

@@ -11,9 +11,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.items.ItemStackHandler;
 
-public abstract class AbstractAnvilBlockEntityRenderer<T extends  AbstractAnvilBlockEntity> implements BlockEntityRenderer<T> {
+public abstract class AbstractAnvilBlockEntityRenderer<T extends AbstractAnvilBlockEntity> implements BlockEntityRenderer<T> {
 
     private static ItemRenderer itemRenderer;
 
@@ -27,7 +26,7 @@ public abstract class AbstractAnvilBlockEntityRenderer<T extends  AbstractAnvilB
 
         ItemStack stack = blockEntity.getItem(0);
 
-        if(!stack.isEmpty()){
+        if (!stack.isEmpty()) {
 
             BlockPos pos = blockEntity.getBlockPos();
             int seed = pos.hashCode();
@@ -40,9 +39,9 @@ public abstract class AbstractAnvilBlockEntityRenderer<T extends  AbstractAnvilB
         }
     }
 
-    private void renderSingleItem(ItemStack stack, int index, int seed, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level){
+    private void renderSingleItem(ItemStack stack, int index, int seed, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level) {
         poseStack.pushPose();
-        poseStack.translate(0.5, (double) 7 / 16 + 1/64f, 0.5);
+        poseStack.translate(0.5, (double) 7 / 16 + 1 / 64f, 0.5);
         poseStack.scale(0.8F, 0.8F, 0.8F);
         poseStack.translate(0, 1.5 / 16 * index * 0.5, 0);
 
@@ -51,7 +50,7 @@ public abstract class AbstractAnvilBlockEntityRenderer<T extends  AbstractAnvilB
         Integer stackSeedComponent = stack.get(MILFDataComponents.RANDOM_SEED);
 
         int stackSeed = 0;
-        if(stackSeedComponent != null) stackSeed = stackSeedComponent;
+        if (stackSeedComponent != null) stackSeed = stackSeedComponent;
 
         poseStack.mulPose(Axis.ZP.rotationDegrees((float) (Math.abs(Math.sin(seed + index * 109109) % 1) * 360) + stackSeed % 360));
 

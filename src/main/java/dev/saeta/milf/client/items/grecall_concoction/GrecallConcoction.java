@@ -1,12 +1,12 @@
 package dev.saeta.milf.client.items.grecall_concoction;
 
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.render_stuff.GenericNumberTextWidget;
+import dev.saeta.handbaglib.client.rendering.GenericNumberTextWidget;
 import dev.saeta.milf.networking.data.Grave;
 import dev.saeta.milf.networking.payloads.GravesUpdateRequestPayload;
 import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -37,33 +37,33 @@ public class GrecallConcoction {
 
     public final static ResourceLocation ID = MILostFavor.locate("grecall_concoction");
     private final static AtomicReference<List<Grave>> gravesToRender = new AtomicReference<>(List.of());
-    private  static List<Grave> allGraves = new ArrayList<>();
+    private static List<Grave> allGraves = new ArrayList<>();
     private static Grave targetGrave = null;
     private final static GenericNumberTextWidget graveTimerWidget = new GenericNumberTextWidget(0xFFbdb98d).centered().stripDecimalPart();
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Pre event) {
         Player player = Minecraft.getInstance().player;
-        if(player == null || !player.getMainHandItem().is(MILFItemTags.GRECALL_CONCOCTIONS)) return;
+        if (player == null || !player.getMainHandItem().is(MILFItemTags.GRECALL_CONCOCTIONS)) return;
 
         updateGravesToRender();
 
-        if(player.tickCount % 60 == 0){
+        if (player.tickCount % 60 == 0) {
             requestGravesFromServer();
         }
 
     }
 
     @SubscribeEvent
-    public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event){
+    public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
         requestGravesFromServer();
     }
 
     public static void updateGravesToRender() {
         Player player = Minecraft.getInstance().player;
-        if(player == null) return;
+        if (player == null) return;
         List<Grave> graves;
-        if(player.getMainHandItem().is(MILFItems.GRECALL_CONCOCTION_T1)){
+        if (player.getMainHandItem().is(MILFItems.GRECALL_CONCOCTION_T1)) {
 
 
             graves = allGraves.stream()
@@ -89,7 +89,7 @@ public class GrecallConcoction {
         gravesToRender.set(graves);
     }
 
-    public static void updateGraves(List<Grave> graves){
+    public static void updateGraves(List<Grave> graves) {
         allGraves = graves;
         updateGravesToRender();
     }
@@ -98,29 +98,29 @@ public class GrecallConcoction {
         PacketDistributor.sendToServer(new GravesUpdateRequestPayload());
     }
 
-    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
+    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
         Player player = Minecraft.getInstance().player;
-        if(player == null || !player.getMainHandItem().is(MILFItemTags.GRECALL_CONCOCTIONS)) return;
+        if (player == null || !player.getMainHandItem().is(MILFItemTags.GRECALL_CONCOCTIONS)) return;
 
         List<Grave> graveComponents = gravesToRender.get();
-        if(graveComponents.isEmpty()) return;
+        if (graveComponents.isEmpty()) return;
 
         var pose = guiGraphics.pose();
 
-        for(Grave grave : graveComponents){
+        for (Grave grave : graveComponents) {
             Vec3 screenPos = RenderUtil.projectPosToScreen(Vec3.atCenterOf(grave.pos()));
 
-            if (screenPos != null){
+            if (screenPos != null) {
                 pose.pushPose();
 
                 pose.translate(screenPos.x(), screenPos.y(), 0);
 
                 if (!Objects.equals(targetGrave, grave)) {
-                    if(grave.dimension() == player.level().dimension()){
-                        guiGraphics.blit(GUI_TEXTURE, -19,-17,38,34,0,0, 38, 34, 38, 34);
+                    if (grave.dimension() == player.level().dimension()) {
+                        guiGraphics.blit(GUI_TEXTURE, -19, -17, 38, 34, 0, 0, 38, 34, 38, 34);
 
                     } else {
-                        guiGraphics.blit(GUI_TEXTURE_DIM, -19,-17,38,34,0,0, 38, 34, 38, 34);
+                        guiGraphics.blit(GUI_TEXTURE_DIM, -19, -17, 38, 34, 0, 0, 38, 34, 38, 34);
 
                     }
                 }
@@ -130,28 +130,28 @@ public class GrecallConcoction {
 
         }
 
-        if(targetGrave != null) {
+        if (targetGrave != null) {
             Vec3 screenPos = RenderUtil.projectPosToScreen(Vec3.atCenterOf(targetGrave.pos()));
 
-            if (screenPos != null && Minecraft.getInstance().level != null){
+            if (screenPos != null && Minecraft.getInstance().level != null) {
                 pose.pushPose();
 
                 pose.translate(screenPos.x(), screenPos.y(), 0);
 
-                if(targetGrave.dimension() == player.level().dimension()){
-                    guiGraphics.blit(GUI_ACTIVE_TEXTURE, -19,-17,38,34,0,0, 38, 34, 38, 34);
+                if (targetGrave.dimension() == player.level().dimension()) {
+                    guiGraphics.blit(GUI_ACTIVE_TEXTURE, -19, -17, 38, 34, 0, 0, 38, 34, 38, 34);
 
                 } else {
-                    guiGraphics.blit(GUI_ACTIVE_TEXTURE_DIM, -19,-17,38,34,0,0, 38, 34, 38, 34);
+                    guiGraphics.blit(GUI_ACTIVE_TEXTURE_DIM, -19, -17, 38, 34, 0, 0, 38, 34, 38, 34);
 
                 }
 
                 pose.translate(0, 0, 10);
 
                 graveTimerWidget.render(
-                        0,5,guiGraphics,
+                        0, 5, guiGraphics,
                         deltaTracker.getGameTimeDeltaPartialTick(true),
-                        (Minecraft.getInstance().level.getGameTime() -  targetGrave.creationTime()) / 20f
+                        (Minecraft.getInstance().level.getGameTime() - targetGrave.creationTime()) / 20f
                 );
 
                 pose.popPose();
@@ -159,11 +159,9 @@ public class GrecallConcoction {
         }
 
 
-
-
     }
 
-    public static BlockPos getTargetGravePos(){
+    public static BlockPos getTargetGravePos() {
         return targetGrave == null ? null : targetGrave.pos();
     }
 

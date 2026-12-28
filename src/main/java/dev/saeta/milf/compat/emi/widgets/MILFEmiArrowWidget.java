@@ -31,7 +31,7 @@ public class MILFEmiArrowWidget extends Widget implements WidgetTooltipHolder<MI
     private BiFunction<Integer, Integer, List<ClientTooltipComponent>> tooltipSupplier = (mouseX, mouseY) -> List.of();
 
 
-    public MILFEmiArrowWidget(EmiProgressArrow arrow, int x, int y){
+    public MILFEmiArrowWidget(EmiProgressArrow arrow, int x, int y) {
         this.x = x;
         this.y = y;
 
@@ -45,7 +45,7 @@ public class MILFEmiArrowWidget extends Widget implements WidgetTooltipHolder<MI
         this.progressSupplier = () -> 109f;
     }
 
-    public MILFEmiArrowWidget(EmiProgressArrow arrow, int x, int y, int time){
+    public MILFEmiArrowWidget(EmiProgressArrow arrow, int x, int y, int time) {
         this.x = x;
         this.y = y;
 
@@ -65,7 +65,7 @@ public class MILFEmiArrowWidget extends Widget implements WidgetTooltipHolder<MI
 
         tooltip(((something, noIdea) -> Collections.singletonList(
                 ClientTooltipComponent.create(
-                        Component.translatable("emi.category.milf.clay_crucible.seconds_tooltip", time /20)
+                        Component.translatable("emi.category.milf.clay_crucible.seconds_tooltip", time / 20)
                                 .getVisualOrderText()
                 )
         )));
@@ -83,7 +83,7 @@ public class MILFEmiArrowWidget extends Widget implements WidgetTooltipHolder<MI
         RenderSystem.setShader(GameRenderer::getPositionTexShader);
         RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
-        if(isProgressArrow){
+        if (isProgressArrow) {
             draw.blit(ARROWS_TEXTURE, x, y, u, v, textureWidth, textureHeight, 256, 256);
 
             float progress = Mth.clamp(progressSupplier.get(), 0f, 1f);

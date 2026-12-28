@@ -65,7 +65,7 @@ public class ClayCrucibleKilnEmiRecipe implements EmiRecipe {
     @Override
     public List<EmiIngredient> getCatalysts() {
         List<EmiIngredient> catalysts = new ArrayList<>();
-        if(requiresBellows){
+        if (requiresBellows) {
             catalysts.add(EmiStack.of(MILFBlocks.POT_BELLOWS.get().asItem()));
         }
         catalysts.add(EmiStack.of(MILFBlocks.CLAY_PLATE.get()));
@@ -101,7 +101,7 @@ public class ClayCrucibleKilnEmiRecipe implements EmiRecipe {
 
     @Override
     public int getDisplayHeight() {
-        return 90 ;
+        return 90;
     }
 
     @Override
@@ -109,7 +109,7 @@ public class ClayCrucibleKilnEmiRecipe implements EmiRecipe {
 
         //left
 
-        var firePitInput = new MILFEmiSlotWidget(getInputs().get(2), 23,67, EmiSlot.FIRE_PIT);
+        var firePitInput = new MILFEmiSlotWidget(getInputs().get(2), 23, 67, EmiSlot.FIRE_PIT);
         int clayPlateIndex = requiresBellows ? 1 : 0;
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.FIRE_PIT, 0, 53)
@@ -120,13 +120,13 @@ public class ClayCrucibleKilnEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.CRUCIBLE_KILN, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 23,3, EmiSlot.CRUCIBLE));
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23,21, EmiSlot.CRUCIBLE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 23, 3, EmiSlot.CRUCIBLE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23, 21, EmiSlot.CRUCIBLE));
         widgets.add(firePitInput);
 
         //right
 
-        var firePitOutput = new MILFEmiSlotWidget(getOutputs().get(1), 103,67, EmiSlot.FIRE_PIT).recipeContext(this);
+        var firePitOutput = new MILFEmiSlotWidget(getOutputs().get(1), 103, 67, EmiSlot.FIRE_PIT).recipeContext(this);
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.FIRE_PIT, 80, 53)
                 .addEmiStackTooltip(EmiStack.of(MILFBlocks.FIRE_PIT))
@@ -142,26 +142,26 @@ public class ClayCrucibleKilnEmiRecipe implements EmiRecipe {
 
         //center
 
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(clayPlateIndex), 53,6, EmiSlot.CRUCIBLE).withPointer(
-                new EmiSlotPointer(EmiSlotPointer.Type.CRUCIBLE, EmiSlotPointer.Corner.TOP_LEFT).large()
-            ).catalyst(true)
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(clayPlateIndex), 53, 6, EmiSlot.CRUCIBLE).withPointer(
+                        new EmiSlotPointer(EmiSlotPointer.Type.CRUCIBLE, EmiSlotPointer.Corner.TOP_LEFT).large()
+                ).catalyst(true)
         );
 
         widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.CRUCIBLE, 61, 22, time));
 
 
-        if(requiresBellows){
+        if (requiresBellows) {
 
             widgets.addTexture(
                     MILostFavor.locate("textures/gui/kiln_bellows_pipe_emi.png"),
-                    59,35,26,32,0,0, 26, 32, 26, 32
+                    59, 35, 26, 32, 0, 0, 26, 32, 26, 32
             ).tooltip((something, noIdea) -> Collections.singletonList(
                     ClientTooltipComponent.create(
-                        Component.translatable("emi.category.milf.clay_crucible_kiln.requires_bellows").getVisualOrderText()
+                            Component.translatable("emi.category.milf.clay_crucible_kiln.requires_bellows").getVisualOrderText()
                     )
             ));
 
-            widgets.add(new MILFEmiSlotWidget(EmiStack.of(MILFBlocks.POT_BELLOWS.asItem()), 63,67, EmiSlot.BELLOWS).catalyst(true));
+            widgets.add(new MILFEmiSlotWidget(EmiStack.of(MILFBlocks.POT_BELLOWS.asItem()), 63, 67, EmiSlot.BELLOWS).catalyst(true));
 
         }
     }

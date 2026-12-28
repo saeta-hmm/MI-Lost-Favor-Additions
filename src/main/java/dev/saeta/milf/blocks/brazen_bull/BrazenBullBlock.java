@@ -213,7 +213,7 @@ public class BrazenBullBlock extends DirectionalItemHandlerBlock implements Capa
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.BRAZEN_BULL.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 

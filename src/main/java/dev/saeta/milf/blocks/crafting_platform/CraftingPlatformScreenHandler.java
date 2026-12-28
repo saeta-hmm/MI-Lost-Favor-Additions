@@ -30,15 +30,15 @@ public class CraftingPlatformScreenHandler extends AbstractContainerMenu {
     }
 
 
-    public static CraftingPlatformBlockEntity getBlockEntity(Inventory playerInventory, RegistryFriendlyByteBuf buf){
+    public static CraftingPlatformBlockEntity getBlockEntity(Inventory playerInventory, RegistryFriendlyByteBuf buf) {
         BlockEntity blockEntity = playerInventory.player.level().getBlockEntity(buf.readBlockPos());
-        if(blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity) {
+        if (blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity) {
             return craftingPlatformBlockEntity;
         }
         return null;
     }
 
-    public CraftingPlatformBlockEntity getBlockEntity(){
+    public CraftingPlatformBlockEntity getBlockEntity() {
         return blockEntity;
     }
 

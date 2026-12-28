@@ -42,23 +42,23 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
     private final static int PLATE_OFFSET = 6;
 
     private static final VoxelShape NE_PLATE_SHAPE = Shapes.or(
-            Block.box(4-PLATE_OFFSET,1,4-PLATE_OFFSET,12-PLATE_OFFSET,2,12-PLATE_OFFSET),
-            Block.box(3-PLATE_OFFSET,2,3-PLATE_OFFSET,13-PLATE_OFFSET,3,13-PLATE_OFFSET)
+            Block.box(4 - PLATE_OFFSET, 1, 4 - PLATE_OFFSET, 12 - PLATE_OFFSET, 2, 12 - PLATE_OFFSET),
+            Block.box(3 - PLATE_OFFSET, 2, 3 - PLATE_OFFSET, 13 - PLATE_OFFSET, 3, 13 - PLATE_OFFSET)
     );
 
     private static final VoxelShape NW_PLATE_SHAPE = Shapes.or(
-            Block.box(4+PLATE_OFFSET,1,4-PLATE_OFFSET,12+PLATE_OFFSET,2,12-PLATE_OFFSET),
-            Block.box(3+PLATE_OFFSET,2,3-PLATE_OFFSET,13+PLATE_OFFSET,3,13-PLATE_OFFSET)
+            Block.box(4 + PLATE_OFFSET, 1, 4 - PLATE_OFFSET, 12 + PLATE_OFFSET, 2, 12 - PLATE_OFFSET),
+            Block.box(3 + PLATE_OFFSET, 2, 3 - PLATE_OFFSET, 13 + PLATE_OFFSET, 3, 13 - PLATE_OFFSET)
     );
 
     private static final VoxelShape SE_PLATE_SHAPE = Shapes.or(
-            Block.box(4-PLATE_OFFSET,1,4+PLATE_OFFSET,12-PLATE_OFFSET,2,12+PLATE_OFFSET),
-            Block.box(3-PLATE_OFFSET,2,3+PLATE_OFFSET,13-PLATE_OFFSET,3,13+PLATE_OFFSET)
+            Block.box(4 - PLATE_OFFSET, 1, 4 + PLATE_OFFSET, 12 - PLATE_OFFSET, 2, 12 + PLATE_OFFSET),
+            Block.box(3 - PLATE_OFFSET, 2, 3 + PLATE_OFFSET, 13 - PLATE_OFFSET, 3, 13 + PLATE_OFFSET)
     );
 
     private static final VoxelShape SW_PLATE_SHAPE = Shapes.or(
-            Block.box(4+PLATE_OFFSET,1,4+PLATE_OFFSET,12+PLATE_OFFSET,2,12+PLATE_OFFSET),
-            Block.box(3+PLATE_OFFSET,2,3+PLATE_OFFSET,13+PLATE_OFFSET,3,13+PLATE_OFFSET)
+            Block.box(4 + PLATE_OFFSET, 1, 4 + PLATE_OFFSET, 12 + PLATE_OFFSET, 2, 12 + PLATE_OFFSET),
+            Block.box(3 + PLATE_OFFSET, 2, 3 + PLATE_OFFSET, 13 + PLATE_OFFSET, 3, 13 + PLATE_OFFSET)
     );
 
     public static final MapCodec<FirePitPlateBlock> CODEC = simpleCodec(FirePitPlateBlock::new);
@@ -79,7 +79,7 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
     }
 
     @Override
-    public SoundEvent getInsertSound(boolean isFailed,  UseItemOnContext context) {
+    public SoundEvent getInsertSound(boolean isFailed, UseItemOnContext context) {
         return context.stack().getItem() instanceof BlockItem blockItem ?
                 blockItem.getBlock().defaultBlockState().getSoundType(context.level(), context.pos().above(), null).getPlaceSound() :
                 super.getInsertSound(isFailed, context);
@@ -96,7 +96,7 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
 
-        if(level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity){
+        if (level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity) {
 
             return firePitPlateBlockEntity.getCombinedShape();
 
@@ -105,15 +105,15 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
 
         VoxelShape baseShape = NE_PLATE_SHAPE;
 
-        if(state.getValue(NW_PLATE)){
+        if (state.getValue(NW_PLATE)) {
             baseShape = Shapes.or(baseShape, NW_PLATE_SHAPE);
         }
 
-        if(state.getValue(SE_PLATE)){
+        if (state.getValue(SE_PLATE)) {
             baseShape = Shapes.or(baseShape, SE_PLATE_SHAPE);
         }
 
-        if(state.getValue(SW_PLATE)){
+        if (state.getValue(SW_PLATE)) {
             baseShape = Shapes.or(baseShape, SW_PLATE_SHAPE);
         }
 
@@ -123,13 +123,13 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
     @Override
     protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
 
-        if(level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity){
+        if (level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity) {
             float f = firePitPlateBlockEntity.getCombinedHardness((Level) level, pos);
             if (f == -1.0F) {
                 return 0.0F;
             } else {
                 int i = net.neoforged.neoforge.event.EventHooks.doPlayerHarvestCheck(player, state, level, pos) ? 30 : 100;
-                return player.getDigSpeed(state, pos) / f / (float)i;
+                return player.getDigSpeed(state, pos) / f / (float) i;
             }
         }
 
@@ -141,7 +141,7 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
     @Override
     public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
 
-        if(level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity){
+        if (level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity) {
             return super.getSoundType(firePitPlateBlockEntity.getFirstItemState(), level, pos, entity);
         }
 
@@ -151,7 +151,7 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
     @Override
     protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
 
-        if(level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity){
+        if (level.getBlockEntity(pos) instanceof FirePitPlateBlockEntity firePitPlateBlockEntity) {
 
             super.spawnDestroyParticles(level, player, pos, firePitPlateBlockEntity.getFirstItemState());
             return;
@@ -171,7 +171,7 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
 
         ItemStack defaultStack = new ItemStack(MILFBlocks.UNFIRED_CLAY_PLATE);
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if(blockEntity instanceof FirePitPlateBlockEntity firePitPlateBlockEntity){
+        if (blockEntity instanceof FirePitPlateBlockEntity firePitPlateBlockEntity) {
 
             ItemStackHandler handler = firePitPlateBlockEntity.getItemHandler();
 
@@ -179,7 +179,7 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
 
             stack.set(DataComponents.ITEM_NAME, firePitPlateBlockEntity.getName());
 
-            if(!stack.isEmpty()) return stack;
+            if (!stack.isEmpty()) return stack;
 
         }
 
@@ -192,7 +192,7 @@ public class FirePitPlateBlock extends ItemHandlerBlock implements CapabilityPro
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.FIRE_PIT_PLATE.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 

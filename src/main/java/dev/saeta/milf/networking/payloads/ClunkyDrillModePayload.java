@@ -32,7 +32,7 @@ public record ClunkyDrillModePayload() implements CustomPacketPayload {
 
             ItemStack itemStack = player.getMainHandItem();
 
-            if(itemStack.getItem() instanceof ClunkyDrillItem clunkyDrillItem){
+            if (itemStack.getItem() instanceof ClunkyDrillItem clunkyDrillItem) {
 
                 itemStack.set(MILFDataComponents.IS_HORIZONTAL, !itemStack.getOrDefault(MILFDataComponents.IS_HORIZONTAL, false));
 

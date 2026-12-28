@@ -53,7 +53,7 @@ public record PotteryRecipe(
         return MILFRecipeTypes.POTTERY;
     }
 
-    public static class Serializer implements RecipeSerializer<PotteryRecipe>{
+    public static class Serializer implements RecipeSerializer<PotteryRecipe> {
 
 
         private final static MapCodec<PotteryRecipe> CODEC = RecordCodecBuilder.mapCodec(potteryRecipeInstance -> potteryRecipeInstance.group(

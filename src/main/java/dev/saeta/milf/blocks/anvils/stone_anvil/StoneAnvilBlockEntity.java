@@ -17,7 +17,7 @@ public class StoneAnvilBlockEntity extends AbstractAnvilBlockEntity {
     @Override
     public void onHit(float accuracy, float progress, float hitMultiplier) {
 
-        if(level == null) return;
+        if (level == null) return;
 
         level.playSound(
                 null,

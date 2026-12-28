@@ -39,7 +39,7 @@ public abstract class ReplacerBlockItem extends BlockItem {
     protected abstract boolean canReplace(BlockState state);
 
 
-    private class ReplacerBlockPlaceContext extends BlockPlaceContext{
+    private class ReplacerBlockPlaceContext extends BlockPlaceContext {
 
         public ReplacerBlockPlaceContext(UseOnContext context) {
             super(context);

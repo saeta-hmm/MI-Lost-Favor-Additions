@@ -22,9 +22,9 @@ public class NotificationManager {
 
     private final static NotificationsQueue notifications = new NotificationsQueue(20);
 
-    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
+    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 
-        if(!notifications.isEmpty()) {
+        if (!notifications.isEmpty()) {
 
             notifications.renderAll(guiGraphics, deltaTracker);
 
@@ -32,50 +32,50 @@ public class NotificationManager {
     }
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event){
-        if(!notifications.isEmpty()) {
+    public static void onClientTick(ClientTickEvent.Pre event) {
+        if (!notifications.isEmpty()) {
 
             notifications.tickAndClean();
 
         }
     }
 
-    public static void push(Notification notification){
+    public static void push(Notification notification) {
         notification.onPush(notifications.add(notification));
 
     }
 
-    private static class NotificationsQueue implements Iterable<Notification>{
+    private static class NotificationsQueue implements Iterable<Notification> {
 
         private final Notification[] notifications;
         private int count;
 
         private final int size;
 
-        public NotificationsQueue(int size){
+        public NotificationsQueue(int size) {
             notifications = new Notification[size];
             this.size = size;
         }
 
-        public void renderAll(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
+        public void renderAll(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
             int remaining = count;
-            for(int i = 0; i < size && remaining > 0; i++){
+            for (int i = 0; i < size && remaining > 0; i++) {
                 Notification notification = notifications[i];
-                if(notification != null){
+                if (notification != null) {
                     notification.render(guiGraphics, deltaTracker);
                     remaining--;
                 }
             }
         }
 
-        public void tickAndClean(){
+        public void tickAndClean() {
             int remaining = count;
-            for(int i = 0; i < size && remaining > 0; i++){
+            for (int i = 0; i < size && remaining > 0; i++) {
                 Notification notification = notifications[i];
-                if(notification != null){
+                if (notification != null) {
                     notification.tick();
                     remaining--;
-                    if(notification.tryRemove()){
+                    if (notification.tryRemove()) {
                         notifications[i] = null;
                         count--;
                     }
@@ -83,12 +83,12 @@ public class NotificationManager {
             }
         }
 
-        public int add(Notification notification){
-            if(notification == null){
+        public int add(Notification notification) {
+            if (notification == null) {
                 return -1;
             }
-            for(int i = 0; i < notifications.length; i++){
-                if(notifications[i] == null){
+            for (int i = 0; i < notifications.length; i++) {
+                if (notifications[i] == null) {
                     notifications[i] = notification;
                     count++;
                     return i;
@@ -97,20 +97,20 @@ public class NotificationManager {
             return -1;
         }
 
-        public void removeIndex(int index){
-            if(index < 0 || index >= size){
+        public void removeIndex(int index) {
+            if (index < 0 || index >= size) {
                 throw new IndexOutOfBoundsException();
             }
-            if(notifications[index] != null){
+            if (notifications[index] != null) {
                 notifications[index] = null;
                 count--;
             }
 
         }
 
-        public void remove(Notification notification){
-            for(int i = 0; i < notifications.length; i++){
-                if(notifications[i] == notification){
+        public void remove(Notification notification) {
+            for (int i = 0; i < notifications.length; i++) {
+                if (notifications[i] == notification) {
                     notifications[i] = null;
                     count--;
                     return;
@@ -118,9 +118,9 @@ public class NotificationManager {
             }
         }
 
-        public void removeIf(Predicate<Notification> predicate){
-            for(int i = 0; i < notifications.length; i++){
-                if(notifications[i] != null && predicate.test(notifications[i])){
+        public void removeIf(Predicate<Notification> predicate) {
+            for (int i = 0; i < notifications.length; i++) {
+                if (notifications[i] != null && predicate.test(notifications[i])) {
                     notifications[i] = null;
                     count--;
 
@@ -128,11 +128,11 @@ public class NotificationManager {
             }
         }
 
-        public int size(){
+        public int size() {
             return size;
         }
 
-        public boolean isEmpty(){
+        public boolean isEmpty() {
             return count == 0;
         }
 
@@ -141,7 +141,7 @@ public class NotificationManager {
             return new NotificationsIterator();
         }
 
-        private class NotificationsIterator implements Iterator<Notification>{
+        private class NotificationsIterator implements Iterator<Notification> {
             private int currentIndex = 0;
 
 
@@ -155,7 +155,7 @@ public class NotificationManager {
 
             @Override
             public Notification next() {
-                if(!hasNext()){
+                if (!hasNext()) {
                     throw new NoSuchElementException();
                 }
                 return notifications[currentIndex++];

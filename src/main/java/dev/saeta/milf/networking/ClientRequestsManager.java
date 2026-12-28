@@ -20,7 +20,7 @@ public class ClientRequestsManager {
 
     private final static int MAX_EXPIRE_TICKS = 20 * 60;
 
-    private static class PendingRequest{
+    private static class PendingRequest {
 
         private int expireTicks;
         private int requestCount;
@@ -30,8 +30,8 @@ public class ClientRequestsManager {
             requestCount = 1;
         }
 
-        public boolean tick(){
-            if(this.expireTicks > 0) {
+        public boolean tick() {
+            if (this.expireTicks > 0) {
                 this.expireTicks--;
                 return false;
             } else {
@@ -39,29 +39,28 @@ public class ClientRequestsManager {
             }
         }
 
-        public PendingRequest newRequest(){
+        public PendingRequest newRequest() {
             this.requestCount++;
             this.expireTicks = MAX_EXPIRE_TICKS;
             return this;
         }
 
-        public boolean verify(){
+        public boolean verify() {
             this.requestCount--;
-            if(requestCount == 0){
+            if (requestCount == 0) {
                 return true;
             }
             return false;
         }
 
 
-
     }
 
-    public static void createRequest(ServerPlayer player){
+    public static void createRequest(ServerPlayer player) {
         pendingRequests.compute(player.getUUID(), (key, request) -> request == null ? new PendingRequest() : request.newRequest());
     }
 
-    public static boolean verifyRequest(ServerPlayer player){
+    public static boolean verifyRequest(ServerPlayer player) {
 
         AtomicBoolean verified = new AtomicBoolean(false);
 
@@ -74,13 +73,14 @@ public class ClientRequestsManager {
 
     }
 
-    public static <T extends CustomPacketPayload> void sendRequest(ServerPlayer player,T  payload){
+    public static <T extends CustomPacketPayload> void sendRequest(ServerPlayer player, T payload) {
         createRequest(player);
         PacketDistributor.sendToPlayer(player, payload);
     }
+
     @SubscribeEvent
-    public static void onServerTick(ServerTickEvent.Post event){
-        if(pendingRequests.isEmpty()){
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (pendingRequests.isEmpty()) {
             return;
         }
 

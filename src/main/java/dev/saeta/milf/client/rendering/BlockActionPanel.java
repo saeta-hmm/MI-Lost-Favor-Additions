@@ -1,8 +1,8 @@
-package dev.saeta.milf.client.render_stuff;
+package dev.saeta.milf.client.rendering;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.saeta.milf.util.RenderUtil;
+import dev.saeta.handbaglib.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;

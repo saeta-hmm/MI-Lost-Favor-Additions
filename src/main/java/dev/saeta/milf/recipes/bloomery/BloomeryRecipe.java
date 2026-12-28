@@ -55,7 +55,7 @@ public record BloomeryRecipe(
         return MILFRecipeTypes.BLOOMERY;
     }
 
-    public static class Serializer implements RecipeSerializer<BloomeryRecipe>{
+    public static class Serializer implements RecipeSerializer<BloomeryRecipe> {
 
         private final static MapCodec<BloomeryRecipe> CODEC = RecordCodecBuilder.mapCodec(bloomeryRecipeInstance -> bloomeryRecipeInstance.group(
                 SizedIngredient.FLAT_CODEC.fieldOf("input1").forGetter(BloomeryRecipe::input1),
@@ -64,7 +64,7 @@ public record BloomeryRecipe(
                 Codec.INT.optionalFieldOf("time", 109).forGetter(BloomeryRecipe::time),
                 Codec.BOOL.optionalFieldOf("requires_bellows", false).forGetter(BloomeryRecipe::requiresBellows),
                 Codec.INT.optionalFieldOf("coal_count", 4).forGetter(BloomeryRecipe::coalCount)
-                ).apply(bloomeryRecipeInstance, BloomeryRecipe::new));
+        ).apply(bloomeryRecipeInstance, BloomeryRecipe::new));
 
         private final static StreamCodec<RegistryFriendlyByteBuf, BloomeryRecipe> STREAM_CODEC = StreamCodec.of(
                 (buf, recipe) -> {

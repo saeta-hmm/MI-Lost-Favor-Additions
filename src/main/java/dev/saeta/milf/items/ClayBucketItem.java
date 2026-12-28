@@ -87,9 +87,9 @@ public class ClayBucketItem extends BlockItem implements CapabilityProvider {
             BlockState targetState = level.getBlockState(pos);
             BlockPos placementPos = offsetPos;
 
-            if(targetState.getBlock() instanceof LiquidBlockContainer){
+            if (targetState.getBlock() instanceof LiquidBlockContainer) {
                 placementPos = pos;
-            } else if(!level.getFluidState(pos).isEmpty()){
+            } else if (!level.getFluidState(pos).isEmpty()) {
                 BlockHitResult newHitResult = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
                 placementPos = newHitResult.getBlockPos().relative(newHitResult.getDirection());
             }
@@ -113,13 +113,13 @@ public class ClayBucketItem extends BlockItem implements CapabilityProvider {
         Level level = context.getLevel();
         Player player = context.getPlayer();
 
-        if (level.isClientSide() || player == null ) return InteractionResult.PASS;
+        if (level.isClientSide() || player == null) return InteractionResult.PASS;
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
 
-        if(player.isShiftKeyDown()){
+        if (player.isShiftKeyDown()) {
 
-            if(state.is(MILFBlocks.KILN)){
+            if (state.is(MILFBlocks.KILN)) {
                 return placeCrucible(context, pos.above(), level);
             }
 
@@ -129,14 +129,14 @@ public class ClayBucketItem extends BlockItem implements CapabilityProvider {
         return InteractionResult.PASS;
     }
 
-    private InteractionResult placeCrucible(UseOnContext context, BlockPos pos, Level level){
+    private InteractionResult placeCrucible(UseOnContext context, BlockPos pos, Level level) {
         BlockItem crucibleBlock = (BlockItem) MILFBlocks.CLAY_CRUCIBLE.asItem();
 
         BlockPlaceContext placeContext = BlockPlaceContext.at(new BlockPlaceContext(context), pos, Direction.UP);
 
         InteractionResult result = crucibleBlock.place(placeContext);
 
-        if(result.consumesAction()){
+        if (result.consumesAction()) {
 
             level.playSound(null, pos, SoundEvents.DECORATED_POT_PLACE, SoundSource.BLOCKS, 1f, 1f);
 

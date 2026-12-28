@@ -3,19 +3,18 @@ package dev.saeta.milf.client.blocks.crafting_platform;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntity;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformScreen;
-import dev.saeta.milf.client.render_stuff.AlphaMultiBufferSource;
+import dev.saeta.milf.client.rendering.AlphaMultiBufferSource;
 import dev.saeta.milf.registries.MILFBlocks;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -64,7 +63,7 @@ public class CraftingPlatform {
 
     private static float currentYawOffset = 0;
     private static float currentPitchOffset = 0;
-    private static float zoomProgress  = 0;
+    private static float zoomProgress = 0;
 
     private static float lastItemRotation = 0;
 
@@ -73,28 +72,28 @@ public class CraftingPlatform {
     }));
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event){
+    public static void onClientTick(ClientTickEvent.Pre event) {
         prevUseTicks = useTicks;
         prevPlacePrepareAnimationProgress = preparePlaceAnimationProgress;
         prevTakePrepareAnimationProgress = prepareTakeAnimationProgress;
-        if(useTicks != 0){
+        if (useTicks != 0) {
             useTicks--;
         }
 
 
-        if(isPrepareAnimation){
+        if (isPrepareAnimation) {
             preparePlaceAnimationProgress = Mth.approach(preparePlaceAnimationProgress, 1, 0.09f);
         } else {
             preparePlaceAnimationProgress = Mth.approach(preparePlaceAnimationProgress, 0, -0.09f);
-            if(prevPlacePrepareAnimationProgress == 0){
+            if (prevPlacePrepareAnimationProgress == 0) {
                 lastCarriedStack = null;
             }
         }
 
-        if(currentlySelectedGridPos != null){
+        if (currentlySelectedGridPos != null) {
             prepareTakeAnimationProgress = Mth.approach(prepareTakeAnimationProgress, 1, 0.14f);
         } else {
-            if(useTicks == 0){
+            if (useTicks == 0) {
                 prepareTakeAnimationProgress = Mth.approach(prepareTakeAnimationProgress, 0, -0.14f);
 
             }
@@ -103,10 +102,10 @@ public class CraftingPlatform {
     }
 
     @SubscribeEvent
-    public static void onComputeCameraAngle(ViewportEvent.ComputeCameraAngles event){
+    public static void onComputeCameraAngle(ViewportEvent.ComputeCameraAngles event) {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
-        if(player != null && minecraft.screen instanceof CraftingPlatformScreen) {
+        if (player != null && minecraft.screen instanceof CraftingPlatformScreen) {
 
             double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow().getScreenWidth();
             double mouseY = minecraft.mouseHandler.ypos() * minecraft.getWindow().getGuiScaledHeight() / minecraft.getWindow().getScreenHeight();
@@ -136,7 +135,7 @@ public class CraftingPlatform {
     }
 
     @SubscribeEvent
-    public static void onComputePov(ViewportEvent.ComputeFov event){
+    public static void onComputePov(ViewportEvent.ComputeFov event) {
         if (!event.usedConfiguredFov()) {
             return;
         }
@@ -167,9 +166,9 @@ public class CraftingPlatform {
 
     @SubscribeEvent
     public static void onRenderHud(RenderGuiLayerEvent.Pre event) {
-        if(LAYERS.contains(event.getName())) {
+        if (LAYERS.contains(event.getName())) {
 
-            if(Minecraft.getInstance().screen instanceof CraftingPlatformScreen) {
+            if (Minecraft.getInstance().screen instanceof CraftingPlatformScreen) {
                 event.setCanceled(true);
 
             }
@@ -180,7 +179,7 @@ public class CraftingPlatform {
     @SubscribeEvent
     public static void onRenderBlockHighlight(RenderHighlightEvent.Block event) {
 
-        if(Minecraft.getInstance().screen instanceof CraftingPlatformScreen) {
+        if (Minecraft.getInstance().screen instanceof CraftingPlatformScreen) {
             event.setCanceled(true);
 
         }
@@ -195,19 +194,20 @@ public class CraftingPlatform {
 
             Minecraft minecraft = Minecraft.getInstance();
 
-            if(minecraft.screen instanceof CraftingPlatformScreen craftingPlatformScreen) {
+            if (minecraft.screen instanceof CraftingPlatformScreen craftingPlatformScreen) {
 
                 BlockHitResult blockHitResult = getCurrentHitResult();
 
-                if(blockHitResult.getType() != BlockHitResult.Type.BLOCK) {
+                if (blockHitResult.getType() != BlockHitResult.Type.BLOCK) {
                     return;
                 }
 
-                if(!minecraft.level.getBlockState(blockHitResult.getBlockPos()).is(MILFBlocks.CRAFTING_PLATFORM)) {
+                if (!minecraft.level.getBlockState(blockHitResult.getBlockPos()).is(MILFBlocks.CRAFTING_PLATFORM)) {
                     return;
                 }
 
-                if(!(Objects.equals(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()), craftingPlatformScreen.getMenu().getBlockEntity()))) return;
+                if (!(Objects.equals(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()), craftingPlatformScreen.getMenu().getBlockEntity())))
+                    return;
 
                 useTicks = MAX_USE_TICKS;
 
@@ -222,12 +222,12 @@ public class CraftingPlatform {
         return lastItemRotation;
     }
 
-    public static BlockHitResult getCurrentHitResult(){
+    public static BlockHitResult getCurrentHitResult() {
 
 
         Minecraft minecraft = Minecraft.getInstance();
 
-        if(!(minecraft.screen instanceof CraftingPlatformScreen craftingPlatformScreen)) return null;
+        if (!(minecraft.screen instanceof CraftingPlatformScreen craftingPlatformScreen)) return null;
 
         double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow().getScreenWidth();
         double mouseY = minecraft.mouseHandler.ypos() * minecraft.getWindow().getGuiScaledHeight() / minecraft.getWindow().getScreenHeight();
@@ -248,7 +248,7 @@ public class CraftingPlatform {
         return blockHitResult;
     }
 
-    public static Vec3 getTargetPlatformPos(BlockHitResult blockHitResult){
+    public static Vec3 getTargetPlatformPos(BlockHitResult blockHitResult) {
         BlockPos blockPos = blockHitResult.getBlockPos();
 
         Vec3i gridPos = getPlaceGridPos(blockHitResult, blockPos);
@@ -256,7 +256,7 @@ public class CraftingPlatform {
         return getTargetPlatformPos(gridPos, blockPos);
     }
 
-    public static Vec3 getTargetPlatformPos(Vec3i gridPos, BlockPos blockPos){
+    public static Vec3 getTargetPlatformPos(Vec3i gridPos, BlockPos blockPos) {
 
         double snappedX = blockPos.getX() + (gridPos.getX() + 0.5) / 3f;
         double snappedY = blockPos.getY() + (gridPos.getY() + 0.5) / 3f;
@@ -265,7 +265,7 @@ public class CraftingPlatform {
         return new Vec3(snappedX, snappedY, snappedZ);
     }
 
-    public static Vec3i getPlaceGridPos(BlockHitResult blockHitResult, BlockPos blockPos){
+    public static Vec3i getPlaceGridPos(BlockHitResult blockHitResult, BlockPos blockPos) {
 
         Vec3 hitLocation = blockHitResult.getLocation();
 
@@ -283,13 +283,13 @@ public class CraftingPlatform {
         double relativeZ = hitLocation.z - blockPos.getZ();
 
         int gridX = Mth.clamp(Mth.floor(relativeX * 3), 0, 2);
-        int gridY = Mth.clamp(Mth.floor(relativeY* 3), 0, 2);
-        int gridZ = Mth.clamp(Mth.floor(relativeZ* 3), 0, 2);
+        int gridY = Mth.clamp(Mth.floor(relativeY * 3), 0, 2);
+        int gridZ = Mth.clamp(Mth.floor(relativeZ * 3), 0, 2);
 
         return new Vec3i(gridX, gridY, gridZ);
     }
 
-    public static Vec3i getTakeGridPos(BlockHitResult blockHitResult, BlockPos blockPos){
+    public static Vec3i getTakeGridPos(BlockHitResult blockHitResult, BlockPos blockPos) {
 
         Vec3 hitLocation = blockHitResult.getLocation();
 
@@ -307,20 +307,20 @@ public class CraftingPlatform {
         double relativeZ = hitLocation.z - blockPos.getZ();
 
         int gridX = Mth.clamp(Mth.floor(relativeX * 3), 0, 2);
-        int gridY = Mth.clamp(Mth.floor(relativeY* 3), 0, 2);
-        int gridZ = Mth.clamp(Mth.floor(relativeZ* 3), 0, 2);
+        int gridY = Mth.clamp(Mth.floor(relativeY * 3), 0, 2);
+        int gridZ = Mth.clamp(Mth.floor(relativeZ * 3), 0, 2);
 
         return new Vec3i(gridX, gridY, gridZ);
     }
 
     @SubscribeEvent
-    public static void onRenderStage(RenderLevelStageEvent event){
-        if(event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+    public static void onRenderStage(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
             return;
         }
 
         Minecraft minecraft = Minecraft.getInstance();
-        if(!(minecraft.screen instanceof CraftingPlatformScreen craftingPlatformScreen)) {
+        if (!(minecraft.screen instanceof CraftingPlatformScreen craftingPlatformScreen)) {
             return;
         }
 
@@ -329,28 +329,28 @@ public class CraftingPlatform {
         );
         BlockHitResult blockHitResult = getCurrentHitResult();
 
-        if(blockHitResult.getType() != BlockHitResult.Type.BLOCK) {
+        if (blockHitResult.getType() != BlockHitResult.Type.BLOCK) {
             currentlySelectedGridPos = null;
             craftingPlatformScreen.getMenu().getBlockEntity().setClientSelectedGridPos(null);
             return;
         }
 
-        if(!minecraft.level.getBlockState(blockHitResult.getBlockPos()).is(MILFBlocks.CRAFTING_PLATFORM)) {
+        if (!minecraft.level.getBlockState(blockHitResult.getBlockPos()).is(MILFBlocks.CRAFTING_PLATFORM)) {
             currentlySelectedGridPos = null;
             craftingPlatformScreen.getMenu().getBlockEntity().setClientSelectedGridPos(null);
             return;
         }
 
-        if(!(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()) instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) {
+        if (!(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()) instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) {
             return;
         }
 
-        if(!craftingPlatformBlockEntity.equals(craftingPlatformScreen.getMenu().getBlockEntity())) return;
+        if (!craftingPlatformBlockEntity.equals(craftingPlatformScreen.getMenu().getBlockEntity())) return;
         ItemStack carriedItem = craftingPlatformScreen.getCarriedStack();
 
-        if(carriedItem.isEmpty()) {
+        if (carriedItem.isEmpty()) {
             Vec3i gridPos = getTakeGridPos(blockHitResult, blockHitResult.getBlockPos());
-            if(craftingPlatformBlockEntity.checkGridPos(gridPos)){
+            if (craftingPlatformBlockEntity.checkGridPos(gridPos)) {
                 craftingPlatformBlockEntity.setClientSelectedGridPos(gridPos);
                 currentlySelectedGridPos = gridPos;
             } else {
@@ -369,23 +369,23 @@ public class CraftingPlatform {
 
         Vec3i gridPos = getPlaceGridPos(blockHitResult, blockHitResult.getBlockPos());
 
-        if(!craftingPlatformBlockEntity.checkGridPos(gridPos)) {
+        if (!craftingPlatformBlockEntity.checkGridPos(gridPos)) {
             currentlySelectedGridPos = null;
             craftingPlatformBlockEntity.setClientSelectedGridPos(null);
             poseStack.pushPose();
 
             Vec3 cameraPos = minecraft.gameRenderer.getMainCamera().getPosition();
 
-            Vec3 targetPlatformPos = getTargetPlatformPos(gridPos,  blockHitResult.getBlockPos());
+            Vec3 targetPlatformPos = getTargetPlatformPos(gridPos, blockHitResult.getBlockPos());
 
             poseStack.translate(
-                    targetPlatformPos.x- cameraPos.x ,
-                    targetPlatformPos.y - cameraPos.y + 3 /16f,
+                    targetPlatformPos.x - cameraPos.x,
+                    targetPlatformPos.y - cameraPos.y + 3 / 16f,
                     targetPlatformPos.z - cameraPos.z
             );
 
             float yaw = (float) Math.atan2(-(targetPlatformPos.x - cameraPos.x), -(targetPlatformPos.z - cameraPos.z));
-            if(!minecraft.getItemRenderer().getModel(carriedItem, minecraft.level, minecraft.player, 0).isGui3d()){
+            if (!minecraft.getItemRenderer().getModel(carriedItem, minecraft.level, minecraft.player, 0).isGui3d()) {
                 lastItemRotation = yaw;
             } else {
                 lastItemRotation = (float) (Math.round(yaw / Mth.HALF_PI) * Mth.HALF_PI + Math.PI);
@@ -414,15 +414,14 @@ public class CraftingPlatform {
         }
 
 
-
     }
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
 
-        if(isRenderingArms) return;
+        if (isRenderingArms) return;
 
-        if(Minecraft.getInstance().screen instanceof CraftingPlatformScreen craftingPlatformScreen) {
+        if (Minecraft.getInstance().screen instanceof CraftingPlatformScreen craftingPlatformScreen) {
 
             event.setCanceled(true);
 
@@ -432,7 +431,7 @@ public class CraftingPlatform {
             double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow().getScreenWidth();
             double mouseY = minecraft.mouseHandler.ypos() * minecraft.getWindow().getGuiScaledHeight() / minecraft.getWindow().getScreenHeight();
             if (event.getHand() == InteractionHand.MAIN_HAND) {
-                if((!carriedItem.isEmpty() && mouseY<craftingPlatformScreen.height - 46)) {
+                if ((!carriedItem.isEmpty() && mouseY < craftingPlatformScreen.height - 46)) {
 
                     isRenderingArms = true;
                     isPrepareAnimation = true;
@@ -453,7 +452,7 @@ public class CraftingPlatform {
 
                 } else {
                     isPrepareAnimation = false;
-                    if(preparePlaceAnimationProgress > 0){
+                    if (preparePlaceAnimationProgress > 0) {
                         isRenderingArms = true;
 
                         try {
@@ -468,7 +467,7 @@ public class CraftingPlatform {
                         } finally {
                             isRenderingArms = false;
                         }
-                    } else if(currentlySelectedGridPos != null || prepareTakeAnimationProgress != 0){
+                    } else if (currentlySelectedGridPos != null || prepareTakeAnimationProgress != 0) {
                         isRenderingArms = true;
 
                         try {
@@ -488,11 +487,6 @@ public class CraftingPlatform {
             }
 
 
-
-
-
-
-
         }
 
     }
@@ -504,21 +498,20 @@ public class CraftingPlatform {
             int packedLight,
             double mouseX,
             double mouseY
-    ){
-
+    ) {
 
 
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
-        if(player == null) return;
+        if (player == null) return;
 
-        if(!(Minecraft.getInstance().screen instanceof CraftingPlatformScreen craftingPlatformScreen)) return;
+        if (!(Minecraft.getInstance().screen instanceof CraftingPlatformScreen craftingPlatformScreen)) return;
 
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
         ItemRenderer itemRenderer = minecraft.getItemRenderer();
 
         ItemStack stackToRender = stack.copy();
@@ -531,7 +524,7 @@ public class CraftingPlatform {
         float normX = (float) ((mouseX / screenWidth) - 0.5) * 2f;
         float normY = (float) ((mouseY / screenHeight) - 0.5) * 2f;
 
-        if(!carriedItem.isEmpty()) {
+        if (!carriedItem.isEmpty()) {
             stackToRender = carriedItem.copy();
 
             poseStack.mulPose(Axis.YP.rotationDegrees(-normX * 24));
@@ -562,21 +555,21 @@ public class CraftingPlatform {
 
         poseStack.pushPose();
 
-        if(easedUseProgress < 0.5){
+        if (easedUseProgress < 0.5) {
 
         } else {
-            poseStack.translate(0, (easedUseProgress-0.5)*2 * 0.13, (easedUseProgress-0.5)*2 * 0.09);
-            poseStack.mulPose(Axis.XP.rotationDegrees((float) (15 * (easedUseProgress-0.5)*2)));
+            poseStack.translate(0, (easedUseProgress - 0.5) * 2 * 0.13, (easedUseProgress - 0.5) * 2 * 0.09);
+            poseStack.mulPose(Axis.XP.rotationDegrees((float) (15 * (easedUseProgress - 0.5) * 2)));
         }
 
         poseStack.pushPose();
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(-8 * easedPrepareAnimationProgress));
-        if(!carriedItem.isEmpty()) {
+        if (!carriedItem.isEmpty()) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(5 * normX));
         }
-        if(easedUseProgress > 0.6){
-            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress-0.5)*2)));
+        if (easedUseProgress > 0.6) {
+            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress - 0.5) * 2)));
         }
 
         PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
@@ -596,11 +589,11 @@ public class CraftingPlatform {
         poseStack.pushPose();
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(8 * easedPrepareAnimationProgress));
-        if(!carriedItem.isEmpty()) {
+        if (!carriedItem.isEmpty()) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(5 * normX));
         }
-        if(easedUseProgress > 0.6){
-            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (5 * (easedUseProgress-0.5)*2)));
+        if (easedUseProgress > 0.6) {
+            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (5 * (easedUseProgress - 0.5) * 2)));
         }
 
         RenderUtil.renderHand(
@@ -615,8 +608,8 @@ public class CraftingPlatform {
 
         poseStack.popPose();
 
-        poseStack.scale(1-easedUseProgress/11, 1-easedUseProgress/11, 1-easedUseProgress/11);
-        poseStack.translate(0, 0.12*easedUseProgress, 0);
+        poseStack.scale(1 - easedUseProgress / 11, 1 - easedUseProgress / 11, 1 - easedUseProgress / 11);
+        poseStack.translate(0, 0.12 * easedUseProgress, 0);
 
 
         poseStack.translate(0.0, 0.6, -0.20);
@@ -626,7 +619,7 @@ public class CraftingPlatform {
 
         poseStack.mulPose(Axis.XP.rotationDegrees(-55));
 
-        if(!carriedItem.isEmpty()) {
+        if (!carriedItem.isEmpty()) {
             poseStack.mulPose(Axis.ZP.rotationDegrees(10 * normX));
             poseStack.mulPose(Axis.XP.rotationDegrees(13 * normY));
 
@@ -657,18 +650,18 @@ public class CraftingPlatform {
             int packedLight,
             double mouseX,
             double mouseY
-    ){
+    ) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
-        if(player == null) return;
+        if (player == null) return;
 
-        if(!(Minecraft.getInstance().screen instanceof CraftingPlatformScreen craftingPlatformScreen)) return;
+        if (!(Minecraft.getInstance().screen instanceof CraftingPlatformScreen craftingPlatformScreen)) return;
 
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
 
         float screenWidth = minecraft.getWindow().getGuiScaledWidth();
         float screenHeight = minecraft.getWindow().getGuiScaledHeight();
@@ -694,11 +687,11 @@ public class CraftingPlatform {
 
         poseStack.pushPose();
 
-        if(easedUseProgress < 0.5){
+        if (easedUseProgress < 0.5) {
 
         } else {
-            poseStack.translate(0, (easedUseProgress-0.5)*2 * 0.13, (easedUseProgress-0.5)*2 * 0.09);
-            poseStack.mulPose(Axis.XP.rotationDegrees((float) (15 * (easedUseProgress-0.5)*2)));
+            poseStack.translate(0, (easedUseProgress - 0.5) * 2 * 0.13, (easedUseProgress - 0.5) * 2 * 0.09);
+            poseStack.mulPose(Axis.XP.rotationDegrees((float) (15 * (easedUseProgress - 0.5) * 2)));
         }
 
         poseStack.pushPose();
@@ -707,8 +700,8 @@ public class CraftingPlatform {
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(40 * normX));
         poseStack.mulPose(Axis.XP.rotationDegrees(25 * normY));
-        if(easedUseProgress > 0.6){
-            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress-0.5)*2)));
+        if (easedUseProgress > 0.6) {
+            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress - 0.5) * 2)));
         }
 
         PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();

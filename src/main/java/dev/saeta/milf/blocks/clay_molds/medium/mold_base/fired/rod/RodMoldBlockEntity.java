@@ -8,14 +8,14 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class RodMoldBlockEntity extends AbstractMultislotCastableMoldBlockEntity {
     public RodMoldBlockEntity(BlockPos pos, BlockState blockState) {
-        super(MILFBlockEntities.CLAY_MOLD_ROD.get(),pos, blockState);
+        super(MILFBlockEntities.CLAY_MOLD_ROD.get(), pos, blockState);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, RodMoldBlockEntity moldBaseBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, RodMoldBlockEntity moldBaseBlockEntity) {
         moldBaseBlockEntity.serverTick();
     }
 
-    public static void clientTick(Level level, BlockPos pos, BlockState state, RodMoldBlockEntity moldBaseBlockEntity){
+    public static void clientTick(Level level, BlockPos pos, BlockState state, RodMoldBlockEntity moldBaseBlockEntity) {
         moldBaseBlockEntity.clientTick();
     }
 

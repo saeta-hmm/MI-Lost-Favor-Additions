@@ -28,8 +28,8 @@ public class PotBellowsBlock extends BaseDirectionalEntityBlock {
 
     public static final MapCodec<PotBellowsBlock> CODEC = simpleCodec(PotBellowsBlock::new);
 
-    private static final VoxelShape POT_SHAPE = Block.box(3,0,3,13,5,13);
-    private static final VoxelShape LEATHER_SHAPE = Block.box(4,5,4,12,8,12);
+    private static final VoxelShape POT_SHAPE = Block.box(3, 0, 3, 13, 5, 13);
+    private static final VoxelShape LEATHER_SHAPE = Block.box(4, 5, 4, 12, 8, 12);
 
     public PotBellowsBlock(Properties properties) {
         super(properties);
@@ -50,7 +50,7 @@ public class PotBellowsBlock extends BaseDirectionalEntityBlock {
         return createTickerHelper(blockEntityType, MILFBlockEntities.POT_BELLOWS.get(), PotBellowsBlock::tick);
     }
 
-    private static void tick(Level level, BlockPos pos, BlockState state, PotBellowsBlockEntity potBellowsBlockEntity){
+    private static void tick(Level level, BlockPos pos, BlockState state, PotBellowsBlockEntity potBellowsBlockEntity) {
 
         PotBellowsBlockEntity.tick(level, pos, state, potBellowsBlockEntity);
 
@@ -58,13 +58,13 @@ public class PotBellowsBlock extends BaseDirectionalEntityBlock {
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(level.isClientSide) return ItemInteractionResult.CONSUME;
+        if (level.isClientSide) return ItemInteractionResult.CONSUME;
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
-        if(!(blockEntity instanceof PotBellowsBlockEntity potBellowsBlockEntity)) return ItemInteractionResult.FAIL;
+        if (!(blockEntity instanceof PotBellowsBlockEntity potBellowsBlockEntity)) return ItemInteractionResult.FAIL;
 
-        if(potBellowsBlockEntity.canActivate()) {
+        if (potBellowsBlockEntity.canActivate()) {
             potBellowsBlockEntity.activate();
             return ItemInteractionResult.SUCCESS;
         }
@@ -77,7 +77,7 @@ public class PotBellowsBlock extends BaseDirectionalEntityBlock {
     public void fallOn(Level level, BlockState state, BlockPos pos, Entity entity, float fallDistance) {
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if((blockEntity instanceof PotBellowsBlockEntity potBellowsBlockEntity) && potBellowsBlockEntity.canActivate()) {
+        if ((blockEntity instanceof PotBellowsBlockEntity potBellowsBlockEntity) && potBellowsBlockEntity.canActivate()) {
             potBellowsBlockEntity.activate();
 
         }

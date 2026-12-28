@@ -2,23 +2,21 @@ package dev.saeta.milf.client.pottery;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.shapeable_blocks.AbstractShapeableBlock;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
-import dev.saeta.milf.client.AbstractUsableItemHandler;
-import dev.saeta.milf.client.render_stuff.GenericNumberTextWidget;
+import dev.saeta.handbaglib.client.rendering.GenericNumberTextWidget;
 import dev.saeta.milf.data.Color;
 import dev.saeta.milf.networking.data.ShapingType;
 import dev.saeta.milf.networking.payloads.ShapeableHitPayload;
 import dev.saeta.milf.networking.payloads.ShapingStartPayload;
 import dev.saeta.milf.registries.MILFBlocks;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.model.PlayerModel;
-import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -28,7 +26,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -40,7 +37,7 @@ import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import static dev.saeta.milf.util.RenderUtil.*;
+import static dev.saeta.handbaglib.util.RenderUtil.applyEmptyArmTransforms;
 
 public class PotteryUseHandler extends AbstractUsableItemHandler {
 
@@ -48,7 +45,7 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
     private final static ResourceLocation QM_TEXTURE = MILostFavor.locate("textures/gui/shaping_output_qm.png");
 
 
-    private final static Color TEXT_COLOR = Color.fromRgb(0xa0a7b8) ;
+    private final static Color TEXT_COLOR = Color.fromRgb(0xa0a7b8);
     private final GenericNumberTextWidget hitsWidget = new GenericNumberTextWidget(TEXT_COLOR.getWithAlpha()).centered();
 
     public PotteryUseHandler() {
@@ -74,8 +71,8 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
 
         HitResult hitResult = Minecraft.getInstance().hitResult;
 
-        if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
-            Level level= Minecraft.getInstance().level;
+        if (hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS) {
+            Level level = Minecraft.getInstance().level;
             BlockPos pos = blockHitResult.getBlockPos();
 
             if (level.getBlockEntity(pos) instanceof MoldedBlockEntity) {
@@ -88,10 +85,10 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public void onRenderGuiLayer(RenderGuiLayerEvent.Post event) {
-        if(event.getName() != VanillaGuiLayers.CAMERA_OVERLAYS) return;
-        if(!isPrimed) return;
+        if (event.getName() != VanillaGuiLayers.CAMERA_OVERLAYS) return;
+        if (!isPrimed) return;
         BlockPos pos = getClayBlockPos();
-        if(pos != null) {
+        if (pos != null) {
 
             Vec3 screenPos = RenderUtil.projectPosToScreen(Vec3.atCenterOf(pos));
 
@@ -99,7 +96,7 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
 
             BlockEntity blockEntity = Minecraft.getInstance().level.getBlockEntity(pos);
 
-            if(blockEntity instanceof MoldedBlockEntity moldedBlockEntity){
+            if (blockEntity instanceof MoldedBlockEntity moldedBlockEntity) {
 
                 BlockState currentOutputBlockState = moldedBlockEntity.getCurrentOutputBlock().defaultBlockState();
                 BlockState blockState = Minecraft.getInstance().level.getBlockState(pos);
@@ -110,19 +107,18 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
             }
 
 
-
         }
     }
 
-    private BlockPos getClayBlockPos(){
+    private BlockPos getClayBlockPos() {
         Minecraft minecraft = Minecraft.getInstance();
 
-        if(minecraft.level == null || minecraft.player == null || minecraft.screen != null ) return null;
+        if (minecraft.level == null || minecraft.player == null || minecraft.screen != null) return null;
 
         HitResult hitResult = minecraft.hitResult;
 
-        if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
-            Level level= minecraft.level;
+        if (hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS) {
+            Level level = minecraft.level;
             BlockPos pos = blockHitResult.getBlockPos();
             BlockState blockState = level.getBlockState(pos);
 
@@ -135,7 +131,7 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
     }
 
 
-    private void renderOutput(GuiGraphics guiGraphics, DeltaTracker deltaTracker, Vec3 screenPos, BlockState stateToRender, BlockState state){
+    private void renderOutput(GuiGraphics guiGraphics, DeltaTracker deltaTracker, Vec3 screenPos, BlockState stateToRender, BlockState state) {
 
 
         float r = TEXT_COLOR.rFloat();
@@ -150,37 +146,36 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
         poseStack.pushPose();
         poseStack.translate(screenPos.x, screenPos.y, screenPos.z);
 
-        guiGraphics.blit(GUI_TEXTURE, 0,-64,64,64,0,0, 64, 64, 64, 64);
+        guiGraphics.blit(GUI_TEXTURE, 0, -64, 64, 64, 0, 0, 64, 64, 64, 64);
 
-        guiGraphics.setColor(r,g,b,a);
+        guiGraphics.setColor(r, g, b, a);
 
         poseStack.pushPose();
 
         poseStack.translate(32.5, font.lineHeight - 64 - 1, 0);
 
-        hitsWidget.render(0,0, guiGraphics, 0, state.getValue(AbstractShapeableBlock.TOP_LAYERS_CHIPPED));
+        hitsWidget.render(0, 0, guiGraphics, 0, state.getValue(AbstractShapeableBlock.TOP_LAYERS_CHIPPED));
 
         poseStack.translate(0, 43, 0);
 
-        hitsWidget.render(0,0, guiGraphics, 0, state.getValue(AbstractShapeableBlock.SIDE_LAYERS_CHIPPED));
+        hitsWidget.render(0, 0, guiGraphics, 0, state.getValue(AbstractShapeableBlock.SIDE_LAYERS_CHIPPED));
 
 
-        guiGraphics.setColor(1,1,1,1);
+        guiGraphics.setColor(1, 1, 1, 1);
 
         poseStack.popPose();
 
 
-
-        if(!stateToRender.isAir() && !Minecraft.getInstance().player.isShiftKeyDown()){
+        if (!stateToRender.isAir() && !Minecraft.getInstance().player.isShiftKeyDown()) {
             poseStack.translate(32, -32, 0);
-            poseStack.scale(2,2,1);
-            guiGraphics.renderFakeItem(new ItemStack(stateToRender.getBlock()),  -8, -8);
+            poseStack.scale(2, 2, 1);
+            guiGraphics.renderFakeItem(new ItemStack(stateToRender.getBlock()), -8, -8);
         } else {
-            guiGraphics.setColor(r,g,b,a);
+            guiGraphics.setColor(r, g, b, a);
 
-            guiGraphics.blit(QM_TEXTURE, 0,-64,64,64,0,0, 64, 64, 64, 64);
+            guiGraphics.blit(QM_TEXTURE, 0, -64, 64, 64, 0, 0, 64, 64, 64, 64);
 
-            guiGraphics.setColor(1,1,1,1);
+            guiGraphics.setColor(1, 1, 1, 1);
         }
 
 
@@ -208,12 +203,11 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
-        if(player == null) return;
+        if (player == null) return;
 
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
-
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
 
 
         float useProgress = (float) useTicks / maxUseTicks;
@@ -225,16 +219,16 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
 
         poseStack.pushPose();
 
-        if(interactionHand ==  InteractionHand.MAIN_HAND){
+        if (interactionHand == InteractionHand.MAIN_HAND) {
 
 
             applyEmptyArmTransforms(poseStack, HumanoidArm.RIGHT, equipProgress, swingProgress);
 
-            poseStack.mulPose(Axis.YP.rotationDegrees(11* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(-4* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-15* easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.YP.rotationDegrees(11 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(-4 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.XP.rotationDegrees(-15 * easedPrepareAnimationProgress));
 
-            poseStack.translate(0.11* easedPrepareAnimationProgress,-0.06 * easedPrepareAnimationProgress,-0.22* easedPrepareAnimationProgress);
+            poseStack.translate(0.11 * easedPrepareAnimationProgress, -0.06 * easedPrepareAnimationProgress, -0.22 * easedPrepareAnimationProgress);
 
 
             poseStack.mulPose(Axis.ZP.rotationDegrees(-15 * easedUseProgress));
@@ -246,13 +240,13 @@ public class PotteryUseHandler extends AbstractUsableItemHandler {
 
             applyEmptyArmTransforms(poseStack, HumanoidArm.LEFT, equipProgress, swingProgress);
 
-            poseStack.mulPose(Axis.YP.rotationDegrees(-11* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(4* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-15* easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.YP.rotationDegrees(-11 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(4 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.XP.rotationDegrees(-15 * easedPrepareAnimationProgress));
 
-            poseStack.translate(-0.11* easedPrepareAnimationProgress,-0.06 * easedPrepareAnimationProgress,-0.22* easedPrepareAnimationProgress);
+            poseStack.translate(-0.11 * easedPrepareAnimationProgress, -0.06 * easedPrepareAnimationProgress, -0.22 * easedPrepareAnimationProgress);
 
-            poseStack.translate(0,-0.52 + 0.52 * easedPrepareAnimationProgress,0);
+            poseStack.translate(0, -0.52 + 0.52 * easedPrepareAnimationProgress, 0);
 
             poseStack.mulPose(Axis.XP.rotationDegrees(23));
             poseStack.mulPose(Axis.XP.rotationDegrees(-23 * easedPrepareAnimationProgress));

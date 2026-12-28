@@ -21,7 +21,7 @@ public abstract class AbstractBloomeryBaseBlock extends ItemHandlerBlock {
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = defaultBlockState();
-        if( context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
+        if (context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
             state = state.setValue(FIRE_PIT_PART, true);
         }
         return state;

@@ -17,7 +17,7 @@ public class IngotMoldBlockEntityRenderer extends AbstractMultislotMoldBaseBlock
     }
 
     @Override
-    protected void applyItemTransforms(Direction direction, PoseStack poseStack, int slots, int index){
+    protected void applyItemTransforms(Direction direction, PoseStack poseStack, int slots, int index) {
 
         float yOffset = getItemYOffset();
 
@@ -30,7 +30,7 @@ public class IngotMoldBlockEntityRenderer extends AbstractMultislotMoldBaseBlock
                 poseStack.translate(-0.5, -0.5, -0.5);
 
                 poseStack.translate(10.5 / 16f, yOffset, MIN_X + (MAX_X - MIN_X) * ((float) (index) / Math.max(1, slots - 1)));
-                poseStack.scale(1, 1,3);
+                poseStack.scale(1, 1, 3);
 
             }
             case SOUTH -> {
@@ -67,12 +67,12 @@ public class IngotMoldBlockEntityRenderer extends AbstractMultislotMoldBaseBlock
 
     @Override
     protected float getFluidMinOffset() {
-        return 3f/16;
+        return 3f / 16;
     }
 
     @Override
     protected float getFluidMaxOffset() {
-        return 13f/16;
+        return 13f / 16;
     }
 
 }

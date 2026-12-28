@@ -49,7 +49,7 @@ public class StaticEffectMultiBufferSource implements MultiBufferSource {
                     renderType.bufferSize(),
                     renderType.affectsCrumbling(),
                     renderType.sortOnUpload(),
-                    ()->{
+                    () -> {
                         renderType.setupRenderState();
                         RenderSystem.enableBlend();
                         RenderSystem.blendFuncSeparate(

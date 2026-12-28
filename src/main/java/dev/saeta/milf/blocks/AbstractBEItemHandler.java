@@ -9,7 +9,7 @@ public abstract class AbstractBEItemHandler extends ItemStackHandler {
         super(size);
     }
 
-    public int getExtractAmount(){
+    public int getExtractAmount() {
         return 1;
     }
 

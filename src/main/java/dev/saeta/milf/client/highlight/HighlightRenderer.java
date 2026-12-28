@@ -62,14 +62,14 @@ public class HighlightRenderer {
 
     private static VertexBuffer highlightVertexBuffer = null;
 
-    public enum Sources{
+    public enum Sources {
 
         MI_UPGRADER(0),
         MI_REPLACER(1),
-        DATA_MAP(2)
-        ;
+        DATA_MAP(2);
 
         public final int id;
+
         Sources(int id) {
             this.id = id;
         }
@@ -117,8 +117,8 @@ public class HighlightRenderer {
         lastHeight = height;
     }
 
-    private static void closeChain(){
-        if(highlightPostChain != null){
+    private static void closeChain() {
+        if (highlightPostChain != null) {
 
             highlightPostChain.close();
             highlightPostChain = null;
@@ -129,19 +129,19 @@ public class HighlightRenderer {
         }
     }
 
-    public static void onReload(){
+    public static void onReload() {
         closeChain();
         highlightTarget = null;
-        lastHighlightTarget =  null;
-        if(highlightVertexBuffer != null){
+        lastHighlightTarget = null;
+        if (highlightVertexBuffer != null) {
             highlightVertexBuffer.close();
             highlightVertexBuffer = null;
         }
     }
 
     @SubscribeEvent
-    public static void onRenderGui(RenderGuiLayerEvent.Pre event){
-        if(event.getName() == VanillaGuiLayers.CROSSHAIR && highlightTarget != null){
+    public static void onRenderGui(RenderGuiLayerEvent.Pre event) {
+        if (event.getName() == VanillaGuiLayers.CROSSHAIR && highlightTarget != null) {
             highlightTarget.attachment.ifPresent(attachment -> attachment.render(event.getGuiGraphics()));
         }
     }
@@ -157,11 +157,11 @@ public class HighlightRenderer {
 
             ensureInitialized(minecraft);
 
-            if(highlightTarget != null && highlightVertexBuffer != null) {
+            if (highlightTarget != null && highlightVertexBuffer != null) {
 
                 HitResult hitResult = minecraft.hitResult;
 
-                if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
+                if (hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS) {
 
 
                     Camera camera = minecraft.gameRenderer.getMainCamera();
@@ -172,9 +172,9 @@ public class HighlightRenderer {
                     BlockPos anchorPos = highlightTarget.anchorPos;
 
                     modelViewMatrixEvent.translate(
-                            (float) (anchorPos.getX() -camera.getPosition().x),
-                            (float) (anchorPos.getY() -camera.getPosition().y),
-                            (float) (anchorPos.getZ() -camera.getPosition().z),
+                            (float) (anchorPos.getX() - camera.getPosition().x),
+                            (float) (anchorPos.getY() - camera.getPosition().y),
+                            (float) (anchorPos.getZ() - camera.getPosition().z),
                             modelViewMatrix
                     );
 
@@ -188,7 +188,7 @@ public class HighlightRenderer {
                     RenderSystem.enableDepthTest();
                     RenderSystem.setShaderTexture(0, InventoryMenu.BLOCK_ATLAS);
 
-                    if(highlightVertexBuffer.getFormat() != null){
+                    if (highlightVertexBuffer.getFormat() != null) {
                         highlightVertexBuffer.bind();
                         highlightVertexBuffer.drawWithShader(
                                 modelViewMatrix,
@@ -199,9 +199,6 @@ public class HighlightRenderer {
                     }
 
 
-
-
-
                     minecraft.getMainRenderTarget().bindWrite(false);
 
 
@@ -209,7 +206,7 @@ public class HighlightRenderer {
             }
 
 
-        } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL){
+        } else if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
             if (highlightTarget == null) return;
 
             Minecraft minecraft = Minecraft.getInstance();
@@ -226,8 +223,8 @@ public class HighlightRenderer {
 
     }
 
-    private static void handleNewTarget(HighlightTarget highlightTarget){
-        if(highlightVertexBuffer != null) {
+    private static void handleNewTarget(HighlightTarget highlightTarget) {
+        if (highlightVertexBuffer != null) {
             highlightVertexBuffer.close();
             highlightVertexBuffer = null;
         }
@@ -240,7 +237,7 @@ public class HighlightRenderer {
 
             MeshData meshData = getTargetMesh(highlightTarget, byteBufferBuilder, Color.fromRgb(highlightTarget.color));
 
-            if(meshData != null){
+            if (meshData != null) {
                 vertexBuffer.bind();
                 vertexBuffer.upload(meshData);
                 VertexBuffer.unbind();
@@ -248,7 +245,7 @@ public class HighlightRenderer {
 
             highlightVertexBuffer = vertexBuffer;
 
-        }finally {
+        } finally {
             byteBufferBuilder.close();
         }
 
@@ -259,10 +256,10 @@ public class HighlightRenderer {
             HighlightTarget highlightTarget,
             ByteBufferBuilder byteBufferBuilder,
             Color color
-    ){
-        if(highlightTarget.isEmpty()) return null;
+    ) {
+        if (highlightTarget.isEmpty()) return null;
         ClientLevel level = Minecraft.getInstance().level;
-        if(level == null) return null;
+        if (level == null) return null;
         ModelManager modelManager = Minecraft.getInstance().getModelManager();
         RandomSource randomSource = RandomSource.create();
 
@@ -275,7 +272,7 @@ public class HighlightRenderer {
                 -highlightTarget.anchorPos.getZ()
         );
 
-        for(BlockPos blockPos : highlightTarget.toRender){
+        for (BlockPos blockPos : highlightTarget.toRender) {
             addQuadsToBuffer(
                     blockPos,
                     level.getBlockState(blockPos),
@@ -290,7 +287,7 @@ public class HighlightRenderer {
 
         MeshData meshData = bufferBuilder.build();
 
-        if(meshData != null){
+        if (meshData != null) {
             return meshData;
         }
 
@@ -307,15 +304,15 @@ public class HighlightRenderer {
             PoseStack tempPose,
             BufferBuilder bufferBuilder,
             Color color
-    ){
+    ) {
         BakedModel model = modelManager.getBlockModelShaper().getBlockModel(blockState);
         ModelData modelData = model.getModelData(level, blockPos, blockState, level.getModelData(blockPos));
 
         long seed = blockState.getSeed(blockPos);
         randomSource.setSeed(seed);
         var allQuads = new ArrayList<BakedQuad>();
-        for(RenderType renderType : model.getRenderTypes(blockState, randomSource, modelData)){
-            for(Direction direction : Direction.values()){
+        for (RenderType renderType : model.getRenderTypes(blockState, randomSource, modelData)) {
+            for (Direction direction : Direction.values()) {
                 randomSource.setSeed(seed);
                 allQuads.addAll(model.getQuads(blockState, direction, randomSource, modelData, renderType));
             }
@@ -335,7 +332,7 @@ public class HighlightRenderer {
             ArrayList<BakedQuad> allQuads,
             BufferBuilder bufferBuilder,
             Color color
-    ){
+    ) {
 
         tempPose.pushPose();
 
@@ -346,13 +343,13 @@ public class HighlightRenderer {
         );
         var pose = tempPose.last();
 
-        for(BakedQuad bakedQuad : allQuads){
+        for (BakedQuad bakedQuad : allQuads) {
             bufferBuilder.putBulkData(
-                    pose ,
+                    pose,
                     bakedQuad,
-                    new float[]{1f,1f,1f,1f},
-                    color.rFloat(),color.gFloat(),color.bFloat(),color.aFloat(),
-                    new int[]{1,1,1,1},
+                    new float[]{1f, 1f, 1f, 1f},
+                    color.rFloat(), color.gFloat(), color.bFloat(), color.aFloat(),
+                    new int[]{1, 1, 1, 1},
                     OverlayTexture.NO_OVERLAY, false
             );
         }
@@ -364,7 +361,7 @@ public class HighlightRenderer {
     @SubscribeEvent
     public static void onRenderBlockHighlight(RenderHighlightEvent.Block event) {
 
-        if(highlightTarget != null){
+        if (highlightTarget != null) {
             event.setCanceled(true);
         }
 
@@ -372,7 +369,7 @@ public class HighlightRenderer {
 
     public static void render(Minecraft minecraft, float partialTicks) {
 
-        RenderSystem.setShaderColor(1f,1f,1f,1f);
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
 
         highlightPostChain.process(partialTicks);
 
@@ -394,35 +391,35 @@ public class HighlightRenderer {
     }
 
     public static void setTargetBlocks(BlockPos[] pos, int color, int sourceId) {
-        updateHighlightTarget( new HighlightTarget(pos, color, sourceId));
+        updateHighlightTarget(new HighlightTarget(pos, color, sourceId));
 
     }
 
     public static void setTargetBlock(BlockPos pos, int color, int sourceId) {
-        updateHighlightTarget( new HighlightTarget(pos, color, sourceId));
+        updateHighlightTarget(new HighlightTarget(pos, color, sourceId));
     }
 
     public static void setTarget(HighlightTarget target) {
         updateHighlightTarget(target);
     }
 
-    public interface HighlightRenderableAttachment{
+    public interface HighlightRenderableAttachment {
         void render(GuiGraphics guiGraphics);
     }
 
-    private static void updateHighlightTarget(HighlightTarget newTarget){
+    private static void updateHighlightTarget(HighlightTarget newTarget) {
         HighlightRenderer.highlightTarget = newTarget;
-        if(!Objects.equals(lastHighlightTarget, highlightTarget)){
+        if (!Objects.equals(lastHighlightTarget, highlightTarget)) {
             lastHighlightTarget = highlightTarget;
             handleNewTarget(highlightTarget);
         }
     }
 
     public static void clearTargetBlock(int sourceId) {
-        if(highlightTarget != null && highlightTarget.sourceId == sourceId){
+        if (highlightTarget != null && highlightTarget.sourceId == sourceId) {
             highlightTarget = null;
-            lastHighlightTarget =  null;
-            if(highlightVertexBuffer != null){
+            lastHighlightTarget = null;
+            if (highlightVertexBuffer != null) {
                 highlightVertexBuffer.close();
                 highlightVertexBuffer = null;
             }
@@ -438,33 +435,33 @@ public class HighlightRenderer {
         private Optional<HighlightRenderableAttachment> attachment = Optional.empty();
 
 
-        public HighlightTarget(BlockPos pos, int color, int sourceId){
+        public HighlightTarget(BlockPos pos, int color, int sourceId) {
             this.color = color;
             this.sourceId = sourceId;
             toRender = new BlockPos[]{pos};
             anchorPos = pos;
         }
 
-        public HighlightTarget(BlockPos[] pos, int color, int sourceId){
+        public HighlightTarget(BlockPos[] pos, int color, int sourceId) {
             this.color = color;
             this.sourceId = sourceId;
             toRender = pos;
             anchorPos = pos[0];
         }
 
-        public boolean isEmpty(){
+        public boolean isEmpty() {
             return toRender.length == 0;
         }
 
-        public HighlightTarget attach(HighlightRenderableAttachment attachment){
+        public HighlightTarget attach(HighlightRenderableAttachment attachment) {
             this.attachment = Optional.ofNullable(attachment);
             return this;
         }
 
         @Override
         public boolean equals(Object obj) {
-            if(this == obj) return true;
-            if(obj == null || getClass() != obj.getClass()) return false;
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
             HighlightTarget target = (HighlightTarget) obj;
             return color == target.color && sourceId == target.sourceId && Arrays.equals(toRender, target.toRender);
         }

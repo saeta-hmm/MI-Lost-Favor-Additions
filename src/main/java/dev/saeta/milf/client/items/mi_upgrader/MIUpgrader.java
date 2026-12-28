@@ -2,7 +2,7 @@ package dev.saeta.milf.client.items.mi_upgrader;
 
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
-import dev.saeta.milf.client.render_stuff.BlockActionPanel;
+import dev.saeta.milf.client.rendering.BlockActionPanel;
 import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipe;
 import dev.saeta.milf.recipes.mi_upgrader.MIUpgraderRecipeInput;
 import dev.saeta.milf.registries.MILFItems;

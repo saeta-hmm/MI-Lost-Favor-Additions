@@ -29,24 +29,24 @@ public abstract class AbstractAnvilMoldBlock extends DirectionalItemHandlerBlock
     static {
 
         SHAPES.put(Direction.NORTH, new VoxelShape[]{
-                Block.box(1,0,4,15,10,12),
-                Block.box(1,1,3,15,9,13),
+                        Block.box(1, 0, 4, 15, 10, 12),
+                        Block.box(1, 1, 3, 15, 9, 13),
                 }
         );
         SHAPES.put(Direction.SOUTH, new VoxelShape[]{
-                Block.box(1,0,4,15,10,12),
-                Block.box(1,1,3,15,9,13),
+                        Block.box(1, 0, 4, 15, 10, 12),
+                        Block.box(1, 1, 3, 15, 9, 13),
                 }
         );
 
         SHAPES.put(Direction.WEST, new VoxelShape[]{
-                Block.box(4,0,1,12,10,15),
-                Block.box(3,1,1,13,9,15),
+                        Block.box(4, 0, 1, 12, 10, 15),
+                        Block.box(3, 1, 1, 13, 9, 15),
                 }
         );
         SHAPES.put(Direction.EAST, new VoxelShape[]{
-                Block.box(4,0,1,12,10,15),
-                Block.box(3,1,1,13,9,15),
+                        Block.box(4, 0, 1, 12, 10, 15),
+                        Block.box(3, 1, 1, 13, 9, 15),
                 }
         );
 
@@ -66,7 +66,7 @@ public abstract class AbstractAnvilMoldBlock extends DirectionalItemHandlerBlock
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-        if( context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
+        if (context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
             //MILostFavor.LOGGER.info("WHAT");
             state = state.setValue(SIDE, true);
         }

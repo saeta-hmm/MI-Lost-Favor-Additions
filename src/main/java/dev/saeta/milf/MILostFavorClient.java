@@ -1,5 +1,6 @@
 package dev.saeta.milf;
 
+import dev.saeta.milf.client.MILFClientUseHandlers;
 import dev.saeta.milf.client.deposits.DepositsRenderer;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
 import dev.saeta.milf.client.items.bound_spirit.BoundSpirit;
@@ -44,16 +45,16 @@ public class MILostFavorClient {
 
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
-
+        MILFClientUseHandlers.register(event);
     }
 
     @SubscribeEvent
-    public static void registerBER(EntityRenderersEvent.RegisterRenderers event){
+    public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
         MILFEntityRenderers.register(event);
     }
 
     @SubscribeEvent
-    public static void registerModelLayerLocations(EntityRenderersEvent.RegisterLayerDefinitions event){
+    public static void registerModelLayerLocations(EntityRenderersEvent.RegisterLayerDefinitions event) {
         MILFModelLayerLocations.register(event);
     }
 
@@ -93,7 +94,7 @@ public class MILostFavorClient {
 
     @SubscribeEvent
     private static void onReloadClientResources(RegisterClientReloadListenersEvent event) {
-        event.registerReloadListener( (ResourceManagerReloadListener) resourceManager -> {
+        event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> {
             HighlightRenderer.onReload();
         });
     }

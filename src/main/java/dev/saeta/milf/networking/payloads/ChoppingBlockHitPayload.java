@@ -13,7 +13,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 
-public record ChoppingBlockHitPayload (BlockPos pos, float hitAccuracy) implements CustomPacketPayload {
+public record ChoppingBlockHitPayload(BlockPos pos, float hitAccuracy) implements CustomPacketPayload {
 
     public final static Type<ChoppingBlockHitPayload> TYPE = new Type<>(MILostFavor.locate("chopping_block_hit"));
 
@@ -35,9 +35,9 @@ public record ChoppingBlockHitPayload (BlockPos pos, float hitAccuracy) implemen
             ServerLevel level = (ServerLevel) player.level();
             BlockEntity blockEntity = level.getBlockEntity(payload.pos);
 
-            if(!(blockEntity instanceof ChoppingBlockBlockEntity choppingBlockBlockEntity)) return;
+            if (!(blockEntity instanceof ChoppingBlockBlockEntity choppingBlockBlockEntity)) return;
 
-            if(choppingBlockBlockEntity.getCurrentRecipeId().isEmpty()) {
+            if (choppingBlockBlockEntity.getCurrentRecipeId().isEmpty()) {
                 return;
             }
 

@@ -21,13 +21,13 @@ public class CraftingPlatformGridWidget extends MILFEmiTextureWidget {
 
         updateGridSlots();
 
-        this.layerNumberWidget = new NumberTextWidget(x+5,y+29,0xFF6b6649, () -> layer);
+        this.layerNumberWidget = new NumberTextWidget(x + 5, y + 29, 0xFF6b6649, () -> layer);
     }
 
     private void updateGridSlots() {
         List<MILFEmiSlotWidget> newGridSlots = new ArrayList<>();
-        for (int i = 0 ; i < 9; i++) {
-            newGridSlots.add(new MILFEmiSlotWidget(emiIngredients.get(i +(9* (layer - 1))), 5+8+x+18*(i%3), 5+y+18*(i/3)));
+        for (int i = 0; i < 9; i++) {
+            newGridSlots.add(new MILFEmiSlotWidget(emiIngredients.get(i + (9 * (layer - 1))), 5 + 8 + x + 18 * (i % 3), 5 + y + 18 * (i / 3)));
         }
 
         this.gridSlots = newGridSlots;
@@ -42,29 +42,28 @@ public class CraftingPlatformGridWidget extends MILFEmiTextureWidget {
         layerNumberWidget.render(draw, mouseX, mouseY, delta);
     }
 
-    private boolean isMouseOverUpButton(int mouseX, int mouseY){
+    private boolean isMouseOverUpButton(int mouseX, int mouseY) {
         return mouseX >= getBounds().x() && mouseX <= getBounds().x() + 10 && mouseY >= getBounds().y() + 20 && mouseY <= getBounds().y() + 20 + 5;
     }
 
-    private boolean isMouseOverDownButton(int mouseX, int mouseY){
+    private boolean isMouseOverDownButton(int mouseX, int mouseY) {
         return mouseX >= getBounds().x() && mouseX <= getBounds().x() + 10 && mouseY >= getBounds().y() + 38 && mouseY <= getBounds().y() + 38 + 5;
     }
-
 
 
     @Override
     public boolean mouseClicked(int mouseX, int mouseY, int button) {
 
-        if(isMouseOverUpButton(mouseX, mouseY)) {
-            if(layer < 3){
+        if (isMouseOverUpButton(mouseX, mouseY)) {
+            if (layer < 3) {
                 layer++;
                 updateGridSlots();
                 return true;
             }
         }
 
-        if(isMouseOverDownButton(mouseX, mouseY)) {
-            if(layer > 1){
+        if (isMouseOverDownButton(mouseX, mouseY)) {
+            if (layer > 1) {
                 layer--;
                 updateGridSlots();
                 return true;
@@ -72,7 +71,7 @@ public class CraftingPlatformGridWidget extends MILFEmiTextureWidget {
         }
 
         for (MILFEmiSlotWidget widget : gridSlots) {
-            if(widget.getBounds().contains(mouseX, mouseY)) {
+            if (widget.getBounds().contains(mouseX, mouseY)) {
                 return widget.mouseClicked(mouseX, mouseY, button);
             }
 
@@ -83,7 +82,7 @@ public class CraftingPlatformGridWidget extends MILFEmiTextureWidget {
     @Override
     public List<ClientTooltipComponent> getTooltip(int mouseX, int mouseY) {
         for (MILFEmiSlotWidget widget : gridSlots) {
-            if(widget.getBounds().contains(mouseX, mouseY)) {
+            if (widget.getBounds().contains(mouseX, mouseY)) {
                 return widget.getTooltip(mouseX, mouseY);
             }
 

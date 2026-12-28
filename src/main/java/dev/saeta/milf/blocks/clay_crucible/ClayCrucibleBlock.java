@@ -55,13 +55,12 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
     public static final BooleanProperty SEALED = BooleanProperty.create("sealed");
     public static final BooleanProperty DIRT = BooleanProperty.create("dirt");
 
-    public final static float KILN_PART_Y_OFFSET = (float) -6 /16;
+    public final static float KILN_PART_Y_OFFSET = (float) -6 / 16;
 
     private static final VoxelShape GUCKET_SHAPE = Block.box(3, 0, 3, 13, 10, 13);
     private static final VoxelShape GUCKET_SHAPE_KILN_PART = Block.box(3, 0, 3, 13, 4, 13);
     private static final VoxelShape LID_SHAPE = Block.box(3, 10, 3, 13, 11, 13);
     private static final VoxelShape LID_SHAPE_KILN_PART = Block.box(3, 4, 3, 13, 5, 13);
-
 
 
     public ClayCrucibleBlock(Properties properties) {
@@ -86,7 +85,7 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
         VoxelShape gucketShape = state.getValue(KILN_PART) ? GUCKET_SHAPE_KILN_PART : GUCKET_SHAPE;
         VoxelShape lidShape = state.getValue(KILN_PART) ? LID_SHAPE_KILN_PART : LID_SHAPE;
 
-        if(state.getValue(SEALED)){
+        if (state.getValue(SEALED)) {
             return Shapes.or(gucketShape, lidShape);
         }
         return gucketShape;
@@ -102,11 +101,11 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
 
         BlockState stateBelow = context.getLevel().getBlockState(context.getClickedPos().below());
 
-        if(stateBelow.is(MILFBlocks.KILN) && !stateBelow.getValue(KilnBlock.CONTAINS_BLOCK)){
+        if (stateBelow.is(MILFBlocks.KILN) && !stateBelow.getValue(KilnBlock.CONTAINS_BLOCK)) {
             return defaultBlockState().setValue(KILN_PART, true);
         }
 
-        if(stateBelow.is(BlockTags.DIRT)){
+        if (stateBelow.is(BlockTags.DIRT)) {
             return defaultBlockState().setValue(DIRT, true);
         }
 
@@ -116,11 +115,11 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockState stateBelow = level.getBlockState(pos.below());
-        if(state.getValue(KILN_PART) && !stateBelow.is(MILFBlocks.KILN)) return false;
-        if(stateBelow.is(MILFBlocks.KILN)){
+        if (state.getValue(KILN_PART) && !stateBelow.is(MILFBlocks.KILN)) return false;
+        if (stateBelow.is(MILFBlocks.KILN)) {
             return !stateBelow.getValue(KilnBlock.CONTAINS_BLOCK);
         }
-        if(state.getValue(DIRT) && !stateBelow.is(BlockTags.DIRT)) return false;
+        if (state.getValue(DIRT) && !stateBelow.is(BlockTags.DIRT)) return false;
         return !stateBelow.isAir() && stateBelow.isCollisionShapeFullBlock(level, pos.below());
     }
 
@@ -144,31 +143,33 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(!stack.isEmpty() && stack.is(MILFItems.FIRESTARTER)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!stack.isEmpty() && stack.is(MILFItems.FIRESTARTER))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
-        if(level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
 
-        if(!(blockEntity instanceof ClayCrucibleBlockEntity clayCrucibleBlockEntity)) return ItemInteractionResult.FAIL;
+        if (!(blockEntity instanceof ClayCrucibleBlockEntity clayCrucibleBlockEntity))
+            return ItemInteractionResult.FAIL;
 
-        if(stack.is(MILFBlocks.CLAY_PLATE.asItem()) && !state.getValue(SEALED)){
+        if (stack.is(MILFBlocks.CLAY_PLATE.asItem()) && !state.getValue(SEALED)) {
             stack.shrink(1);
             level.setBlock(pos, state.setValue(SEALED, true), Block.UPDATE_NONE);
-            level.playSound(null, pos, SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 1,1);
+            level.playSound(null, pos, SoundEvents.DECORATED_POT_HIT, SoundSource.BLOCKS, 1, 1);
             clayCrucibleBlockEntity.checkAndSetIfFull();
             return ItemInteractionResult.SUCCESS;
         }
 
 
-        if(!state.getValue(SEALED) && FluidUtil.interactWithFluidHandler(player, hand, clayCrucibleBlockEntity.getFluidTank())){
+        if (!state.getValue(SEALED) && FluidUtil.interactWithFluidHandler(player, hand, clayCrucibleBlockEntity.getFluidTank())) {
             return ItemInteractionResult.SUCCESS;
         }
 
-        if(stack.isEmpty() && player.isShiftKeyDown() && !clayCrucibleBlockEntity.isInProgress() && state.getValue(SEALED)){
+        if (stack.isEmpty() && player.isShiftKeyDown() && !clayCrucibleBlockEntity.isInProgress() && state.getValue(SEALED)) {
             level.setBlock(pos, state.setValue(SEALED, false), Block.UPDATE_NONE);
             Block.popResource(level, pos, new ItemStack(MILFBlocks.CLAY_PLATE.get()));
-            level.playSound(null, pos, SoundEvents.DECORATED_POT_STEP, SoundSource.BLOCKS, 1,1);
+            level.playSound(null, pos, SoundEvents.DECORATED_POT_STEP, SoundSource.BLOCKS, 1, 1);
             clayCrucibleBlockEntity.checkAndSetIfFull();
             return ItemInteractionResult.SUCCESS;
         }
@@ -183,13 +184,12 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
         ItemStack gucket = new ItemStack(MILFBlocks.CLAY_CRUCIBLE.get());
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if(blockEntity instanceof ClayCrucibleBlockEntity clayCrucibleBlockEntity){
+        if (blockEntity instanceof ClayCrucibleBlockEntity clayCrucibleBlockEntity) {
             FluidTank fluidTank = clayCrucibleBlockEntity.getFluidTank();
             FluidStack fluidStack = fluidTank.getFluid();
 
 
-
-            if(!fluidStack.isEmpty()){
+            if (!fluidStack.isEmpty()) {
                 FluidHandlerItemStack handler = (FluidHandlerItemStack) FluidUtil.getFluidHandler(gucket).orElseThrow();
 
                 handler.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
@@ -201,14 +201,14 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
         return gucket;
     }
 
-    private static void serverTick(Level level, BlockPos pos, BlockState state, ClayCrucibleBlockEntity clayCrucibleBlockEntity){
+    private static void serverTick(Level level, BlockPos pos, BlockState state, ClayCrucibleBlockEntity clayCrucibleBlockEntity) {
 
         ClayCrucibleBlockEntity.serverTick(level, pos, state, clayCrucibleBlockEntity);
 
-        if(state.getValue(SEALED)) return;
+        if (state.getValue(SEALED)) return;
         if (level.getGameTime() % 5 != 0) return;
 
-        if(clayCrucibleBlockEntity.isLit() && level instanceof ServerLevel serverLevel){
+        if (clayCrucibleBlockEntity.isLit() && level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(
                     ParticleTypes.FLAME,
                     pos.getX() + 0.5,
@@ -233,13 +233,13 @@ public class ClayCrucibleBlock extends ItemHandlerBlock implements CapabilityPro
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.CLAY_CRUCIBLE.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
 
         event.registerBlockEntity(
                 Capabilities.FluidHandler.BLOCK,
                 MILFBlockEntities.CLAY_CRUCIBLE.get(),
-                ( blockEntity,  direction) -> blockEntity.getFluidTank()
+                (blockEntity, direction) -> blockEntity.getFluidTank()
         );
     }
 }

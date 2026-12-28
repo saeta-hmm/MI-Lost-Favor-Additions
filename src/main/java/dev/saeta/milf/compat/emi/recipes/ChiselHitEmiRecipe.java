@@ -71,7 +71,7 @@ public class ChiselHitEmiRecipe implements EmiRecipe {
     public List<EmiStack> getOutputs() {
         List<EmiStack> outputs = new ArrayList<>();
         outputs.add(EmiStack.of(output));
-        if(!outputBlock.isEmpty()) outputs.add(EmiStack.of(outputBlock));
+        if (!outputBlock.isEmpty()) outputs.add(EmiStack.of(outputBlock));
         return outputs;
     }
 
@@ -90,16 +90,16 @@ public class ChiselHitEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.CHISEL_HIT, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 1,1, EmiSlot.STONE).drawBack(false).catalyst(true));
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(1), 8,8, EmiSlot.STONE).drawBack(false).catalyst(true));
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 1, 1, EmiSlot.STONE).drawBack(false).catalyst(true));
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(1), 8, 8, EmiSlot.STONE).drawBack(false).catalyst(true));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 28,28, EmiSlot.STONE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 28, 28, EmiSlot.STONE));
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 52,4, EmiSlot.STONE).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 52, 4, EmiSlot.STONE).recipeContext(this));
 
-        if(!outputBlock.isEmpty()){
+        if (!outputBlock.isEmpty()) {
             widgets.add(new MILFEmiTextureWidget(EmiTexture.CHISEL_HIT_BLOCK, 0, 0));
-            widgets.add(new MILFEmiSlotWidget(getOutputs().get(1), 52,28, EmiSlot.STONE).recipeContext(this));
+            widgets.add(new MILFEmiSlotWidget(getOutputs().get(1), 52, 28, EmiSlot.STONE).recipeContext(this));
 
         }
 

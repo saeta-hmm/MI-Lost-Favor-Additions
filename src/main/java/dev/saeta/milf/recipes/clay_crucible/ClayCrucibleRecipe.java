@@ -22,7 +22,7 @@ public record ClayCrucibleRecipe(
         SizedIngredient input2,
         FluidStack output,
         int time
-) implements Recipe<ClayCrucibleRecipeInput> , CrucibleRecipe {
+) implements Recipe<ClayCrucibleRecipeInput>, CrucibleRecipe {
 
     @Override
     public boolean matches(ClayCrucibleRecipeInput recipeInput, Level level) {

@@ -35,9 +35,7 @@ public class NoseaminationItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
 
 
-
-
-        if(level instanceof ServerLevel serverLevel && livingEntity instanceof Player player) {
+        if (level instanceof ServerLevel serverLevel && livingEntity instanceof Player player) {
 
             HashMap<String, Deposit> stageToDepositMap = Deposit.getStageToDepositMap(serverLevel.registryAccess());
             Set<String> stages = MiscStorage.ALL_STAGES;
@@ -45,14 +43,14 @@ public class NoseaminationItem extends Item {
             ArrayList<Deposit> depositsToScan = new ArrayList<>();
 
             stages.forEach(stage -> {
-                if(AStagesUtils.hasStage(AHolder.player(player), stage) && stageToDepositMap.containsKey(stage) ) {
+                if (AStagesUtils.hasStage(AHolder.player(player), stage) && stageToDepositMap.containsKey(stage)) {
                     depositsToScan.add(stageToDepositMap.get(stage));
                 }
             });
 
             var deposits = DepositUtil.getAllDepositsInRange(depositsToScan.toArray(new Deposit[0]), livingEntity.getOnPos(), serverLevel, 333);
 
-            if(livingEntity instanceof ServerPlayer serverPlayer){
+            if (livingEntity instanceof ServerPlayer serverPlayer) {
                 PacketDistributor.sendToPlayer(serverPlayer, new DepositsScanPayload(deposits));
 
             }

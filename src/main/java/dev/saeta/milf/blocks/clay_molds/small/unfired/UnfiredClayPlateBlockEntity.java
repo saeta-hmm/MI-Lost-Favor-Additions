@@ -1,11 +1,11 @@
 package dev.saeta.milf.blocks.clay_molds.small.unfired;
 
+import dev.saeta.handbaglib.util.RecipeUtil;
 import dev.saeta.milf.blocks.AbstractBEItemHandler;
 import dev.saeta.milf.blocks.clay_molds.AbstractClayMoldBlockEntity;
 import dev.saeta.milf.recipes.DoubleRecipeInput;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFRecipeTypes;
-import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -47,11 +47,11 @@ public class UnfiredClayPlateBlockEntity extends AbstractClayMoldBlockEntity {
             var recipeInput = new DoubleRecipeInput(stack, new ItemStack(getBlockState().getBlock()));
 
             var recipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.IMPRESSION_MOLDING, new DoubleRecipeInput(stack, new ItemStack(getBlockState().getBlock())));
-            if(recipe.isPresent()){
+            if (recipe.isPresent()) {
 
                 ItemStack outputStack = recipe.get().value().assemble(recipeInput, level.registryAccess());
 
-                if(!(outputStack.getItem() instanceof BlockItem blockItem)) return;
+                if (!(outputStack.getItem() instanceof BlockItem blockItem)) return;
 
                 level.setBlock(worldPosition, blockItem.getBlock().defaultBlockState(), Block.UPDATE_NONE);
             }

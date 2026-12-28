@@ -12,11 +12,11 @@ public class ClayMoldBlockEntity extends AbstractCastableMoldBlockEntity {
         super(MILFBlockEntities.CLAY_MOLD.get(), pos, blockState);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, ClayMoldBlockEntity clayMoldBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, ClayMoldBlockEntity clayMoldBlockEntity) {
         clayMoldBlockEntity.serverTick();
     }
 
-    public static void clientTick(Level level, BlockPos pos, BlockState state, ClayMoldBlockEntity clayMoldBlockEntity){
+    public static void clientTick(Level level, BlockPos pos, BlockState state, ClayMoldBlockEntity clayMoldBlockEntity) {
         clayMoldBlockEntity.clientTick();
     }
 

@@ -16,6 +16,7 @@ import java.util.function.BiFunction;
 public interface SingleInputRecipe extends Recipe<SingleRecipeInput> {
 
     SizedIngredient input();
+
     ItemStack output();
 
     default boolean matches(SingleRecipeInput input, Level level) {
@@ -34,7 +35,7 @@ public interface SingleInputRecipe extends Recipe<SingleRecipeInput> {
         return output();
     }
 
-    class Serializer<T extends SingleInputRecipe> implements RecipeSerializer<T>{
+    class Serializer<T extends SingleInputRecipe> implements RecipeSerializer<T> {
 
         private final MapCodec<T> CODEC;
         private final StreamCodec<RegistryFriendlyByteBuf, T> STREAM_CODEC;

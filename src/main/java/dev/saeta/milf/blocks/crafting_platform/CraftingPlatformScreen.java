@@ -1,9 +1,9 @@
 package dev.saeta.milf.blocks.crafting_platform;
 
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.client.blocks.crafting_platform.CraftingPlatform;
 import dev.saeta.milf.networking.payloads.SetCraftingPlatformItemPayload;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Vec3i;
@@ -32,7 +32,7 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
     @Override
     protected void init() {
         super.init();
-        leftPos = (width - 182) /2;
+        leftPos = (width - 182) / 2;
         topPos = (height - 46);
 
         imageWidth = 182;
@@ -42,7 +42,7 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
     @Override
     protected void renderBg(GuiGraphics guiGraphics, float partialTick, int mouseX, int mouseY) {
 
-        int x = (width - 182) /2;
+        int x = (width - 182) / 2;
         int y = (height - 46);
 
         guiGraphics.blit(TEXTURE, x, y, 0, 0, imageWidth, imageHeight);
@@ -62,37 +62,36 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
 
     @Override
     public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-        if(isLeftEMISideVisible) {
-            guiGraphics.fill(0,0 , (int) (width*0.3), height, 0xC0101010);
-            RenderUtil.fillHorizontalUIGradient(guiGraphics, (int) (width*0.3), 0 , (int) (width*0.35), height, 0xC0101010, 0x00000000, true);
+        if (isLeftEMISideVisible) {
+            guiGraphics.fill(0, 0, (int) (width * 0.3), height, 0xC0101010);
+            RenderUtil.fillHorizontalUIGradient(guiGraphics, (int) (width * 0.3), 0, (int) (width * 0.35), height, 0xC0101010, 0x00000000, true);
         }
 
-        if(isRightEMISideVisible) {
-            guiGraphics.fill((int) (width*0.70),0 ,  width, height, 0xC0101010);
-            RenderUtil.fillHorizontalUIGradient(guiGraphics, (int) (width*0.65), 0 , (int) (width*0.70), height, 0xC0101010, 0x00000000, false);
+        if (isRightEMISideVisible) {
+            guiGraphics.fill((int) (width * 0.70), 0, width, height, 0xC0101010);
+            RenderUtil.fillHorizontalUIGradient(guiGraphics, (int) (width * 0.65), 0, (int) (width * 0.70), height, 0xC0101010, 0x00000000, false);
         }
     }
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         renderBg(guiGraphics, partialTick, mouseX, mouseY);
-        if(mouseY<height - 46) {
+        if (mouseY < height - 46) {
             currentlyCarried = menu.getCarried();
-            if(!currentlyCarried.isEmpty()){
+            if (!currentlyCarried.isEmpty()) {
                 menu.setCarried(ItemStack.EMPTY);
-                try{
+                try {
                     isCarrying = true;
                     super.render(guiGraphics, mouseX, mouseY, partialTick);
                 } finally {
                     isCarrying = false;
                     menu.setCarried(currentlyCarried);
-                    currentlyCarried =  ItemStack.EMPTY;
+                    currentlyCarried = ItemStack.EMPTY;
                 }
                 return;
 
             }
         }
-
 
 
         super.render(guiGraphics, mouseX, mouseY, partialTick);
@@ -101,20 +100,21 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
 
-        if(button == 1) return super.mouseClicked(mouseX, mouseY, button);
+        if (button == 1) return super.mouseClicked(mouseX, mouseY, button);
 
-        BlockHitResult blockHitResult  = CraftingPlatform.getCurrentHitResult();
-        if(blockHitResult == null || blockHitResult.getType() != net.minecraft.world.phys.BlockHitResult.Type.BLOCK) {
+        BlockHitResult blockHitResult = CraftingPlatform.getCurrentHitResult();
+        if (blockHitResult == null || blockHitResult.getType() != net.minecraft.world.phys.BlockHitResult.Type.BLOCK) {
             return super.mouseClicked(mouseX, mouseY, button);
         }
 
-        if(!(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()) instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) {
+        if (!(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()) instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) {
             return super.mouseClicked(mouseX, mouseY, button);
         }
 
-        if(!Objects.equals(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()), menu.getBlockEntity())) return super.mouseClicked(mouseX, mouseY, button);
+        if (!Objects.equals(minecraft.level.getBlockEntity(blockHitResult.getBlockPos()), menu.getBlockEntity()))
+            return super.mouseClicked(mouseX, mouseY, button);
 
-        if(CraftingPlatform.currentlySelectedGridPos != null) {
+        if (CraftingPlatform.currentlySelectedGridPos != null) {
             PacketDistributor.sendToServer(new SetCraftingPlatformItemPayload(blockHitResult.getBlockPos(), craftingPlatformBlockEntity.gentIndexFromGridPos(CraftingPlatform.currentlySelectedGridPos), 0));
 
         } else {
@@ -135,14 +135,14 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
         return menu.getCarried();
     }
 
-    public boolean shouldShowRightEmiPanel(){
-        if(minecraft == null || !menu.getCarried().isEmpty()|| isCarrying) {
+    public boolean shouldShowRightEmiPanel() {
+        if (minecraft == null || !menu.getCarried().isEmpty() || isCarrying) {
             isRightEMISideVisible = false;
             return false;
         }
         double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow().getScreenWidth();
 
-        if (mouseX > width - width*0.35){
+        if (mouseX > width - width * 0.35) {
             isRightEMISideVisible = true;
             return true;
         }
@@ -151,13 +151,13 @@ public class CraftingPlatformScreen extends AbstractContainerScreen<CraftingPlat
 
     }
 
-    public boolean shouldShowLeftEmiPanel(){
-        if(minecraft == null || !menu.getCarried().isEmpty() || isCarrying) {
+    public boolean shouldShowLeftEmiPanel() {
+        if (minecraft == null || !menu.getCarried().isEmpty() || isCarrying) {
             isLeftEMISideVisible = false;
             return false;
         }
         double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow().getScreenWidth();
-        if(mouseX < width*0.35){
+        if (mouseX < width * 0.35) {
             isLeftEMISideVisible = true;
             return true;
         }

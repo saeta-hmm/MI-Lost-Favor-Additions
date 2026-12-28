@@ -32,11 +32,11 @@ public record ThrowPayload() implements CustomPacketPayload {
 
             ItemStack itemStack = player.getMainHandItem();
 
-            if(itemStack.getItem() instanceof PotsherdItem potsherdItem){
+            if (itemStack.getItem() instanceof PotsherdItem potsherdItem) {
 
                 PotsherdProjectileEntity projectile = new PotsherdProjectileEntity(player, level, itemStack.copyWithCount(1));
 
-                projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0,1.6f,0);
+                projectile.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, 1.6f, 0);
 
                 level.addFreshEntity(projectile);
 

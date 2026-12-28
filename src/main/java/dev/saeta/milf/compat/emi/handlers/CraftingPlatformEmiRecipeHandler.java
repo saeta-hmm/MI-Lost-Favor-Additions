@@ -88,7 +88,7 @@ public class CraftingPlatformEmiRecipeHandler implements EmiRecipeHandler<Crafti
 
                 if (!checkAndReduceAmount(ingredient, stackToAmountMap)) {
                     slotWidget.isMissing = true;
-                    slotWidget.render(draw, 0,0,0);
+                    slotWidget.render(draw, 0, 0, 0);
                 }
             }
         }

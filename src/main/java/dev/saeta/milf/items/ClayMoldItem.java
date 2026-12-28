@@ -20,6 +20,7 @@ import java.util.Optional;
 public class ClayMoldItem extends Item implements CapabilityProvider {
 
     private final int capacity;
+
     public ClayMoldItem(Properties properties, int capacity) {
         super(properties);
         this.capacity = capacity;

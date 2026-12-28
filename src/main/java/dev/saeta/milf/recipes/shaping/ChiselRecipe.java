@@ -53,7 +53,7 @@ public record ChiselRecipe(
         return MILFRecipeTypes.CHISEL;
     }
 
-    public static class Serializer implements RecipeSerializer<ChiselRecipe>{
+    public static class Serializer implements RecipeSerializer<ChiselRecipe> {
 
 
         private final static MapCodec<ChiselRecipe> CODEC = RecordCodecBuilder.mapCodec(chiselRecipeInstance -> chiselRecipeInstance.group(
@@ -61,7 +61,7 @@ public record ChiselRecipe(
                 ItemStack.CODEC.fieldOf("output").forGetter(ChiselRecipe::output),
                 Codec.INT.fieldOf("top_hits").forGetter(ChiselRecipe::topHits),
                 Codec.INT.fieldOf("side_hits").forGetter(ChiselRecipe::sideHits)
-                ).apply(chiselRecipeInstance, ChiselRecipe::new));
+        ).apply(chiselRecipeInstance, ChiselRecipe::new));
 
         private final static StreamCodec<RegistryFriendlyByteBuf, ChiselRecipe> STREAM_CODEC = StreamCodec.of(
                 (buf, recipe) -> {

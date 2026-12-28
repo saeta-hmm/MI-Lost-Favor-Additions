@@ -27,13 +27,13 @@ public record KilnSmeltingRecipe(
         boolean requiresBellows
 ) implements Recipe<SingleRecipeInput> {
 
-    public static List<KilnSmeltingRecipe> getAllRecipes(RecipeManager recipeManager, HolderLookup.Provider registries){
+    public static List<KilnSmeltingRecipe> getAllRecipes(RecipeManager recipeManager, HolderLookup.Provider registries) {
         List<KilnSmeltingRecipe> recipes = new ArrayList<>(recipeManager.getAllRecipesFor(MILFRecipeTypes.KILN_SMELTING).stream().map(holder -> holder.value()).toList());
         recipes.addAll(getFurnaceRecipes(recipeManager, registries));
         return recipes;
     }
 
-    public static List<KilnSmeltingRecipe> getFurnaceRecipes(RecipeManager recipeManager, HolderLookup.Provider registries){
+    public static List<KilnSmeltingRecipe> getFurnaceRecipes(RecipeManager recipeManager, HolderLookup.Provider registries) {
         List<KilnSmeltingRecipe> recipes = new ArrayList<>();
 
         outer:
@@ -107,8 +107,8 @@ public record KilnSmeltingRecipe(
         return MILFRecipeTypes.KILN_SMELTING;
     }
 
-    public static class Serializer implements RecipeSerializer<KilnSmeltingRecipe>{
-        
+    public static class Serializer implements RecipeSerializer<KilnSmeltingRecipe> {
+
         private final static MapCodec<KilnSmeltingRecipe> CODEC = RecordCodecBuilder.mapCodec(KilnSmeltingRecipeInstance -> KilnSmeltingRecipeInstance.group(
                 SizedIngredient.FLAT_CODEC.fieldOf("input").forGetter(KilnSmeltingRecipe::input),
                 ItemStack.CODEC.fieldOf("output").forGetter(KilnSmeltingRecipe::output),
@@ -138,7 +138,6 @@ public record KilnSmeltingRecipe(
             return STREAM_CODEC;
         }
     }
-
 
 
 }

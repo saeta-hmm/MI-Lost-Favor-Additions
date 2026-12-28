@@ -43,7 +43,7 @@ public class CraftingPlatformBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if(level.getBlockEntity(pos) instanceof CraftingPlatformBlockEntity blockEntity) {
+        if (level.getBlockEntity(pos) instanceof CraftingPlatformBlockEntity blockEntity) {
             return cachedShapes.computeIfAbsent(blockEntity.getSlotsMask(), mask -> computeShape(mask, false));
         }
         return SHAPE;
@@ -98,15 +98,15 @@ public class CraftingPlatformBlock extends BaseEntityBlock {
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CraftingPlatformBlockEntity(pos, state);
     }
+
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
 
 
-
         var blockEntity = level.getBlockEntity(pos);
-        if(blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity) {
+        if (blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity) {
 
-            if(!craftingPlatformBlockEntity.getCurrentOutput().isEmpty()){
+            if (!craftingPlatformBlockEntity.getCurrentOutput().isEmpty()) {
 
                 if (!level.isClientSide()) {
                     craftingPlatformBlockEntity.extractOutput();
@@ -118,11 +118,11 @@ public class CraftingPlatformBlock extends BaseEntityBlock {
 
             var recipeHolder = craftingPlatformBlockEntity.getCurrentRecipe();
 
-            if(recipeHolder.isPresent()) {
+            if (recipeHolder.isPresent()) {
 
                 var recipe = recipeHolder.get().value();
 
-                if(recipe.tool().test(stack)) {
+                if (recipe.tool().test(stack)) {
 
                     craftingPlatformBlockEntity.onToolHit();
 
@@ -138,7 +138,6 @@ public class CraftingPlatformBlock extends BaseEntityBlock {
         }
 
 
-
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
@@ -146,11 +145,11 @@ public class CraftingPlatformBlock extends BaseEntityBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
 
-        if(!state.is(newState.getBlock())) {
+        if (!state.is(newState.getBlock())) {
 
             if (level.getBlockEntity(pos) instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity) {
                 Containers.dropContents(level, pos, craftingPlatformBlockEntity);
-                if(!craftingPlatformBlockEntity.getCurrentOutput().isEmpty()){
+                if (!craftingPlatformBlockEntity.getCurrentOutput().isEmpty()) {
                     craftingPlatformBlockEntity.extractOutput();
                 }
             }

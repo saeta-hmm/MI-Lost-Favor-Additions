@@ -22,14 +22,14 @@ public class ClunkyDrill {
     private static int delayTicks;
 
     @SubscribeEvent
-    public static void onMouseScroll(InputEvent.MouseScrollingEvent event){
+    public static void onMouseScroll(InputEvent.MouseScrollingEvent event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
-        if(minecraft.player != null
+        if (minecraft.player != null
                 && player.isShiftKeyDown()
-                && player.getMainHandItem().is(MILFItems.CLUNKY_DRILL )
-        ){
-            if(delayTicks==0){
+                && player.getMainHandItem().is(MILFItems.CLUNKY_DRILL)
+        ) {
+            if (delayTicks == 0) {
                 PacketDistributor.sendToServer(new ClunkyDrillModePayload());
                 NotificationManager.push(new Notification(Component.translatable("milf.clunky_drill.mode"), 40));
                 player.playSound(MILFSounds.TICK, 1, 1);
@@ -41,8 +41,8 @@ public class ClunkyDrill {
     }
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event){
-        if(delayTicks > 0){
+    public static void onClientTick(ClientTickEvent.Pre event) {
+        if (delayTicks > 0) {
             delayTicks--;
         }
     }

@@ -25,9 +25,7 @@ public enum EmiTexture {
     CRAFTING_PLATFORM_OVERLAY(64, 80, MILostFavor.locate("textures/gui/crafting_platform_emi_overlay.png")),
     CRAFTING_PLATFORM_GRID(72, 64, MILostFavor.locate("textures/gui/crafting_platform_emi_grid.png")),
     CHOPPING_BLOCK(64, 80, MILostFavor.locate("textures/gui/chopping_block_emi.png")),
-    TANNING_RACK(144, 64, MILostFavor.locate("textures/gui/tanning_rack_emi.png"))
-
-    ;
+    TANNING_RACK(144, 64, MILostFavor.locate("textures/gui/tanning_rack_emi.png"));
 
     public final int width;
     public final int height;
@@ -39,11 +37,11 @@ public enum EmiTexture {
     public final int textureHeight;
     public final ResourceLocation resourceLocation;
 
-    EmiTexture(int width, int height, ResourceLocation resourceLocation){
+    EmiTexture(int width, int height, ResourceLocation resourceLocation) {
         this(width, height, 0, 0, width, height, width, height, resourceLocation);
     }
 
-    EmiTexture(int width, int height, int u, int v, int regionWidth, int regionHeight, int textureWidth, int textureHeight, ResourceLocation resourceLocation){
+    EmiTexture(int width, int height, int u, int v, int regionWidth, int regionHeight, int textureWidth, int textureHeight, ResourceLocation resourceLocation) {
         this.width = width;
         this.height = height;
         this.u = u;

@@ -10,7 +10,7 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 @EventBusSubscriber(modid = MILostFavor.MOD_ID)
 public class MILFCapabilities {
     @SubscribeEvent
-    public static void registerItemCapabilities(RegisterCapabilitiesEvent event){
+    public static void registerItemCapabilities(RegisterCapabilitiesEvent event) {
 
         ((CapabilityProvider) MILFBlocks.CLAY_CRUCIBLE.get().asItem()).registerCapabilities(event);
 

@@ -22,13 +22,13 @@ import net.minecraft.world.phys.HitResult;
 
 public interface FireStartingItem {
 
-    static boolean tryIgnite(ServerLevel level, BlockPos blockPos){
+    static boolean tryIgnite(ServerLevel level, BlockPos blockPos) {
 
         BlockEntity blockEntity = level.getBlockEntity(blockPos);
 
-        if(blockEntity instanceof FlammableBlockEntity flammableBlockEntity){
+        if (blockEntity instanceof FlammableBlockEntity flammableBlockEntity) {
 
-            if(!flammableBlockEntity.canBeIgnited()) return false;
+            if (!flammableBlockEntity.canBeIgnited()) return false;
 
             flammableBlockEntity.ignite();
 
@@ -38,17 +38,17 @@ public interface FireStartingItem {
         return false;
     }
 
-    static BlockPos getBlockPos(BlockHitResult hitResult){
+    static BlockPos getBlockPos(BlockHitResult hitResult) {
 
 
-        if(hitResult.getType() == HitResult.Type.BLOCK){
+        if (hitResult.getType() == HitResult.Type.BLOCK) {
             return hitResult.getBlockPos();
         }
 
         return null;
     }
 
-    static BlockHitResult getHitResult(ServerLevel level, Player player){
+    static BlockHitResult getHitResult(ServerLevel level, Player player) {
         double reachDistance = player.blockInteractionRange();
 
         return level.clip(new ClipContext(
@@ -61,7 +61,7 @@ public interface FireStartingItem {
     }
 
     //totally not FlintAndSteelItem.useOn() (‾◡◝)
-    static ItemStack trySetOnFire(ItemStack stack, BlockHitResult hitResult, Player player, ServerLevel level){
+    static ItemStack trySetOnFire(ItemStack stack, BlockHitResult hitResult, Player player, ServerLevel level) {
         UseOnContext context = new UseOnContext(player, InteractionHand.MAIN_HAND, hitResult);
 
         BlockPos blockpos = context.getClickedPos();
@@ -76,7 +76,7 @@ public interface FireStartingItem {
                 level.gameEvent(player, GameEvent.BLOCK_PLACE, blockpos);
                 ItemStack itemstack = context.getItemInHand();
                 if (player instanceof ServerPlayer) {
-                    CriteriaTriggers.PLACED_BLOCK.trigger((ServerPlayer)player, blockpos1, itemstack);
+                    CriteriaTriggers.PLACED_BLOCK.trigger((ServerPlayer) player, blockpos1, itemstack);
                     itemstack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(context.getHand()));
                 }
 

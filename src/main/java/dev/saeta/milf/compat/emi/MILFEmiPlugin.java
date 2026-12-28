@@ -12,7 +12,6 @@ import dev.saeta.milf.compat.emi.handlers.CraftingPlatformEmiRecipeHandler;
 import dev.saeta.milf.compat.emi.items.StoneNoseEmiItem;
 import dev.saeta.milf.compat.emi.recipes.*;
 import dev.saeta.milf.recipes.anvil.AnvilTier;
-import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import dev.saeta.milf.registries.*;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -33,7 +32,7 @@ public class MILFEmiPlugin implements EmiPlugin {
         registerRecipeHandlers(registry);
     }
 
-    private void registerCategories(EmiRegistry registry){
+    private void registerCategories(EmiRegistry registry) {
 
         registry.addCategory(MILFEmiRecipeCategories.PIT_FIRING);
         registry.addCategory(MILFEmiRecipeCategories.FIRE_PIT_COOKING);
@@ -61,7 +60,6 @@ public class MILFEmiPlugin implements EmiPlugin {
 
 
         registry.addCategory(MILFEmiRecipeCategories.MI_UPGRADER);
-
 
 
         registry.addWorkstation(MILFEmiRecipeCategories.CLAY_CRUCIBLE, EmiStack.of(MILFBlocks.CLAY_CRUCIBLE));
@@ -102,7 +100,7 @@ public class MILFEmiPlugin implements EmiPlugin {
 
     }
 
-    private void registerRecipes(EmiRegistry registry){
+    private void registerRecipes(EmiRegistry registry) {
         addAll(registry, MILFRecipeTypes.CLAY_CRUCIBLE, ClayCrucibleEmiRecipe::new);
         addAll(registry, MILFRecipeTypes.CLAY_CRUCIBLE_KILN, ClayCrucibleKilnEmiRecipe::new);
 
@@ -139,22 +137,22 @@ public class MILFEmiPlugin implements EmiPlugin {
 
     }
 
-    private void registerDataDrivenItems(EmiRegistry registry){
+    private void registerDataDrivenItems(EmiRegistry registry) {
         StoneNoseEmiItem.register(registry);
     }
 
-    private void registerRecipeHandlers(EmiRegistry registry){
+    private void registerRecipeHandlers(EmiRegistry registry) {
         registry.addRecipeHandler(MILFMenuTypes.CRAFTING_PLATFORM, new CraftingPlatformEmiRecipeHandler());
     }
 
-    private void registerExclusionAreas(EmiRegistry registry){
+    private void registerExclusionAreas(EmiRegistry registry) {
         registry.addExclusionArea(CraftingPlatformScreen.class, ((screen, consumer) -> {
 
-            if(!screen.shouldShowRightEmiPanel()){
-                consumer.accept(new Bounds((int) (screen.width - screen.width*0.3), 0, screen.width, screen.height));
+            if (!screen.shouldShowRightEmiPanel()) {
+                consumer.accept(new Bounds((int) (screen.width - screen.width * 0.3), 0, screen.width, screen.height));
             }
-            if(!screen.shouldShowLeftEmiPanel()){
-                consumer.accept(new Bounds(0, 0, (int) (screen.width*0.3), screen.height));
+            if (!screen.shouldShowLeftEmiPanel()) {
+                consumer.accept(new Bounds(0, 0, (int) (screen.width * 0.3), screen.height));
             }
 
         }));
@@ -171,7 +169,7 @@ public class MILFEmiPlugin implements EmiPlugin {
             EmiRegistry registry, RecipeType<T> type, Function<RecipeHolder<T>, EmiRecipe> constructor,
             Predicate<RecipeHolder<T>> predicate) {
         for (RecipeHolder<T> entry : registry.getRecipeManager().getAllRecipesFor(type)) {
-            if(predicate.test(entry)) registry.addRecipe(constructor.apply(entry));
+            if (predicate.test(entry)) registry.addRecipe(constructor.apply(entry));
 
         }
     }

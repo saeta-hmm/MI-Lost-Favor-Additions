@@ -69,9 +69,9 @@ public class WaterskinItem extends Item implements CapabilityProvider {
         }
 
         WaterskinFluidHandler handler = (WaterskinFluidHandler) FluidUtil.getFluidHandler(stack).orElse(null);
-        if(handler == null) return InteractionResultHolder.fail(stack);
+        if (handler == null) return InteractionResultHolder.fail(stack);
 
-        if(level.getFluidState(pos).is(Tags.Fluids.WATER) && handler.getFluid().getAmount() != handler.getTankCapacity(0)){
+        if (level.getFluidState(pos).is(Tags.Fluids.WATER) && handler.getFluid().getAmount() != handler.getTankCapacity(0)) {
             FluidStack water = new FluidStack(Fluids.WATER, 500);
             handler.fill(water, IFluidHandler.FluidAction.EXECUTE);
 
@@ -80,13 +80,13 @@ public class WaterskinItem extends Item implements CapabilityProvider {
             return InteractionResultHolder.sidedSuccess(handler.getContainer(), level.isClientSide);
         }
 
-        if(!level.isClientSide){
+        if (!level.isClientSide) {
             FluidActionResult pickupResult = FluidUtil.tryPickUpFluid(stack, player, level, pos, direction);
             if (pickupResult.isSuccess()) {
                 ItemStack filledStack = pickupResult.getResult();
                 return InteractionResultHolder.sidedSuccess(filledStack, level.isClientSide());
             }
-        } else if(!level.getFluidState(pos).isEmpty()){
+        } else if (!level.getFluidState(pos).isEmpty()) {
             return InteractionResultHolder.sidedSuccess(stack, true);
         }
 
@@ -103,7 +103,7 @@ public class WaterskinItem extends Item implements CapabilityProvider {
         );
     }
 
-    public static class WaterskinFluidHandler extends FluidHandlerItemStack{
+    public static class WaterskinFluidHandler extends FluidHandlerItemStack {
 
         public WaterskinFluidHandler(Supplier<DataComponentType<SimpleFluidContent>> componentType, ItemStack container, int capacity) {
             super(componentType, container, capacity);

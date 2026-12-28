@@ -76,7 +76,7 @@ public class TanningRackEmiRecipe implements EmiRecipe {
 
     @Override
     public int getDisplayHeight() {
-        return 64 ;
+        return 64;
     }
 
     @Override
@@ -84,11 +84,11 @@ public class TanningRackEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.TANNING_RACK, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23,24));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23, 24));
 
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 63,11));
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 63, 11));
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 103,24).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 103, 24).recipeContext(this));
 
     }
 }

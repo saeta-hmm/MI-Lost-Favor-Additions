@@ -33,7 +33,7 @@ public class MILFFluids {
             DUMMY_FLUID_TYPE, DUMMY_FLUID, DUMMY_FLUID_FLOWING
     );
 
-    public static void register(IEventBus eventBus){
+    public static void register(IEventBus eventBus) {
         FLUID_TYPES.register(eventBus);
         FLUIDS.register(eventBus);
     }
@@ -44,7 +44,7 @@ public class MILFFluids {
         ItemBlockRenderTypes.setRenderLayer(DUMMY_FLUID.get(), RenderType.translucent());
     }
 
-    public static void setupFluid(RegisterClientExtensionsEvent event, FluidType fluidType, String name){
+    public static void setupFluid(RegisterClientExtensionsEvent event, FluidType fluidType, String name) {
 
         ResourceLocation still = MILostFavor.locate("block/fluid/" + name + "_still");
         ResourceLocation flowing = MILostFavor.locate("block/fluid/" + name + "_flow");

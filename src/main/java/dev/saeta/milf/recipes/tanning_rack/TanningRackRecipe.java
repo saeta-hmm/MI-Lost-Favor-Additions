@@ -25,8 +25,8 @@ public record TanningRackRecipe(
         return MILFRecipeTypes.TANNING_RACK;
     }
 
-    public static class Serializer extends SingleInputToolRecipe.Serializer<TanningRackRecipe>{
-        public Serializer(){
+    public static class Serializer extends SingleInputToolRecipe.Serializer<TanningRackRecipe> {
+        public Serializer() {
             super(TanningRackRecipe::new);
         }
     }

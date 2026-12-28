@@ -63,7 +63,6 @@ public class MILFItems {
     public static final DeferredItem<WaterskinItem> WATERSKIN = ITEMS.register("waterskin", () -> new WaterskinItem(new Item.Properties().stacksTo(1)));
 
 
-
     public static final DeferredItem<Item> FIRESTARTER = ITEMS.register("firestarter", () -> new FirestarterItem(new Item.Properties().stacksTo(1).durability(8)));
     public static final DeferredItem<Item> FIRE_STRIKER = ITEMS.register("fire_striker", () -> new FireStrikerItem(new Item.Properties().stacksTo(1).durability(32)));
 
@@ -75,8 +74,8 @@ public class MILFItems {
     public static final DeferredItem<Item> BRONZE_KNIFE = ITEMS.register("bronze_knife", () -> new MilfKnifeItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -0.5f));
 
 
-    public static final DeferredItem<Item> STONE_NOSE = ITEMS.register("stone_nose", () -> new StoneNoseItem(new Item.Properties().stacksTo(7+1)));
-    public static final DeferredItem<Item> NOSEAMINATION = ITEMS.register("noseamination", () -> new NoseaminationItem(new Item.Properties().stacksTo(7+1)));
+    public static final DeferredItem<Item> STONE_NOSE = ITEMS.register("stone_nose", () -> new StoneNoseItem(new Item.Properties().stacksTo(7 + 1)));
+    public static final DeferredItem<Item> NOSEAMINATION = ITEMS.register("noseamination", () -> new NoseaminationItem(new Item.Properties().stacksTo(7 + 1)));
 
     public static final DeferredItem<Item> CLUNKY_DRILL = ITEMS.register("clunky_drill", () -> new ClunkyDrillItem(new Item.Properties().stacksTo(1).component(MILFDataComponents.IS_HORIZONTAL, true)));
     public static final DeferredItem<Item> BIG_BULKY_DRILL = ITEMS.register("big_bulky_drill", () -> new BigBulkyDrillItem(new Item.Properties().stacksTo(1)));
@@ -92,7 +91,7 @@ public class MILFItems {
 
     public static final DeferredItem<Item> ZIPPED_ZIPLINE = ITEMS.register("zipped_zipline", () -> new Item(new Item.Properties().stacksTo(19)));
 
-    public static void register(IEventBus eventBus){
+    public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }
 

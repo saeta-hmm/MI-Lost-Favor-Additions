@@ -3,11 +3,10 @@ package dev.saeta.milf.client.items.grappling_gun;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import dev.saeta.milf.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.networking.payloads.GrapplingGunUsePayload;
-import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
@@ -27,13 +26,10 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import org.checkerframework.checker.units.qual.C;
 
 import static dev.saeta.milf.items.GrapplingGunItem.getNearbyFencePos;
 
@@ -58,7 +54,7 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public void onUse() {
-        if(lastNearbyPos != null && lasDestinationPos != null) {
+        if (lastNearbyPos != null && lasDestinationPos != null) {
             useTicks = maxUseTicks;
 
             PacketDistributor.sendToServer(new GrapplingGunUsePayload(lastNearbyPos, lasDestinationPos));
@@ -77,7 +73,7 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public boolean onLeftClick(boolean isPress) {
-        if(!isPress){
+        if (!isPress) {
             lastNearbyPos = null;
             lasDestinationPos = null;
         }
@@ -86,8 +82,8 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public void onRenderLevelStage(RenderLevelStageEvent event) {
-        if(event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
-        if(Minecraft.getInstance().player != null &&
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) return;
+        if (Minecraft.getInstance().player != null &&
                 !Minecraft.getInstance().player.getCooldowns().isOnCooldown(MILFItems.GRAPPLING_GUN.asItem()) &&
                 isPrimed &&
                 prepareAnimationProgress >= 0.95 &&
@@ -97,9 +93,9 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
         }
     }
 
-    private void renderZiplinePlacement(Player player, PoseStack pose, Camera camera){
+    private void renderZiplinePlacement(Player player, PoseStack pose, Camera camera) {
         var ziplinePlacementPos = getLookingAtBlockPos(player, 28);
-        if(ziplinePlacementPos == null) return;
+        if (ziplinePlacementPos == null) return;
 
         Level level = Minecraft.getInstance().level;
 
@@ -134,15 +130,15 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
         lasDestinationPos = pos1;
         lastNearbyPos = pos2;
 
-        if(lastNearbyPos == null || lasDestinationPos == null) return;
+        if (lastNearbyPos == null || lasDestinationPos == null) return;
 
         Vec3 cameraPos = camera.getPosition();
 
-        renderFence(pose, pos1, cameraPos,  bufferSource, isPos1Pole);
-        renderFence(pose, pos2, cameraPos,  bufferSource, isPos2Pole);
+        renderFence(pose, pos1, cameraPos, bufferSource, isPos1Pole);
+        renderFence(pose, pos2, cameraPos, bufferSource, isPos2Pole);
 
         renderZipline(
-                pos1.getCenter().add(0,0.3,0),
+                pos1.getCenter().add(0, 0.3, 0),
                 pos2.getCenter().add(0, 0.3, 0),
                 25,
                 pose,
@@ -154,14 +150,14 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
 
     }
 
-    private boolean checkColumnFromPos(Level level, BlockPos pos, int height){
+    private boolean checkColumnFromPos(Level level, BlockPos pos, int height) {
         for (int i = 0; i < height; i++) {
             if (!level.isEmptyBlock(pos.above(i))) return false;
         }
         return true;
     }
 
-    private BlockPos getLookingAtBlockPos(Player player, int maxDistance){
+    private BlockPos getLookingAtBlockPos(Player player, int maxDistance) {
         var eyePosition = player.getEyePosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
         var lookVector = player.getLookAngle();
 
@@ -174,12 +170,12 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
                 player
         ));
 
-        if(blockHit.getType() != HitResult.Type.MISS){
+        if (blockHit.getType() != HitResult.Type.MISS) {
             var direction = blockHit.getDirection();
             var isBottomFace = direction.step().y == -1;
             var blockPos = blockHit.getBlockPos();
 
-            if(isBottomFace){
+            if (isBottomFace) {
                 return null;
             }
 
@@ -196,13 +192,13 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
             Vec3 cameraPos,
             MultiBufferSource bufferSource,
             boolean isFullPole
-    ){
+    ) {
         pose.pushPose();
         float fenceOffset = 6 / 16f;
 
         double yOffset = fencePos.getY() - cameraPos.y;
-        if(isFullPole){
-            yOffset -=2;
+        if (isFullPole) {
+            yOffset -= 2;
         }
 
         pose.translate(fencePos.getX() - cameraPos.x, yOffset, fencePos.getZ() - cameraPos.z);
@@ -217,12 +213,12 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
         pose.popPose();
     }
 
-    private void renderZipline(Vec3 fromPos, Vec3 toPos, int segments, PoseStack pose, VertexConsumer consumer, Vec3 cameraPos, float sag){
+    private void renderZipline(Vec3 fromPos, Vec3 toPos, int segments, PoseStack pose, VertexConsumer consumer, Vec3 cameraPos, float sag) {
 
         var midPos = fromPos.add(toPos).scale(0.5);
         var controlPos = midPos.add(0, -sag, 0);
 
-        renderBezierCurve(pose,  consumer, fromPos, controlPos, toPos, cameraPos, segments, 0.953f, 0.784f, 0.969f, 1);
+        renderBezierCurve(pose, consumer, fromPos, controlPos, toPos, cameraPos, segments, 0.953f, 0.784f, 0.969f, 1);
     }
 
     private void renderBezierCurve(
@@ -237,12 +233,12 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
             float g,
             float b,
             float a
-    ){
+    ) {
         var matrix = pose.last().pose();
         Vec3 previousPoint = fromPos;
 
         for (int i = 1; i <= segments; i++) {
-            float t =  (float) i / segments;
+            float t = (float) i / segments;
             var currentPoint = getQuadraticBezierPoint(fromPos, controlPos, toPos, t);
 
             consumer.addVertex(matrix,
@@ -301,7 +297,6 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
         poseStack.mulPose(Axis.XP.rotationDegrees(-130 * easedPrepareAnimationProgress));
 
 
-
         poseStack.mulPose(Axis.XP.rotationDegrees(-21 * easedUseProgress));
         poseStack.mulPose(Axis.ZP.rotationDegrees(6 * easedUseProgress));
 
@@ -312,7 +307,7 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
 
         poseStack.pushPose();
 
-        poseStack.translate(-0, -0.1,-0.05);
+        poseStack.translate(-0, -0.1, -0.05);
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(-12 * easedPrepareAnimationProgress));
 
@@ -333,7 +328,7 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
 
         poseStack.pushPose();
 
-        poseStack.translate(-0.26, 0.1,0);
+        poseStack.translate(-0.26, 0.1, 0);
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(7 * easedPrepareAnimationProgress));
         poseStack.mulPose(Axis.YP.rotationDegrees(-22 * easedPrepareAnimationProgress));

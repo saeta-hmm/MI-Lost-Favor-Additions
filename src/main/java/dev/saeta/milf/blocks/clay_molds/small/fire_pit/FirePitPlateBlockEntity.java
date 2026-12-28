@@ -39,20 +39,25 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
         super(MILFBlockEntities.FIRE_PIT_PLATE.get(), pos, blockState);
     }
 
-    public VoxelShape getCombinedShape(){
-        VoxelShape baseShape = Block.box(0,0,0,0,0,0);
+    public VoxelShape getCombinedShape() {
+        VoxelShape baseShape = Block.box(0, 0, 0, 0, 0, 0);
 
-        if(level == null ) return baseShape;
+        if (level == null) return baseShape;
 
         for (int i = 0; i < getItemHandler().getSlots(); i++) {
             ItemStack stack = getItemHandler().getStackInSlot(i);
-            if(!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem){
-                switch (i){
-                    case NE_PLATE_SLOT -> baseShape = Shapes.or(baseShape , blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(-PLATE_OFFSET, (double) 1 / 16, -PLATE_OFFSET));
-                    case NW_PLATE_SLOT ->baseShape = Shapes.or(baseShape , blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(PLATE_OFFSET, (double) 1 / 16, -PLATE_OFFSET));
-                    case SE_PLATE_SLOT ->baseShape = Shapes.or(baseShape , blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(-PLATE_OFFSET, (double) 1 / 16, PLATE_OFFSET));
-                    case SW_PLATE_SLOT ->baseShape = Shapes.or(baseShape , blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(PLATE_OFFSET, (double) 1 / 16, PLATE_OFFSET));
-                    default -> {}
+            if (!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem) {
+                switch (i) {
+                    case NE_PLATE_SLOT ->
+                            baseShape = Shapes.or(baseShape, blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(-PLATE_OFFSET, (double) 1 / 16, -PLATE_OFFSET));
+                    case NW_PLATE_SLOT ->
+                            baseShape = Shapes.or(baseShape, blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(PLATE_OFFSET, (double) 1 / 16, -PLATE_OFFSET));
+                    case SE_PLATE_SLOT ->
+                            baseShape = Shapes.or(baseShape, blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(-PLATE_OFFSET, (double) 1 / 16, PLATE_OFFSET));
+                    case SW_PLATE_SLOT ->
+                            baseShape = Shapes.or(baseShape, blockItem.getBlock().defaultBlockState().getShape(level, worldPosition).move(PLATE_OFFSET, (double) 1 / 16, PLATE_OFFSET));
+                    default -> {
+                    }
                 }
             }
         }
@@ -60,20 +65,22 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
         return baseShape;
     }
 
-    public Component getName(){
+    public Component getName() {
         MutableComponent baseComponent = Component.literal("");
 
-        if(level == null ) return baseComponent;
+        if (level == null) return baseComponent;
 
         for (int i = 0; i < getItemHandler().getSlots(); i++) {
             ItemStack stack = getItemHandler().getStackInSlot(i);
-            if(!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem){
-                switch (i){
-                    case NE_PLATE_SLOT ->  baseComponent.append(blockItem.getBlock().getName());
+            if (!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem) {
+                switch (i) {
+                    case NE_PLATE_SLOT -> baseComponent.append(blockItem.getBlock().getName());
                     case NW_PLATE_SLOT -> baseComponent.append(", ").append(blockItem.getBlock().getName());
                     case SE_PLATE_SLOT -> baseComponent.append("...");
-                    case SW_PLATE_SLOT ->{}
-                    default -> {}
+                    case SW_PLATE_SLOT -> {
+                    }
+                    default -> {
+                    }
                 }
             }
         }
@@ -81,29 +88,29 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
         return baseComponent;
     }
 
-    public BlockState getFirstItemState(){
+    public BlockState getFirstItemState() {
 
         return getBlockItemState(0);
     }
 
-    public BlockState getBlockItemState(int slot){
+    public BlockState getBlockItemState(int slot) {
 
         ItemStack stack = itemHandler.getStackInSlot(slot);
 
-        if(!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem){
+        if (!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem) {
             return blockItem.getBlock().defaultBlockState();
         }
 
         return getBlockState();
     }
 
-    public float getCombinedHardness(Level level, BlockPos pos){
+    public float getCombinedHardness(Level level, BlockPos pos) {
 
         float hardness = 0;
 
         for (int i = 0; i < getItemHandler().getSlots(); i++) {
             ItemStack stack = getItemHandler().getStackInSlot(i);
-            if(!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem){
+            if (!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem) {
                 hardness += blockItem.getBlock().defaultBlockState().getDestroySpeed(level, pos);
             }
         }
@@ -112,12 +119,12 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
     }
 
     @Override
-    public void firePitTick(){
+    public void firePitTick() {
         for (int i = 0; i < getItemHandler().getSlots(); i++) {
             ItemStack stack = getItemHandler().getStackInSlot(i);
-            if(!stack.isEmpty() && stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0 ) != -109){
-                stack.set(MILFDataComponents.FIRING_PROGRESS, stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0 ) + 1);
-                if(stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0 ) == 200){
+            if (!stack.isEmpty() && stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0) != -109) {
+                stack.set(MILFDataComponents.FIRING_PROGRESS, stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0) + 1);
+                if (stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0) == 200) {
                     handleFiringEnd(i);
                     stack.set(MILFDataComponents.FIRING_PROGRESS, -109);
                 }
@@ -125,9 +132,9 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
         }
     }
 
-    private void handleFiringEnd(int slot){
+    private void handleFiringEnd(int slot) {
 
-        if(level == null) return;
+        if (level == null) return;
 
         ItemStack stack = itemHandler.getStackInSlot(slot);
 
@@ -167,7 +174,7 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
     @Override
     public float getCurrentProgress(int slot) {
         ItemStack stack = itemHandler.getStackInSlot(slot);
-        if(!stack.isEmpty()) return (float) stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0) / 200;
+        if (!stack.isEmpty()) return (float) stack.getOrDefault(MILFDataComponents.FIRING_PROGRESS, 0) / 200;
         return 0;
     }
 
@@ -185,26 +192,36 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if(level == null) return super.insertItem(slot, stack, simulate);
-            switch (slot){
-                case NE_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NE_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
-                case NW_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NW_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
-                case SE_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SE_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
-                case SW_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SW_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
-                default -> {}
+            if (level == null) return super.insertItem(slot, stack, simulate);
+            switch (slot) {
+                case NE_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NE_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
+                case NW_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NW_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
+                case SE_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SE_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
+                case SW_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SW_PLATE, true), FirePitPlateBlock.UPDATE_NONE);
+                default -> {
+                }
             }
             return super.insertItem(slot, stack, simulate);
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            if(level == null || simulate) return super.extractItem(slot, amount, simulate);
-            switch (slot){
-                case NE_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NE_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
-                case NW_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NW_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
-                case SE_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SE_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
-                case SW_PLATE_SLOT -> level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SW_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
-                default -> {}
+            if (level == null || simulate) return super.extractItem(slot, amount, simulate);
+            switch (slot) {
+                case NE_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NE_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
+                case NW_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.NW_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
+                case SE_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SE_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
+                case SW_PLATE_SLOT ->
+                        level.setBlock(worldPosition, getBlockState().setValue(FirePitPlateBlock.SW_PLATE, false), FirePitPlateBlock.UPDATE_NONE);
+                default -> {
+                }
             }
             return super.extractItem(slot, amount, simulate);
         }
@@ -218,7 +235,7 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
             boolean isEmpty = true;
             for (int i = 0; i < getItemHandler().getSlots(); i++) {
                 ItemStack stack = getItemHandler().getStackInSlot(i);
-                if(!stack.isEmpty()){
+                if (!stack.isEmpty()) {
                     isEmpty = false;
                     break;
                 }
@@ -226,7 +243,7 @@ public class FirePitPlateBlockEntity extends ItemHandlerBlockEntity implements F
 
             //MILostFavor.LOGGER.info(String.valueOf(isEmpty));
 
-            if(isEmpty) level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+            if (isEmpty) level.setBlock(worldPosition, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             setChanged();
         }
 

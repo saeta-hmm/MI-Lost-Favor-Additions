@@ -35,7 +35,7 @@ public record AnvilHitPayload(BlockPos pos, float accuracy, float volume) implem
 
             ServerLevel level = (ServerLevel) player.level();
 
-            if(level.getBlockEntity(payload.pos) instanceof AbstractAnvilBlockEntity anvilBlockEntity){
+            if (level.getBlockEntity(payload.pos) instanceof AbstractAnvilBlockEntity anvilBlockEntity) {
 
                 player.getMainHandItem().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                 player.inventoryMenu.broadcastChanges();

@@ -1,6 +1,5 @@
 package dev.saeta.milf.blocks.anvils;
 
-import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.WorldInteractionBlockEntity;
 import dev.saeta.milf.recipes.SingleRecipeInput;
 import dev.saeta.milf.recipes.anvil.AnvilRecipe;
@@ -40,12 +39,12 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
 
     @Override
     protected ItemStack modifyInsertStack(ItemStack toInsert) {
-        if(level == null) return super.modifyInsertStack(toInsert);
+        if (level == null) return super.modifyInsertStack(toInsert);
 
         ItemStack modified = toInsert.copy();
         int seed = level.random.nextInt(109, 109109);
 
-        modified.set(MILFDataComponents.RANDOM_SEED,seed);
+        modified.set(MILFDataComponents.RANDOM_SEED, seed);
 
         return modified;
     }
@@ -64,23 +63,23 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        if(stack.isEmpty()) return false;
+        if (stack.isEmpty()) return false;
         var holder = getValidRecipe(new SingleRecipeInput(stack.copyWithCount(64)));
         return holder.isPresent();
     }
 
     @Override
     public boolean tryInsert(ItemStack toInsert) {
-        if(item.getFirst().isEmpty() && !toInsert.isEmpty() && canPlaceItem(0, toInsert)) {
-            if(!level.isClientSide){
+        if (item.getFirst().isEmpty() && !toInsert.isEmpty() && canPlaceItem(0, toInsert)) {
+            if (!level.isClientSide) {
                 ItemStack itemToSet = modifyInsertStack(toInsert);
                 setItem(0, itemToSet);
                 onInsert(itemToSet);
             }
 
             return true;
-        } else if(item.getFirst().is(toInsert.getItem()) && canPlaceItem(0, toInsert) && item.getFirst().getCount() < getMaxStackSize()){
-            if(!level.isClientSide){
+        } else if (item.getFirst().is(toInsert.getItem()) && canPlaceItem(0, toInsert) && item.getFirst().getCount() < getMaxStackSize()) {
+            if (!level.isClientSide) {
                 item.getFirst().shrink(-1);
                 onInsert(toInsert);
                 setChanged();
@@ -120,14 +119,18 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
 
     @Override
     public boolean canOpen(Player player) {
-        if(currentRecipeId == null){return false;}
+        if (currentRecipeId == null) {
+            return false;
+        }
 
         var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
-        if(currentRecipe.isEmpty())return false;
+        if (currentRecipe.isEmpty()) return false;
 
         var recipe = currentRecipe.get().value();
 
-        if(!(recipe instanceof AnvilRecipe anvilRecipe)){ return false;}
+        if (!(recipe instanceof AnvilRecipe anvilRecipe)) {
+            return false;
+        }
 
         ItemStack tool = player.getMainHandItem();
 
@@ -142,14 +145,14 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
         return recipeProgress;
     }
 
-    public float getBaseHit(){
+    public float getBaseHit() {
         var holder = getValidRecipe(new SingleRecipeInput(getItem(0)));
         return holder.map(anvilRecipeRecipeHolder -> anvilRecipeRecipeHolder.value().baseHit()).orElse(0f);
     }
 
     public abstract void onHit(float accuracy, float progress, float volume);
 
-    private Stream<RecipeHolder<AnvilRecipe>> getAllRecipes(){
+    private Stream<RecipeHolder<AnvilRecipe>> getAllRecipes() {
         if (level == null) return Stream.empty();
 
         RecipeManager recipeManager = level.getRecipeManager();
@@ -157,26 +160,26 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
         return recipeManager.getAllRecipesFor(MILFRecipeTypes.ANVIL).stream().filter(recipePredicate);
     }
 
-    public Optional<RecipeHolder<AnvilRecipe>> getValidRecipe(SingleRecipeInput input){
+    public Optional<RecipeHolder<AnvilRecipe>> getValidRecipe(SingleRecipeInput input) {
         if (level == null) return Optional.empty();
 
         return getAllRecipes().filter(holder -> holder.value().matches(input, level)).findFirst();
     }
 
-    public float getHitProgress(float accuracy){
-        return Mth.clamp(getBaseHit() * hitMultiplier, getBaseHit() , 1f);
+    public float getHitProgress(float accuracy) {
+        return Mth.clamp(getBaseHit() * hitMultiplier, getBaseHit(), 1f);
     }
 
     public boolean canNextHitCraft(float accuracy) {
-        return recipeProgress + getHitProgress(accuracy)>=1;
+        return recipeProgress + getHitProgress(accuracy) >= 1;
     }
 
-    public void handleHit(float accuracy, float volume){
-        if(level == null) return;
+    public void handleHit(float accuracy, float volume) {
+        if (level == null) return;
 
-        if(accuracy < 0){
-            if(hitMultiplier != 1f){
-                hitMultiplier=1;
+        if (accuracy < 0) {
+            if (hitMultiplier != 1f) {
+                hitMultiplier = 1;
                 setChanged();
             }
 
@@ -185,38 +188,42 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
 
         recipeProgress = Mth.approach(recipeProgress, 1, getHitProgress(accuracy));
 
-        if(accuracy == 1) {
-            hitMultiplier= Mth.approach(hitMultiplier, maxSpeedMultiplier, 0.5f);
+        if (accuracy == 1) {
+            hitMultiplier = Mth.approach(hitMultiplier, maxSpeedMultiplier, 0.5f);
         } else {
-            hitMultiplier=1;
+            hitMultiplier = 1;
         }
 
-        if(recipeProgress == 1){
+        if (recipeProgress == 1) {
             recipeProgress = 0;
-            onHit(accuracy,recipeProgress,hitMultiplier);
+            onHit(accuracy, recipeProgress, hitMultiplier);
             craft();
 
         } else {
             regenerateSeed();
-            onHit(accuracy,recipeProgress,hitMultiplier);
+            onHit(accuracy, recipeProgress, hitMultiplier);
 
         }
         setChanged();
     }
 
-    public void craft(){
-        if(currentRecipeId == null){return;}
+    public void craft() {
+        if (currentRecipeId == null) {
+            return;
+        }
 
         var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
-        if(currentRecipe.isEmpty())return;
+        if (currentRecipe.isEmpty()) return;
 
         var recipe = currentRecipe.get().value();
 
-        if(!(recipe instanceof AnvilRecipe anvilRecipe)){ return;}
+        if (!(recipe instanceof AnvilRecipe anvilRecipe)) {
+            return;
+        }
 
         ItemStack output = anvilRecipe.output().copy();
 
-        for(int i = 0; i < output.getCount(); ++i){
+        for (int i = 0; i < output.getCount(); ++i) {
             Block.popResourceFromFace(level, worldPosition, Direction.UP, output.copyWithCount(1));
         }
 
@@ -225,16 +232,16 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
 
     }
 
-    public void regenerateSeed(){
+    public void regenerateSeed() {
 
-        if(level == null) return;
+        if (level == null) return;
 
         for (int i = getContainerSize() - 1; i >= 0; i--) {
             ItemStack stack = getItem(i);
 
-            if(!stack.isEmpty()) {
+            if (!stack.isEmpty()) {
                 Integer seed = stack.get(MILFDataComponents.RANDOM_SEED);
-                if( seed!= null){
+                if (seed != null) {
                     stack.set(MILFDataComponents.RANDOM_SEED, seed + level.random.nextInt(-26, 26));
 
                 } else {
@@ -246,12 +253,11 @@ public abstract class AbstractAnvilBlockEntity extends WorldInteractionBlockEnti
         }
 
 
-
     }
 
     @Override
     public int getMaxStackSize() {
-        if(currentRecipeId == null) return super.getMaxStackSize();
+        if (currentRecipeId == null) return super.getMaxStackSize();
         var holder = getValidRecipe(new SingleRecipeInput(getItem(0).copyWithCount(64)));
         return holder.map(anvilRecipeRecipeHolder -> anvilRecipeRecipeHolder.value().input().count()).orElseGet(super::getMaxStackSize);
     }

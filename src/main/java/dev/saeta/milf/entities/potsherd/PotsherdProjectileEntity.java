@@ -26,14 +26,13 @@ public class PotsherdProjectileEntity extends AbstractArrow {
     }
 
 
-
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
 
         return SoundEvents.SHULKER_HURT_CLOSED;
     }
 
-    public boolean isInGround(){
+    public boolean isInGround() {
         return inGround;
     }
 }

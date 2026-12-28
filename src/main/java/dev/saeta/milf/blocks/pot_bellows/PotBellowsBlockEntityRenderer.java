@@ -55,7 +55,7 @@ public class PotBellowsBlockEntityRenderer implements BlockEntityRenderer<PotBel
 
         poseStack.pushPose();
 
-        poseStack.scale(-1,-1,1.01f);
+        poseStack.scale(-1, -1, 1.01f);
         poseStack.translate(-0.5, -1.5, -0.5);
 
         this.base.render(poseStack, vertexConsumer, packedLight, packedOverlay);
@@ -66,7 +66,7 @@ public class PotBellowsBlockEntityRenderer implements BlockEntityRenderer<PotBel
 
         poseStack.pushPose();
 
-        poseStack.scale(-1, -1f + blockEntity.getLeatherOffset(partialTick),1);
+        poseStack.scale(-1, -1f + blockEntity.getLeatherOffset(partialTick), 1);
         poseStack.translate(-0.5, -1.5, -0.5);
 
         this.leather.render(poseStack, vertexConsumer, packedLight, packedOverlay);
@@ -77,7 +77,7 @@ public class PotBellowsBlockEntityRenderer implements BlockEntityRenderer<PotBel
 
     }
 
-    public static LayerDefinition  createLayer(){
+    public static LayerDefinition createLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();
         PartDefinition root = meshDefinition.getRoot();
 

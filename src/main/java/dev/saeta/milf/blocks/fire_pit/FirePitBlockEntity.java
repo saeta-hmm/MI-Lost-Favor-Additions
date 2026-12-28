@@ -55,7 +55,7 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
             if (stack.isEmpty()) return false;
             if (level == null) return false;
 
-            if(stack.is(ItemTags.LOGS) && slot!=COAL_SLOT) return true;
+            if (stack.is(ItemTags.LOGS) && slot != COAL_SLOT) return true;
 
             return false;
 
@@ -71,7 +71,7 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
 
             // A partial insert returns a non-empty remainder but still puts logs in the pit,
             // so order by what actually landed in the slot rather than by the remainder.
-            if(!simulate && slot < LOG_SLOTS_COUNT && getStackInSlot(slot).getCount() > countBefore){
+            if (!simulate && slot < LOG_SLOTS_COUNT && getStackInSlot(slot).getCount() > countBefore) {
                 logSeq[slot] = nextLogSeq++;
             }
 
@@ -87,7 +87,7 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
             if (level != null && !level.isClientSide()) {
                 BlockState state = getBlockState();
 
-                if(state.is(MILFBlockTags.FIRE_PITS) && !imDead) {
+                if (state.is(MILFBlockTags.FIRE_PITS) && !imDead) {
                     //MILostFavor.LOGGER.info("mushroom ━┳━　━┳━");
                     level.setBlock(worldPosition, state.setValue(FirePitBlock.LOGS, getLogCount()), Block.UPDATE_NONE);
                 }
@@ -103,7 +103,7 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
 
     };
 
-    private int getLogBurnTime(ItemStack stack){
+    private int getLogBurnTime(ItemStack stack) {
         return stack.getBurnTime(RecipeType.SMELTING) * 2;
     }
 
@@ -134,32 +134,32 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
 
     @Override
     public Direction getOutputDirection() {
-        if(level == null) return null;
-        BlockState stateAbove =level.getBlockState(worldPosition.above());
-        if(stateAbove.is(MILFBlocks.KILN)) return stateAbove.getValue(KilnBlock.FACING);
+        if (level == null) return null;
+        BlockState stateAbove = level.getBlockState(worldPosition.above());
+        if (stateAbove.is(MILFBlocks.KILN)) return stateAbove.getValue(KilnBlock.FACING);
         return super.getOutputDirection();
     }
 
-    public int getLogCount(){
+    public int getLogCount() {
         int count = 0;
         for (int i = 0; i < LOG_SLOTS_COUNT; i++) {
             ItemStack logStack = itemHandler.getStackInSlot(i);
-            if(!logStack.isEmpty()) count++;
+            if (!logStack.isEmpty()) count++;
         }
         return count;
     }
 
-    public int getCoalCount(){
+    public int getCoalCount() {
         return itemHandler.getStackInSlot(COAL_SLOT).getCount();
     }
 
-    private int nextLogSlot(){
+    private int nextLogSlot() {
         int bestSlot = NO_SLOT;
         int bestSeq = Integer.MAX_VALUE;
 
         for (int i = 0; i < LOG_SLOTS_COUNT; i++) {
-            if(itemHandler.getStackInSlot(i).isEmpty()) continue;
-            if(logSeq[i] < bestSeq){
+            if (itemHandler.getStackInSlot(i).isEmpty()) continue;
+            if (logSeq[i] < bestSeq) {
                 bestSeq = logSeq[i];
                 bestSlot = i;
             }
@@ -168,9 +168,9 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
         return bestSlot;
     }
 
-    private boolean startLog(){
+    private boolean startLog() {
         int slot = nextLogSlot();
-        if(slot == NO_SLOT) return false;
+        if (slot == NO_SLOT) return false;
 
         burningSlot = slot;
         burningSeq = logSeq[slot];
@@ -179,43 +179,44 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
         return true;
     }
 
-    private void finishLog(BlockState stateAbove){
+    private void finishLog(BlockState stateAbove) {
         itemHandler.setStackInSlot(burningSlot, ItemStack.EMPTY);
         burningSlot = NO_SLOT;
         burningSeq = 0;
         burnTime = 0;
 
         int coalCount = getCoalCount();
-        if (coalCount < COAL_CAPACITY){
+        if (coalCount < COAL_CAPACITY) {
             itemHandler.setStackInSlot(COAL_SLOT, new ItemStack(Items.CHARCOAL, coalCount + 1));
             setChanged();
         } else {
             setLit(false);
 
             var coalStack = new ItemStack(Items.CHARCOAL, 1);
-            if(stateAbove.is(MILFBlocks.KILN)){
-                Block.popResourceFromFace(level, worldPosition.above(),stateAbove.getValue(KilnBlock.FACING), coalStack);
+            if (stateAbove.is(MILFBlocks.KILN)) {
+                Block.popResourceFromFace(level, worldPosition.above(), stateAbove.getValue(KilnBlock.FACING), coalStack);
             } else {
-                Block.popResourceFromFace(level, worldPosition,Direction.UP,  coalStack);
+                Block.popResourceFromFace(level, worldPosition, Direction.UP, coalStack);
             }
         }
     }
 
-    public void increaseBurnTicks(int amount){
-        if(!isLit) {
+    public void increaseBurnTicks(int amount) {
+        if (!isLit) {
 
-            if(burnTime != 0){
+            if (burnTime != 0) {
                 burnTime = 0;
                 setChanged();
             }
             return;
-        };
+        }
+        ;
         burnTime += amount;
     }
 
     @Override
-    public float getCurrentProgress(){
-        if(currentLogBurnTime <= 0) return 0f;
+    public float getCurrentProgress() {
+        if (currentLogBurnTime <= 0) return 0f;
         return (float) burnTime / currentLogBurnTime;
     }
 
@@ -223,23 +224,23 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
         super(MILFBlockEntities.FIRE_PIT.get(), pos, blockState);
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, FirePitBlockEntity firePitBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, FirePitBlockEntity firePitBlockEntity) {
         firePitBlockEntity.tick();
     }
 
-    private void tick(){
-        if(level == null) return;
-        if(!isLit) return;
+    private void tick() {
+        if (level == null) return;
+        if (!isLit) return;
 
         // A burn belongs to one log: the slot alone is not enough, the log in it can be swapped.
         boolean burning = burningSlot != NO_SLOT
                 && !itemHandler.getStackInSlot(burningSlot).isEmpty()
                 && logSeq[burningSlot] == burningSeq;
 
-        if(!burning){
+        if (!burning) {
             burningSlot = NO_SLOT;
 
-            if(!startLog()){
+            if (!startLog()) {
                 burnTime = 0;
                 setLit(false);
                 return;
@@ -248,21 +249,21 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
 
         burnTime++;
         BlockState stateAbove = level.getBlockState(worldPosition.above());
-        if(burnTime > currentLogBurnTime){
+        if (burnTime > currentLogBurnTime) {
             finishLog(stateAbove);
 
-            if(!startLog()){
+            if (!startLog()) {
                 burnTime = 0;
                 setLit(false);
                 return;
             }
         }
 
-        if(burnTime % 10 == 0){
+        if (burnTime % 10 == 0) {
             setChanged();
         }
 
-        if(stateAbove.is(MILFBlockTags.FIRE_PIT_CAN_PROCESS) && level.getBlockEntity(worldPosition.above()) instanceof FirePitProcessable firePitProcessable){
+        if (stateAbove.is(MILFBlockTags.FIRE_PIT_CAN_PROCESS) && level.getBlockEntity(worldPosition.above()) instanceof FirePitProcessable firePitProcessable) {
             firePitProcessable.firePitTick();
         }
 
@@ -282,7 +283,7 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
     @Override
     public void ignite() {
         isLit = true;
-        if (level != null){
+        if (level != null) {
             level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, true), Block.UPDATE_NONE);
         }
         setChanged();
@@ -321,20 +322,20 @@ public class FirePitBlockEntity extends ItemHandlerBlockEntity implements Flamma
             isLit = tag.getBoolean("isLit");
         }
 
-        if(tag.contains("burnTime")){
+        if (tag.contains("burnTime")) {
             burnTime = tag.getInt("burnTime");
         }
 
-        if(tag.contains("currentLogBurnTime")){
+        if (tag.contains("currentLogBurnTime")) {
             currentLogBurnTime = tag.getInt("currentLogBurnTime");
         }
 
-        if(tag.contains("nextLogSeq")){
+        if (tag.contains("nextLogSeq")) {
             nextLogSeq = tag.getInt("nextLogSeq");
         }
 
         burningSlot = tag.contains("burningSlot") ? tag.getInt("burningSlot") : NO_SLOT;
-        if(burningSlot < 0 || burningSlot >= LOG_SLOTS_COUNT){
+        if (burningSlot < 0 || burningSlot >= LOG_SLOTS_COUNT) {
             burningSlot = NO_SLOT;
         }
 

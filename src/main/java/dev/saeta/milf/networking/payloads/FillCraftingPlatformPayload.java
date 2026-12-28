@@ -1,9 +1,9 @@
 package dev.saeta.milf.networking.payloads;
 
+import dev.saeta.handbaglib.util.ServerScheduler;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.crafting_platform.CraftingPlatformBlockEntity;
 import dev.saeta.milf.recipes.crafting_platform.CraftingPlatformRecipe;
-import dev.saeta.milf.util.ServerScheduler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -54,24 +54,23 @@ public record FillCraftingPlatformPayload(BlockPos pos, ResourceLocation recipeI
                             blockPos,
                             SoundEvents.CHISELED_BOOKSHELF_INSERT,
                             SoundSource.BLOCKS,
-                            0.6f + 0.1f* finalI,
-                            0.4f+0.3f* finalI
+                            0.6f + 0.1f * finalI,
+                            0.4f + 0.3f * finalI
                     );
                 };
             }
 
             ServerScheduler.scheduleTaskBundle(2, runnables);
 
-            ServerScheduler.scheduleTask(10, ()-> {
+            ServerScheduler.scheduleTask(10, () -> {
                 BlockEntity blockEntity = level.getBlockEntity(blockPos);
 
-                if(!(blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) return;
+                if (!(blockEntity instanceof CraftingPlatformBlockEntity craftingPlatformBlockEntity)) return;
 
                 var holder = level.getRecipeManager().byKey(recipeId);
                 if (holder.isEmpty() || !(holder.get().value() instanceof CraftingPlatformRecipe craftingPlatformRecipe)) {
                     return;
                 }
-
 
 
                 for (int i = 0; i < 27; i++) {

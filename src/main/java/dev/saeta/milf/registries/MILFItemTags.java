@@ -21,9 +21,6 @@ public class MILFItemTags {
     public static final TagKey<Item> STONE_NOSES = milf("stone_noses");
     public static final TagKey<Item> REALITY_DESTABILIZERS = milf("reality_destabilizers");
 
-    public static final TagKey<Item> HIDE_CROSSHAIR_ON_USE = milf("hide_crosshair_on_use");
-
-
     public static final TagKey<Item> BLOOMERY_COALS = milf("bloomery_coals");
 
     public static final TagKey<Item> C_LIGNITE_COALS = c("gems/lignite_coal");

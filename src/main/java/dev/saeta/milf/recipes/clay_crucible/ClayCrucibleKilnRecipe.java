@@ -55,7 +55,7 @@ public record ClayCrucibleKilnRecipe(
         return MILFRecipeTypes.CLAY_CRUCIBLE_KILN;
     }
 
-    public static class Serializer implements RecipeSerializer<ClayCrucibleKilnRecipe>{
+    public static class Serializer implements RecipeSerializer<ClayCrucibleKilnRecipe> {
 
         private final static MapCodec<ClayCrucibleKilnRecipe> CODEC = RecordCodecBuilder.mapCodec(clayCrucibleKilnRecipeInstance -> clayCrucibleKilnRecipeInstance.group(
                 SizedIngredient.FLAT_CODEC.fieldOf("input1").forGetter(ClayCrucibleKilnRecipe::input1),

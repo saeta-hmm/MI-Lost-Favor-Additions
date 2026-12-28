@@ -6,7 +6,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public class MILFC2SPackets {
 
-    public static void register(RegisterPayloadHandlersEvent event){
+    public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
 
         registrar.playToServer(AnvilHitPayload.TYPE, AnvilHitPayload.CODEC, AnvilHitPayload.getPayloadHandler());
@@ -32,8 +32,6 @@ public class MILFC2SPackets {
         registrar.playToServer(MSSSecondOrderPayload.TYPE, MSSSecondOrderPayload.CODEC, MSSSecondOrderPayload.getPayloadHandler());
 
         registrar.playToServer(StoneNoseUsePayload.TYPE, StoneNoseUsePayload.CODEC, StoneNoseUsePayload.getPayloadHandler());
-
-        registrar.playToServer(ImprovedWorkbenchCraftPayload.TYPE, ImprovedWorkbenchCraftPayload.CODEC, ImprovedWorkbenchCraftPayload.getPayloadHandler());
 
         registrar.playToServer(SetCraftingPlatformItemPayload.TYPE, SetCraftingPlatformItemPayload.CODEC, SetCraftingPlatformItemPayload.getPayloadHandler());
 

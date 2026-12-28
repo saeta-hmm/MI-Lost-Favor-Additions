@@ -3,9 +3,9 @@ package dev.saeta.milf.client.blocks.world_interaction;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.blocks.AbstractWorldInteractionScreen;
 import dev.saeta.milf.networking.payloads.WorldInteractionBlockRefillPayload;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -47,36 +47,36 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
     public boolean shouldRenderOffhandItem;
     public boolean shouldRenderLeftHand;
 
-    protected AbstractWorldInteractionScreenController(S screen){
+    protected AbstractWorldInteractionScreenController(S screen) {
         this.screen = screen;
     }
 
-    public void onClientTick(){
+    public void onClientTick() {
         prevUseTicks = useTicks;
         prevPrepareAnimationProgress = prepareAnimationProgress;
         prevToolPrepareAnimationProgress = toolPrepareAnimationProgress;
         prevItemPrepareAnimationProgress = itemPrepareAnimationProgress;
 
-        if(shouldIncreasePrepareAnimProgress()){
+        if (shouldIncreasePrepareAnimProgress()) {
             itemPrepareAnimationProgress = Mth.approach(itemPrepareAnimationProgress, 1, getItemPrepareAnimationIncreaseSpeed());
         }
 
-        if(shouldDecreasePrepareAnimProgress()){
+        if (shouldDecreasePrepareAnimProgress()) {
             itemPrepareAnimationProgress = Mth.approach(itemPrepareAnimationProgress, 0, getItemPrepareAnimationDecreaseSpeed());
-            if(itemPrepareAnimationProgress == 0){
+            if (itemPrepareAnimationProgress == 0) {
                 shouldRenderLeftHand = false;
                 onOffhandAnimationEnd();
             }
         }
 
-        if(useTicks != 0){
+        if (useTicks != 0) {
             useTicks--;
 
         }
 
-        if(Minecraft.getInstance().screen == screen){
+        if (Minecraft.getInstance().screen == screen) {
             prepareAnimationProgress = Mth.approach(prepareAnimationProgress, 1, 0.18f);
-            if(shouldTryRefill && canRefill()){
+            if (shouldTryRefill && canRefill()) {
                 shouldRenderOffhandItem = false;
                 shouldTryRefill = false;
                 PacketDistributor.sendToServer(new WorldInteractionBlockRefillPayload(screen.getMenu().getBlockEntity().getBlockPos()));
@@ -87,7 +87,7 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             isPrimed = false;
         }
 
-        if(isPrimed){
+        if (isPrimed) {
             toolPrepareAnimationProgress = Mth.approach(toolPrepareAnimationProgress, 1, 0.13f);
 
         } else {
@@ -103,9 +103,9 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
 
             Minecraft minecraft = Minecraft.getInstance();
 
-            if(minecraft.screen == screen) {
+            if (minecraft.screen == screen) {
 
-                if(useTicks == 0 && canUse()){
+                if (useTicks == 0 && canUse()) {
                     onUse();
                 }
 
@@ -115,38 +115,39 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
 
     }
 
-    public boolean canRefill(){
+    public boolean canRefill() {
         return useTicks == 0;
     }
 
-    public void onRefill(){
+    public void onRefill() {
 
     }
 
-    public void onOffhandAnimationEnd(){
+    public void onOffhandAnimationEnd() {
 
     }
 
-    public boolean shouldIncreasePrepareAnimProgress(){
+    public boolean shouldIncreasePrepareAnimProgress() {
         return useTicks != 0;
     }
 
-    public boolean shouldDecreasePrepareAnimProgress(){
+    public boolean shouldDecreasePrepareAnimProgress() {
         return useTicks == 0;
     }
 
-    public float getItemPrepareAnimationIncreaseSpeed(){
+    public float getItemPrepareAnimationIncreaseSpeed() {
         return 0.18f;
     }
 
-    public float getItemPrepareAnimationDecreaseSpeed(){
+    public float getItemPrepareAnimationDecreaseSpeed() {
         return -0.09f;
     }
+
     public void onRenderHand(RenderHandEvent event) {
 
-        if(isRenderingArms) return;
+        if (isRenderingArms) return;
 
-        if(Minecraft.getInstance().screen ==screen) {
+        if (Minecraft.getInstance().screen == screen) {
 
             Minecraft minecraft = Minecraft.getInstance();
             double mouseX = minecraft.mouseHandler.xpos() * minecraft.getWindow().getGuiScaledWidth() / minecraft.getWindow().getScreenWidth();
@@ -156,10 +157,10 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
 
             float interpolatedPrepareAnimationProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevPrepareAnimationProgress, prepareAnimationProgress);
 
-            if(interpolatedPrepareAnimationProgress<1){
+            if (interpolatedPrepareAnimationProgress < 1) {
                 poseStack.translate(0, -2 * RenderUtil.EasingFunctions.easeInOutExpo(interpolatedPrepareAnimationProgress), 0);
                 isPrimed = false;
-            } else  {
+            } else {
 
                 event.setCanceled(true);
 
@@ -191,7 +192,7 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             float easedPrepareAnimationProgress,
             float normX,
             float normY
-    ){
+    ) {
         poseStack.translate(0.29 - 0.2 * easedPrepareAnimationProgress, -1.21 + 0.3 * easedPrepareAnimationProgress, -0.28);
         poseStack.translate(0.12 * normX, 0, 0.09 * normY);
         poseStack.mulPose(Axis.ZP.rotationDegrees(-180));
@@ -204,10 +205,10 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             float easedUseProgress,
             float normX,
             float normY
-    ){
+    ) {
         if (easedUseProgress >= 0.5) {
-            poseStack.translate(0, (easedUseProgress-0.5)*2 * 0.13, (easedUseProgress-0.5)*2 * 0.09);
-            poseStack.mulPose(Axis.XP.rotationDegrees((float) (15 * (easedUseProgress-0.5)*2)));
+            poseStack.translate(0, (easedUseProgress - 0.5) * 2 * 0.13, (easedUseProgress - 0.5) * 2 * 0.09);
+            poseStack.mulPose(Axis.XP.rotationDegrees((float) (15 * (easedUseProgress - 0.5) * 2)));
         }
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(-8 * easedPrepareAnimationProgress));
@@ -217,13 +218,13 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
         poseStack.mulPose(Axis.XP.rotationDegrees(5 * normY));
 
 
-        if(easedUseProgress > 0.6){
-            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress-0.5)*2)));
+        if (easedUseProgress > 0.6) {
+            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress - 0.5) * 2)));
         }
 
         poseStack.mulPose(Axis.YP.rotationDegrees(-12 * easedUseProgress));
 
-        poseStack.translate(-normX * easedUseProgress * 0.7,-normY * normY * normY * easedUseProgress / 2,0);
+        poseStack.translate(-normX * easedUseProgress * 0.7, -normY * normY * normY * easedUseProgress / 2, 0);
     }
 
     protected void applyToolTransforms(
@@ -232,7 +233,7 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             float easedUseProgress,
             float normX,
             float normY
-    ){
+    ) {
         poseStack.translate(-0.3, 0.6, -0.20);
         poseStack.scale(1f, 1f, 1f);
 
@@ -246,8 +247,8 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             float easedUseProgress,
             float normX,
             float normY
-    ){
-        poseStack.translate(-0.12 + 0.27 * easedItemAnimationProgress, -0.9 + 0.97 * easedItemAnimationProgress, 0.30 + -0.19*easedItemAnimationProgress);
+    ) {
+        poseStack.translate(-0.12 + 0.27 * easedItemAnimationProgress, -0.9 + 0.97 * easedItemAnimationProgress, 0.30 + -0.19 * easedItemAnimationProgress);
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(8 * easedItemAnimationProgress));
         poseStack.mulPose(Axis.YP.rotationDegrees(33 * easedItemAnimationProgress));
@@ -257,7 +258,7 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
         poseStack.mulPose(Axis.YP.rotationDegrees(7 * easedUseProgress));
 
 
-        poseStack.translate(-0.12 * easedUseProgress, -0.1 *  easedUseProgress, 0.12 * easedUseProgress);
+        poseStack.translate(-0.12 * easedUseProgress, -0.1 * easedUseProgress, 0.12 * easedUseProgress);
     }
 
     protected void applyOffhandItemTransforms(
@@ -266,7 +267,7 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             float easedUseProgress,
             float normX,
             float normY
-    ){
+    ) {
         poseStack.translate(0.27, 0.64, -0.13);
 
         poseStack.mulPose(Axis.XP.rotationDegrees(0));
@@ -283,17 +284,17 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
             int packedLight,
             double mouseX,
             double mouseY
-    ){
+    ) {
 
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
-        if(player == null) return;
-        if(minecraft.screen != screen) return;
+        if (player == null) return;
+        if (minecraft.screen != screen) return;
 
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
         ItemRenderer itemRenderer = minecraft.getItemRenderer();
 
         float screenWidth = minecraft.getWindow().getGuiScaledWidth();
@@ -346,7 +347,9 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
 
         ItemStack offhandItem = minecraft.player.getOffhandItem();
 
-        if(offhandItem.isEmpty() || !shouldRenderLeftHand){return;}
+        if (offhandItem.isEmpty() || !shouldRenderLeftHand) {
+            return;
+        }
 
         poseStack.pushPose();
 
@@ -365,7 +368,7 @@ public abstract class AbstractWorldInteractionScreenController<S extends Abstrac
                 model.leftSleeve
         );
 
-        if(shouldRenderOffhandItem){
+        if (shouldRenderOffhandItem) {
 
             applyOffhandItemTransforms(poseStack, easedItemAnimationProgress, easedUseProgress, normX, normY);
 

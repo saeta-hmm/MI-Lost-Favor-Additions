@@ -46,7 +46,7 @@ public class RoastingContraptionBlockEntityRenderer implements BlockEntityRender
 
     }
 
-    private void renderSingleItem(ItemStack stack, int index, int seed,Direction leftSide, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level) {
+    private void renderSingleItem(ItemStack stack, int index, int seed, Direction leftSide, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level) {
         poseStack.pushPose();
         poseStack.translate(0.5 + leftSide.getStepX() * (0.375 - 0.15 * index), 0.5, 0.5 + leftSide.getStepZ() * (0.375 - 0.15 * index));
 

@@ -9,7 +9,7 @@ import java.util.List;
 public record StoneBasinRecipeInput(
         List<ItemStack> inputs,
         FluidStack fluid
-)implements RecipeInput {
+) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return inputs.get(index);

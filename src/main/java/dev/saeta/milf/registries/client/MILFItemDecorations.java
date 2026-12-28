@@ -12,7 +12,7 @@ import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 public class MILFItemDecorations {
 
     @SubscribeEvent
-    public static void registerItemDecorations(RegisterItemDecorationsEvent event){
+    public static void registerItemDecorations(RegisterItemDecorationsEvent event) {
 
         MoldsItemDecorator moldsItemDecorator = new MoldsItemDecorator();
 

@@ -43,11 +43,11 @@ public class RecallConcoctionItem extends Item {
         Vec3 returnPos;
         ResourceKey<Level> returnDim;
 
-        if(player.hasData(MILFAttachmentTypes.RECALL_CONCOCTION)){
+        if (player.hasData(MILFAttachmentTypes.RECALL_CONCOCTION)) {
             RecallConcoctionAttachmentType savedData = player.getData(MILFAttachmentTypes.RECALL_CONCOCTION);
             returnPos = savedData.returnPos();
             returnDim = savedData.returnDim();
-        } else if (player.getRespawnPosition() != null){
+        } else if (player.getRespawnPosition() != null) {
             returnPos = player.getRespawnPosition().getCenter();
             returnDim = player.getRespawnDimension();
         } else {
@@ -60,7 +60,7 @@ public class RecallConcoctionItem extends Item {
 
         player.teleportTo(player.server.getLevel(returnDim), returnPos.x, returnPos.y, returnPos.z, player.getYRot(), player.getXRot());
 
-        player.serverLevel().playSound(null,player.blockPosition(),SoundEvents.VEX_AMBIENT, SoundSource.MASTER, 1f, 0.5f);
+        player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.VEX_AMBIENT, SoundSource.MASTER, 1f, 0.5f);
 
         stack.shrink(1);
         return stack;
@@ -76,13 +76,14 @@ public class RecallConcoctionItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
 
-        if(context.getHand() != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        if (context.getHand() != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
 
-        if(!context.getLevel().getBlockState(context.getClickedPos()).is(MILFBlockTags.RECALL_CONCOCTION_BLOCKS)) return InteractionResult.PASS;
+        if (!context.getLevel().getBlockState(context.getClickedPos()).is(MILFBlockTags.RECALL_CONCOCTION_BLOCKS))
+            return InteractionResult.PASS;
 
         Player player = context.getPlayer();
 
-        if(!context.getLevel().isClientSide() && player instanceof ServerPlayer serverPlayer){
+        if (!context.getLevel().isClientSide() && player instanceof ServerPlayer serverPlayer) {
 
             var data = new RecallConcoctionAttachmentType(player.position(), context.getLevel().dimension());
             player.setData(MILFAttachmentTypes.RECALL_CONCOCTION, data);

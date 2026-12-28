@@ -24,28 +24,28 @@ public class MILFEmiTextureWidget extends TextureWidget {
         );
     }
 
-    public MILFEmiTextureWidget addEmiStackTooltip(EmiIngredient emiIngredient){
+    public MILFEmiTextureWidget addEmiStackTooltip(EmiIngredient emiIngredient) {
         tooltipComponents.addAll(emiIngredient.getTooltip());
         setTooltip();
         return this;
     }
 
-    public MILFEmiTextureWidget addEmiStackRemainderTooltip(EmiIngredient emiIngredient){
+    public MILFEmiTextureWidget addEmiStackRemainderTooltip(EmiIngredient emiIngredient) {
         tooltipComponents.add(new RemainderTooltipComponent(emiIngredient));
         setTooltip();
         return this;
     }
 
-    public MILFEmiTextureWidget addTooltipRenderBounds(TooltipNoRenderBounds... bounds){
+    public MILFEmiTextureWidget addTooltipRenderBounds(TooltipNoRenderBounds... bounds) {
         boundsList.addAll(List.of(bounds));
         return this;
     }
 
-    private void setTooltip(){
+    private void setTooltip() {
         tooltip((mouseX, mouseY) -> {
-            if(!boundsList.isEmpty()){
-                for(TooltipNoRenderBounds bounds : boundsList){
-                    if(isWithinBounds(mouseX, mouseY, bounds)) return List.of();
+            if (!boundsList.isEmpty()) {
+                for (TooltipNoRenderBounds bounds : boundsList) {
+                    if (isWithinBounds(mouseX, mouseY, bounds)) return List.of();
                 }
             }
 
@@ -53,16 +53,16 @@ public class MILFEmiTextureWidget extends TextureWidget {
         });
     }
 
-    private boolean isWithinBounds(int x, int y, TooltipNoRenderBounds bounds){
+    private boolean isWithinBounds(int x, int y, TooltipNoRenderBounds bounds) {
         return x >= bounds.minX && x <= bounds.maxX && y >= bounds.minY && y <= bounds.maxY;
     }
 
-    public record TooltipNoRenderBounds(int minX, int minY, int maxX, int maxY){
+    public record TooltipNoRenderBounds(int minX, int minY, int maxX, int maxY) {
 
-        public static TooltipNoRenderBounds ofSlot(MILFEmiSlotWidget slotWidget){
+        public static TooltipNoRenderBounds ofSlot(MILFEmiSlotWidget slotWidget) {
             return new TooltipNoRenderBounds(
-                    slotWidget.getX() -1,
-                    slotWidget.getY() -1,
+                    slotWidget.getX() - 1,
+                    slotWidget.getY() - 1,
                     slotWidget.getX() + slotWidget.getWidth(),
                     slotWidget.getY() + slotWidget.getHeight()
             );

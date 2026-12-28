@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
@@ -21,13 +20,14 @@ public class TanningRackBlockEntityRenderer implements BlockEntityRenderer<Tanni
         itemRenderer = context.getItemRenderer();
 
     }
+
     @Override
     public void render(TanningRackBlockEntity blockEntity, float partialTick, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
-        if(!blockEntity.getItems().getFirst().isEmpty()){
+        if (!blockEntity.getItems().getFirst().isEmpty()) {
 
             poseStack.pushPose();
 
-            ItemStack stack =  blockEntity.getItem(0);
+            ItemStack stack = blockEntity.getItem(0);
 
             poseStack.translate(0.5, 0.5, 0.5);
 

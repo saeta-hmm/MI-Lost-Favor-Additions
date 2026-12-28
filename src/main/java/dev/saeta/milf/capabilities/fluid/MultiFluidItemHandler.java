@@ -21,7 +21,7 @@ public class MultiFluidItemHandler implements IFluidHandlerItem {
         this.tankCapacity = tankCapacity;
     }
 
-    private List<FluidStack> getFluids(){
+    private List<FluidStack> getFluids() {
         MultiFluidContents fluids = container.getOrDefault(MILFDataComponents.FLUIDS, MultiFluidContents.EMPTY);
         List<FluidStack> fluidStacks = fluids.fluids();
 

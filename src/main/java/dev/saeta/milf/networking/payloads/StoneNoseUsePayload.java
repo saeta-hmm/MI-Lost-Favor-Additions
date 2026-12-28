@@ -31,11 +31,11 @@ public record StoneNoseUsePayload() implements CustomPacketPayload {
 
             ItemStack itemStack = player.getUseItem();
 
-            if(player.isUsingItem() && itemStack.is(MILFItemTags.STONE_NOSES)) {
+            if (player.isUsingItem() && itemStack.is(MILFItemTags.STONE_NOSES)) {
 
                 ItemStack resultStack = itemStack.finishUsingItem(level, player);
 
-                if(resultStack != itemStack) {
+                if (resultStack != itemStack) {
                     player.setItemInHand(player.getUsedItemHand(), resultStack);
                 }
 

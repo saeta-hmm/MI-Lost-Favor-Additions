@@ -38,13 +38,13 @@ public record FireStrikerUsePayload(BlockPos pos) implements CustomPacketPayload
 
             ItemStack stack = player.getMainHandItem();
 
-            if(stack.is(MILFItems.FIRE_STRIKER)){
+            if (stack.is(MILFItems.FIRE_STRIKER)) {
 
-                if(FireStartingItem.tryIgnite(level, payload.pos)){
+                if (FireStartingItem.tryIgnite(level, payload.pos)) {
                     stack.hurtAndBreak(1, level, player, item -> {
                         player.onEquippedItemBroken(item, player.getEquipmentSlotForItem(stack));
                     });
-                    level.playSound(null, payload.pos.above(), SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1,1);
+                    level.playSound(null, payload.pos.above(), SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1, 1);
 
                     player.setItemInHand(InteractionHand.MAIN_HAND, stack);
                 }

@@ -16,7 +16,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.Nullable;
 
-public class KisuPlushieBlock extends PlushieBlock{
+public class KisuPlushieBlock extends PlushieBlock {
     public KisuPlushieBlock(Properties properties) {
         super(properties);
     }
@@ -29,7 +29,7 @@ public class KisuPlushieBlock extends PlushieBlock{
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
 
-        if(level instanceof ServerLevel serverLevel) {
+        if (level instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(
                     new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()),
                     pos.getX() + 0.5,
@@ -42,11 +42,10 @@ public class KisuPlushieBlock extends PlushieBlock{
         }
 
         level.playSound(null, pos,
-                SoundEvents.PARROT_IMITATE_GHAST, SoundSource.BLOCKS, 1f, 0.07f );
+                SoundEvents.PARROT_IMITATE_GHAST, SoundSource.BLOCKS, 1f, 0.07f);
 
         return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
-
 
 
     @Override

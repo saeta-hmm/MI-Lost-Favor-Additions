@@ -6,8 +6,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 public interface CastableMoldBE {
 
     AbstractBEItemHandler getItemHandler();
+
     IFluidHandler getFluidHandler();
 
     boolean canCastInto();
+
     boolean tryExtract();
 }

@@ -23,7 +23,7 @@ public class UnfiredClayPlateBlock extends AbstractClayPlateBlock {
     public static final MapCodec<UnfiredClayPlateBlock> CODEC = simpleCodec(UnfiredClayPlateBlock::new);
 
     public UnfiredClayPlateBlock(Properties properties) {
-        super(properties.strength(0.3f,2).sound(SoundType.MUD));
+        super(properties.strength(0.3f, 2).sound(SoundType.MUD));
     }
 
     @Override
@@ -41,13 +41,13 @@ public class UnfiredClayPlateBlock extends AbstractClayPlateBlock {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.UNFIRED_CLAY_PLATE.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if(newState.is(MILFBlockTags.UNFIRED_MOLDS)) return;
+        if (newState.is(MILFBlockTags.UNFIRED_MOLDS)) return;
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 

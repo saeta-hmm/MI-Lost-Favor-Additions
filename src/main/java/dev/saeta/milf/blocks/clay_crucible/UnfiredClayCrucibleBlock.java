@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class UnfiredClayCrucibleBlock extends Block{
+public class UnfiredClayCrucibleBlock extends Block {
 
 
     private static final VoxelShape GUCKET_SHAPE = Block.box(3, 0, 3, 13, 10, 13);
@@ -52,7 +52,7 @@ public class UnfiredClayCrucibleBlock extends Block{
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    public static class UnfiredClayBucketItem extends BlockItem{
+    public static class UnfiredClayBucketItem extends BlockItem {
 
         public UnfiredClayBucketItem(Block block, Properties properties) {
             super(block, properties);

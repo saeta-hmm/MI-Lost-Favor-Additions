@@ -30,7 +30,6 @@ import dev.saeta.milf.blocks.roasting_contraption.RoastingContraptionBlockEntity
 import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlockEntity;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
 import dev.saeta.milf.blocks.tanning_rack.TanningRackBlockEntity;
-import dev.saeta.milf.blocks.workbench.ImprovedWorkbenchBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -92,12 +91,12 @@ public class MILFBlockEntities {
 
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<UnfiredBlockEntity>> UNFIRED_BLOCK = BLOCK_ENTITIES.register(
             "unfired_block", () -> BlockEntityType.Builder.of((pos, state) -> {
-                        if(state.is(MILFBlocks.UNFIRED_KILN)) {
+                        if (state.is(MILFBlocks.UNFIRED_KILN)) {
                             return new UnfiredKilnBlockEntity(pos, state);
                         } else if (state.is(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_FULL)) {
-                            return new UnfiredAnvilMoldBlockEntity(pos,state);
-                        }else if (state.is(MILFBlocks.UNFIRED_BIG_POT)) {
-                            return new UnfiredBigPotBlockEntity(pos,state);
+                            return new UnfiredAnvilMoldBlockEntity(pos, state);
+                        } else if (state.is(MILFBlocks.UNFIRED_BIG_POT)) {
+                            return new UnfiredBigPotBlockEntity(pos, state);
                         } else {
                             return new UnfiredBloomeryBaseBlockEntity(pos, state);
                         }
@@ -175,10 +174,6 @@ public class MILFBlockEntities {
             "roasting_contraption", () -> BlockEntityType.Builder.of(RoastingContraptionBlockEntity::new, MILFBlocks.ROASTING_CONTRAPTION.get()).build(null)
     );
 
-    public static DeferredHolder<BlockEntityType<?>, BlockEntityType<ImprovedWorkbenchBlockEntity>> IMPROVED_WORKBENCH = BLOCK_ENTITIES.register(
-            "improved_workbench", () -> BlockEntityType.Builder.of(ImprovedWorkbenchBlockEntity::new, MILFBlocks.IMPROVED_WORKBENCH.get()).build(null)
-    );
-
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<CraftingPlatformBlockEntity>> CRAFTING_PLATFORM = BLOCK_ENTITIES.register(
             "crafting_platform", () -> BlockEntityType.Builder.of(CraftingPlatformBlockEntity::new, MILFBlocks.CRAFTING_PLATFORM.get()).build(null)
     );
@@ -190,7 +185,8 @@ public class MILFBlockEntities {
     public static DeferredHolder<BlockEntityType<?>, BlockEntityType<TanningRackBlockEntity>> TANNING_RACK = BLOCK_ENTITIES.register(
             "tanning_rack", () -> BlockEntityType.Builder.of(TanningRackBlockEntity::new, MILFBlocks.TANNING_RACK.get()).build(null)
     );
-    public static void register(IEventBus eventBus){
+
+    public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);
     }
 

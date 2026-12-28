@@ -26,7 +26,7 @@ public class AbstractClayPlateBlockEntityRenderer<T extends AbstractClayMoldBloc
 
         ItemStack stack0 = itemHandler.getStackInSlot(0);
 
-        if(!stack0.isEmpty()){
+        if (!stack0.isEmpty()) {
             for (int i = 0; i < stack0.getCount(); i++) {
 
                 renderSingleItem(stack0, i, poseStack, packedLight, packedOverlay, bufferSource, blockEntity.getLevel());
@@ -35,10 +35,10 @@ public class AbstractClayPlateBlockEntityRenderer<T extends AbstractClayMoldBloc
         }
     }
 
-    protected void renderSingleItem(ItemStack stack, int index, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level){
+    protected void renderSingleItem(ItemStack stack, int index, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level) {
         poseStack.pushPose();
 
-        poseStack.translate(0.5, (double) 1.8 / 16 + 1/64f, 1 - 0.5*0.8);
+        poseStack.translate(0.5, (double) 1.8 / 16 + 1 / 64f, 1 - 0.5 * 0.8);
 
         poseStack.mulPose(Axis.XN.rotationDegrees(90));
 

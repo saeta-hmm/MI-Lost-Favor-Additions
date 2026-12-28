@@ -26,7 +26,7 @@ public record RecallConcoctionAttachmentType(Vec3 returnPos, ResourceKey<Level> 
             ResourceKey.streamCodec(Registries.DIMENSION), RecallConcoctionAttachmentType::returnDim,
             RecallConcoctionAttachmentType::new
     );
-    
+
     public static final AttachmentType<RecallConcoctionAttachmentType> ATTACHMENT_TYPE = AttachmentType.builder(() -> (RecallConcoctionAttachmentType) null)
             .serialize(CODEC)
             .sync(STREAM_CODEC)

@@ -90,8 +90,8 @@ public class PitFiringEmiRecipe implements EmiRecipe {
     public void addWidgets(WidgetHolder widgets) {
         //left
 
-        var inputSlot1 = new MILFEmiSlotWidget(getInputs().get(0), 23,5, EmiSlot.CLAY);
-        var inputSlot2 = new MILFEmiSlotWidget(getInputs().get(1), 23,24, EmiSlot.FIRE_PIT);
+        var inputSlot1 = new MILFEmiSlotWidget(getInputs().get(0), 23, 5, EmiSlot.CLAY);
+        var inputSlot2 = new MILFEmiSlotWidget(getInputs().get(1), 23, 24, EmiSlot.FIRE_PIT);
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.FIRE_PIT, 0, 10)
                 .addEmiStackTooltip(EmiStack.of(MILFBlocks.FIRE_PIT))
@@ -107,8 +107,8 @@ public class PitFiringEmiRecipe implements EmiRecipe {
 
         //right
 
-        var outputSlot1 = new MILFEmiSlotWidget(getOutputs().get(0), 105,5, EmiSlot.CRUCIBLE).recipeContext(this);
-        var outputSlot2 = new MILFEmiSlotWidget(getOutputs().get(1), 105,24, EmiSlot.FIRE_PIT).recipeContext(this);
+        var outputSlot1 = new MILFEmiSlotWidget(getOutputs().get(0), 105, 5, EmiSlot.CRUCIBLE).recipeContext(this);
+        var outputSlot2 = new MILFEmiSlotWidget(getOutputs().get(1), 105, 24, EmiSlot.FIRE_PIT).recipeContext(this);
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.FIRE_PIT, 82, 10)
                 .addEmiStackTooltip(EmiStack.of(MILFBlocks.FIRE_PIT))

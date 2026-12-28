@@ -1,9 +1,7 @@
 package dev.saeta.milf.items.tools;
 
-import aztech.modern_industrialization.MIItem;
 import aztech.modern_industrialization.materials.MIMaterials;
 import aztech.modern_industrialization.materials.part.PartKey;
-import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -31,7 +29,7 @@ public class MILFToolTiers {
 
     public static final SimpleTier BRONZE = new SimpleTier(
             BlockTags.INCORRECT_FOR_IRON_TOOL,
-            109*5,
+            109 * 5,
             6,
             3,
             15,

@@ -10,7 +10,7 @@ public enum ShapingType {
 
     private final int id;
 
-    ShapingType(int id){
+    ShapingType(int id) {
         this.id = id;
     }
 

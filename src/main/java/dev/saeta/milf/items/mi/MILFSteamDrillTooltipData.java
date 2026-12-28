@@ -9,4 +9,5 @@ public record MILFSteamDrillTooltipData(
         int maxBurnTicks,
         ItemVariant variant,
         long amount
-) implements TooltipComponent {}
+) implements TooltipComponent {
+}

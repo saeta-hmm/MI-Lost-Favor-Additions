@@ -66,7 +66,7 @@ public class StoneBasinBlock extends ItemHandlerBlock implements CapabilityProvi
 
         //stoneBasinBlockEntity.stir();
 
-        if(!level.isClientSide) {
+        if (!level.isClientSide) {
 
             if (FluidUtil.interactWithFluidHandler(player, hand, stoneBasinBlockEntity.getFluidTank())) {
 
@@ -80,7 +80,8 @@ public class StoneBasinBlock extends ItemHandlerBlock implements CapabilityProvi
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (level.isClientSide()) return createTickerHelper(blockEntityType, MILFBlockEntities.STONE_BASIN.get(), StoneBasinBlockEntity::clientTick);
+        if (level.isClientSide())
+            return createTickerHelper(blockEntityType, MILFBlockEntities.STONE_BASIN.get(), StoneBasinBlockEntity::clientTick);
         return createTickerHelper(blockEntityType, MILFBlockEntities.STONE_BASIN.get(), StoneBasinBlockEntity::serverTick);
     }
 
@@ -89,13 +90,13 @@ public class StoneBasinBlock extends ItemHandlerBlock implements CapabilityProvi
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.STONE_BASIN.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
 
         event.registerBlockEntity(
                 Capabilities.FluidHandler.BLOCK,
                 MILFBlockEntities.STONE_BASIN.get(),
-                ( blockEntity,  direction) -> blockEntity.getFluidTank()
+                (blockEntity, direction) -> blockEntity.getFluidTank()
         );
     }
 }

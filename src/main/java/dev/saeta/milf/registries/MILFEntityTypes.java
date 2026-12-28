@@ -25,7 +25,7 @@ public class MILFEntityTypes {
         return ENTITY_TYPES.register(name, () -> builder.build(MILostFavor.MOD_ID + "." + name));
     }
 
-    public static void register(IEventBus eventBus){
+    public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }
 

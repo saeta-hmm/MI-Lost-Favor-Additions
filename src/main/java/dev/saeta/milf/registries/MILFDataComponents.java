@@ -98,7 +98,7 @@ public class MILFDataComponents {
                     .build()
     );
 
-    public static void register(IEventBus eventBus){
+    public static void register(IEventBus eventBus) {
         DATA_COMPONENTS.register(eventBus);
     }
 }

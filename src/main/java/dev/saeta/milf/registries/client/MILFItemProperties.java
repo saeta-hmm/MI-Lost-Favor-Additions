@@ -14,14 +14,14 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 public class MILFItemProperties {
 
     @SubscribeEvent
-    public static void register(FMLClientSetupEvent event){
+    public static void register(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             ItemProperties.register(
                     MILFItems.WATERSKIN.get(),
                     MILostFavor.locate("fluid"),
                     (stack, level, entity, seed) -> {
                         IFluidHandler fluidHandler = stack.getCapability(Capabilities.FluidHandler.ITEM);
-                        if(fluidHandler != null && !fluidHandler.getFluidInTank(0).isEmpty()){
+                        if (fluidHandler != null && !fluidHandler.getFluidInTank(0).isEmpty()) {
                             return 1f;
                         }
 

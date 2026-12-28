@@ -33,7 +33,7 @@ public abstract class AbstractWorldInteractionScreen<T extends AbstractWorldInte
 
     }
 
-    public Vec3 getCameraTargetPos(){
+    public Vec3 getCameraTargetPos() {
         BlockPos blockPos = getMenu().getBlockEntity().getBlockPos();
         return blockPos.getCenter();
     }

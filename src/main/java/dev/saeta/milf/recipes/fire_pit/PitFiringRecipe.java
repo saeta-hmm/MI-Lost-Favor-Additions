@@ -23,8 +23,8 @@ public record PitFiringRecipe(
         return MILFRecipeTypes.PIT_FIRING;
     }
 
-    public static class Serializer extends SingleInputRecipe.Serializer<PitFiringRecipe>{
-        public Serializer(){
+    public static class Serializer extends SingleInputRecipe.Serializer<PitFiringRecipe> {
+        public Serializer() {
             super(PitFiringRecipe::new);
         }
     }

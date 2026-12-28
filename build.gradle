@@ -145,11 +145,12 @@ configurations {
 
 dependencies {
 
+    implementation("curse.maven:handbaglib-1906952:${project.handbaglib_file_id}")
+
     implementation("aztech:Modern-Industrialization:${modern_industrialization_version}")
     implementation("curse.maven:youre-in-grave-danger-544912:${project.yigd_file_id}")
     implementation("curse.maven:large-ore-deposits-318833:${project.adlods_file_id}")
     implementation("curse.maven:astages-1120180:${project.astages_file_id}")
-    implementation("curse.maven:immersive-engineering-231951:${project.immersiveengineering_file_id}")
     implementation("curse.maven:reconnectible-chains-1451848:${project.reconnectiblechains_file_id}")
 
     compileOnly("dev.emi:emi-neoforge:${emi_version}")
@@ -176,6 +177,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_license : mod_license,
             mod_version : mod_version,
 
+            handbaglib_file_id: handbaglib_file_id,
+            handbaglib_version_range: handbaglib_version_range,
+
             modern_industrialization_version : modern_industrialization_version,
             modern_industrialization_version_range : modern_industrialization_version_range,
 
@@ -184,9 +188,6 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             adlods_version_range : adlods_version_range,
 
             astages_version_range : astages_version_range,
-
-            imemrsiveengineering_file_id : immersiveengineering_file_id,
-            immersiveengineering_version_range : immersiveengineering_version_range,
 
             reconnectiblechains_file_id: reconnectiblechains_file_id,
             reconnectiblechains_version_range:reconnectiblechains_version_range

@@ -2,7 +2,7 @@ package dev.saeta.milf.blocks.fire_pit;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import dev.saeta.milf.util.RenderUtil;
+import dev.saeta.handbaglib.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -22,11 +22,11 @@ public class FirePitBlockEntityRenderer implements BlockEntityRenderer<FirePitBl
     private static BlockRenderDispatcher blockRenderDispatcher;
     private final RandomSource randomSource = RandomSource.create();
 
-    private final static float MIN_X = (float) 0 /16;
-    private final static float MAX_X = (float) 16 /16;
-    private final static float MIN_Z = (float) 0 /16;
-    private final static float MAX_Z = (float) 16 /16;
-    private final static float MIN_Y = (float) 14 /16;
+    private final static float MIN_X = (float) 0 / 16;
+    private final static float MAX_X = (float) 16 / 16;
+    private final static float MIN_Z = (float) 0 / 16;
+    private final static float MAX_Z = (float) 16 / 16;
+    private final static float MIN_Y = (float) 14 / 16;
 
     public FirePitBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         blockRenderDispatcher = context.getBlockRenderDispatcher();
@@ -40,7 +40,7 @@ public class FirePitBlockEntityRenderer implements BlockEntityRenderer<FirePitBl
 
         ItemStack coalStack = itemHandler.getStackInSlot(FirePitBlockEntity.COAL_SLOT);
 
-        if(!coalStack.isEmpty()){
+        if (!coalStack.isEmpty()) {
 
             poseStack.pushPose();
 

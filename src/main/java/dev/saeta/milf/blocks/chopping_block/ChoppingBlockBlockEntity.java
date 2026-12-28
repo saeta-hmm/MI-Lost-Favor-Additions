@@ -1,17 +1,15 @@
 package dev.saeta.milf.blocks.chopping_block;
 
+import dev.saeta.handbaglib.util.RecipeUtil;
 import dev.saeta.milf.blocks.WorldInteractionBlockEntity;
 import dev.saeta.milf.recipes.SingleRecipeInput;
 import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFRecipeTypes;
-import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -24,8 +22,6 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-
-import java.util.Optional;
 
 public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
 
@@ -55,27 +51,29 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
 
-        if(tag.contains("recipeProgress")){
+        if (tag.contains("recipeProgress")) {
             recipeProgress = tag.getFloat("recipeProgress");
         }
 
-        if(tag.contains("speedMultiplier")){
+        if (tag.contains("speedMultiplier")) {
             speedMultiplier = tag.getFloat("speedMultiplier");
         }
     }
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        if(!getItem(slot).isEmpty()){ return false; }
+        if (!getItem(slot).isEmpty()) {
+            return false;
+        }
         var holder = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.CHOPPING_BLOCK, new SingleRecipeInput(stack));
         return holder.isPresent();
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, ChoppingBlockBlockEntity choppingBlockBlockEntity){
+    public static void tick(Level level, BlockPos pos, BlockState state, ChoppingBlockBlockEntity choppingBlockBlockEntity) {
         choppingBlockBlockEntity.tick();
     }
 
-    private void tick(){
+    private void tick() {
 
     }
 
@@ -90,14 +88,18 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
 
     @Override
     public boolean canOpen(Player player) {
-        if(currentRecipeId == null){return false;}
+        if (currentRecipeId == null) {
+            return false;
+        }
 
         var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
-        if(currentRecipe.isEmpty())return false;
+        if (currentRecipe.isEmpty()) return false;
 
         var recipe = currentRecipe.get().value();
 
-        if(!(recipe instanceof ChoppingBlockRecipe choppingBlockRecipe)){ return false;}
+        if (!(recipe instanceof ChoppingBlockRecipe choppingBlockRecipe)) {
+            return false;
+        }
 
         ItemStack tool = player.getMainHandItem();
 
@@ -139,19 +141,23 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
         currentRecipeId = holder.map(RecipeHolder::id).orElse(null);
     }
 
-    public void craft(){
-        if(currentRecipeId == null){return;}
+    public void craft() {
+        if (currentRecipeId == null) {
+            return;
+        }
 
         var currentRecipe = level.getRecipeManager().byKey(currentRecipeId);
-        if(currentRecipe.isEmpty())return;
+        if (currentRecipe.isEmpty()) return;
 
         var recipe = currentRecipe.get().value();
 
-        if(!(recipe instanceof ChoppingBlockRecipe choppingBlockRecipe)){ return;}
+        if (!(recipe instanceof ChoppingBlockRecipe choppingBlockRecipe)) {
+            return;
+        }
 
         ItemStack output = choppingBlockRecipe.output().copy();
 
-        for(int i = 0; i < output.getCount(); ++i){
+        for (int i = 0; i < output.getCount(); ++i) {
             Block.popResourceFromFace(level, worldPosition, Direction.UP, output.copyWithCount(1));
         }
 
@@ -160,15 +166,15 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
 
     }
 
-    public void handleHit(float accuracy){
-        if(level == null) return;
-        if(recipeProgress == 0 && accuracy == 1) {
-            speedMultiplier=Mth.approach(speedMultiplier, 3, 0.5f);
+    public void handleHit(float accuracy) {
+        if (level == null) return;
+        if (recipeProgress == 0 && accuracy == 1) {
+            speedMultiplier = Mth.approach(speedMultiplier, 3, 0.5f);
         } else {
-            speedMultiplier=1;
+            speedMultiplier = 1;
         }
         recipeProgress = Mth.approach(recipeProgress, 1, accuracy);
-        if(recipeProgress == 1){
+        if (recipeProgress == 1) {
             recipeProgress = 0;
             craft();
             level.playSound(
@@ -176,8 +182,8 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
                     worldPosition,
                     SoundEvents.BAMBOO_WOOD_BREAK,
                     SoundSource.BLOCKS,
-                    1.2f+ 0.1f*speedMultiplier,
-                    0.5f + 0.2f*speedMultiplier
+                    1.2f + 0.1f * speedMultiplier,
+                    0.5f + 0.2f * speedMultiplier
             );
 
         } else {
@@ -193,7 +199,7 @@ public class ChoppingBlockBlockEntity extends WorldInteractionBlockEntity {
         setChanged();
     }
 
-    public boolean canNextHitCraft(float accuracy){
+    public boolean canNextHitCraft(float accuracy) {
         return recipeProgress + accuracy >= 1;
     }
 }

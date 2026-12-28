@@ -35,7 +35,7 @@ public class KilnBlockEntityRenderer implements BlockEntityRenderer<KilnBlockEnt
 
         ItemStack stack = itemHandler.getStackInSlot(0);
 
-        if(!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem){
+        if (!stack.isEmpty() && stack.getItem() instanceof BlockItem blockItem) {
             Block block = blockItem.getBlock();
 
             BlockState blockToRender = block.defaultBlockState();
@@ -53,7 +53,7 @@ public class KilnBlockEntityRenderer implements BlockEntityRenderer<KilnBlockEnt
             Level level = blockEntity.getLevel();
             BlockPos pos = blockEntity.getBlockPos();
 
-            if(level != null){
+            if (level != null) {
                 blockRenderDispatcher.getModelRenderer().tesselateBlock(
                         level,
                         blockRenderDispatcher.getBlockModel(blockToRender),

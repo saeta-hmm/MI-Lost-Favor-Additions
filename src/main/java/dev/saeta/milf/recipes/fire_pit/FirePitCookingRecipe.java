@@ -28,13 +28,13 @@ public record FirePitCookingRecipe(
         return MILFRecipeTypes.FIRE_PIT_COOKING;
     }
 
-    public static List<FirePitCookingRecipe> getAllRecipes(RecipeManager recipeManager, HolderLookup.Provider registries){
+    public static List<FirePitCookingRecipe> getAllRecipes(RecipeManager recipeManager, HolderLookup.Provider registries) {
         List<FirePitCookingRecipe> recipes = new ArrayList<>(recipeManager.getAllRecipesFor(MILFRecipeTypes.FIRE_PIT_COOKING).stream().map(holder -> holder.value()).toList());
         recipes.addAll(getCampfireRecipes(recipeManager, registries));
         return recipes;
     }
 
-    public static List<FirePitCookingRecipe> getCampfireRecipes(RecipeManager recipeManager, HolderLookup.Provider registries){
+    public static List<FirePitCookingRecipe> getCampfireRecipes(RecipeManager recipeManager, HolderLookup.Provider registries) {
         return recipeManager.getAllRecipesFor(RecipeType.CAMPFIRE_COOKING)
                 .stream()
                 .map(holder -> holder.value())
@@ -44,8 +44,8 @@ public record FirePitCookingRecipe(
                 )).toList();
     }
 
-    public static class Serializer extends SingleInputRecipe.Serializer<FirePitCookingRecipe>{
-        public Serializer(){
+    public static class Serializer extends SingleInputRecipe.Serializer<FirePitCookingRecipe> {
+        public Serializer() {
             super(FirePitCookingRecipe::new);
         }
     }

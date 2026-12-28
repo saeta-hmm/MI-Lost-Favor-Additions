@@ -29,7 +29,7 @@ public abstract class AbstractWorldInteractionScreenHandler<BE extends WorldInte
         return blockEntityClass.isInstance(be) ? blockEntityClass.cast(be) : null;
     }
 
-    public BE getBlockEntity(){
+    public BE getBlockEntity() {
         return blockEntity;
     }
 

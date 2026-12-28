@@ -17,7 +17,7 @@ public record MultiFluidContents(List<FluidStack> fluids) {
             instance.group(FluidStack.OPTIONAL_CODEC.listOf().fieldOf("fluids").forGetter(MultiFluidContents::fluids)).apply(instance, MultiFluidContents::new)
     );
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, MultiFluidContents> STREAM_CODEC= StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, MultiFluidContents> STREAM_CODEC = StreamCodec.composite(
             FluidStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list()), MultiFluidContents::fluids,
             MultiFluidContents::new
     );

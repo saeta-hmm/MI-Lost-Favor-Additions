@@ -5,7 +5,6 @@ import dev.saeta.milf.blocks.DirectionalItemHandlerBlock;
 import dev.saeta.milf.capabilities.CapabilityProvider;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFBlockTags;
-import dev.saeta.milf.registries.MILFBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
@@ -42,15 +41,15 @@ public class RoastingContraptionBlock extends DirectionalItemHandlerBlock implem
         SHAPES.put(Direction.NORTH, Shapes.join(
 
                 Shapes.or(
-                        Block.box(0,0,7,1,9,9),
-                        Block.box(0,7,6,1,11,10),
-                        Block.box(15,0,7,16,9,9),
-                        Block.box(15,7,6,16,11,10),
+                        Block.box(0, 0, 7, 1, 9, 9),
+                        Block.box(0, 7, 6, 1, 11, 10),
+                        Block.box(15, 0, 7, 16, 9, 9),
+                        Block.box(15, 7, 6, 16, 11, 10),
 
-                        Block.box(-1,9,7,17,10,9)
+                        Block.box(-1, 9, 7, 17, 10, 9)
 
                 ),
-                Block.box(-1,10,7,17,11,9),
+                Block.box(-1, 10, 7, 17, 11, 9),
                 BooleanOp.ONLY_FIRST
         ));
 
@@ -70,15 +69,15 @@ public class RoastingContraptionBlock extends DirectionalItemHandlerBlock implem
         SHAPES.put(Direction.SOUTH, Shapes.join(
 
                 Shapes.or(
-                        Block.box(0,0,7,1,9,9),
-                        Block.box(0,7,6,1,11,10),
-                        Block.box(15,0,7,16,9,9),
-                        Block.box(15,7,6,16,11,10),
+                        Block.box(0, 0, 7, 1, 9, 9),
+                        Block.box(0, 7, 6, 1, 11, 10),
+                        Block.box(15, 0, 7, 16, 9, 9),
+                        Block.box(15, 7, 6, 16, 11, 10),
 
-                        Block.box(-1,9,7,17,10,9)
+                        Block.box(-1, 9, 7, 17, 10, 9)
 
                 ),
-                Block.box(-1,10,7,17,11,9),
+                Block.box(-1, 10, 7, 17, 11, 9),
                 BooleanOp.ONLY_FIRST
         ));
 
@@ -158,7 +157,7 @@ public class RoastingContraptionBlock extends DirectionalItemHandlerBlock implem
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.ROASTING_CONTRAPTION.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 }

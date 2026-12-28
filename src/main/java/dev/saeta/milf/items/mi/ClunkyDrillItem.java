@@ -38,7 +38,7 @@ public class ClunkyDrillItem extends MILFAbstractSteamDrillItem {
                         : MIText.MiningArea1x1.text())
 
                         .setStyle(TextHelper.NUMBER_TEXT))
-                        .setStyle(TextHelper.GRAY_TEXT.withItalic(false)));
+                .setStyle(TextHelper.GRAY_TEXT.withItalic(false)));
 
     }
 
@@ -49,13 +49,13 @@ public class ClunkyDrillItem extends MILFAbstractSteamDrillItem {
     @Override
     public @Nullable Area getArea(BlockGetter level, Player player, ItemStack stack, boolean rayTraceOnly) {
 
-        if(!should3by1(stack, player)){
+        if (!should3by1(stack, player)) {
             return null;
         }
 
         Vec3 lookVec = player.getViewVector(0);
 
-        if(!rayTraceOnly){
+        if (!rayTraceOnly) {
             ClickedBlock clickedBlock = lastClickedBlock.get(player);
             if (clickedBlock != null) {
                 return getArea(clickedBlock.pos(), clickedBlock.face(), lookVec, stack);
@@ -77,7 +77,7 @@ public class ClunkyDrillItem extends MILFAbstractSteamDrillItem {
         Vec3 right = GeometryHelper.FACE_RIGHT[faceIndex];
         Vec3 up = GeometryHelper.FACE_UP[faceIndex];
         boolean isSideFace = hitFace.step().y() == 0;
-        if(isSideFace){
+        if (isSideFace) {
             Vec3 side = isHorizontal(stack) ? right : up;
             int rx = (int) side.x();
             int ry = (int) side.y();
@@ -123,10 +123,10 @@ public class ClunkyDrillItem extends MILFAbstractSteamDrillItem {
         );
     }
 
-    private static boolean isHorizontal(ItemStack stack){
+    private static boolean isHorizontal(ItemStack stack) {
         Boolean isHorizontal = stack.get(MILFDataComponents.IS_HORIZONTAL);
 
-        if(isHorizontal == null) return false;
+        if (isHorizontal == null) return false;
 
         return isHorizontal;
 

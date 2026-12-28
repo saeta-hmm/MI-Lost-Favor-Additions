@@ -1,6 +1,7 @@
 package dev.saeta.milf.datagen.data.tags;
 
 import aztech.modern_industrialization.MIItem;
+import dev.saeta.handbaglib.registries.HandbagLibItemTags;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFItemTags;
@@ -28,9 +29,9 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
 
         tag(ItemTags.PICKAXES)
                 .add(
-                    MILFItems.BIG_BULKY_DRILL.get(),
-                    MILFItems.CLUNKY_DRILL.get()
-        );
+                        MILFItems.BIG_BULKY_DRILL.get(),
+                        MILFItems.CLUNKY_DRILL.get()
+                );
 
         tag(ItemTags.SHOVELS)
                 .add(
@@ -64,7 +65,7 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                 MILFItems.GRECALL_CONCOCTION_T2.get()
         );
 
-        tag(MILFItemTags.HIDE_CROSSHAIR_ON_USE).add(
+        tag(HandbagLibItemTags.HIDE_CROSSHAIR_ON_USE).add(
                 MILFItems.RECALL_CONCOCTION.get(),
                 MILFItems.NOSEAMINATION.get(),
                 MILFItems.STONE_NOSE.get()

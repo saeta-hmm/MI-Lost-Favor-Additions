@@ -48,15 +48,15 @@ public record HighlightColorGroup(
             CODEC.xmap(List::of, List::getFirst)
     );
 
-    public boolean requiresItem(){
+    public boolean requiresItem() {
         return items.size() > 0;
     }
 
-    public boolean checkItem(ItemStack itemStack){
+    public boolean checkItem(ItemStack itemStack) {
         return !itemStack.isEmpty() && items.contains(itemStack.getItemHolder());
     }
 
-    public boolean checkState(BlockState blockState){
+    public boolean checkState(BlockState blockState) {
         return state.map(stateRequirement -> stateRequirement.matches(blockState)).orElse(true);
     }
 

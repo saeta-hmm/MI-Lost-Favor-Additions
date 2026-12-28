@@ -2,8 +2,8 @@ package dev.saeta.milf.blocks.clay_molds.medium.anvil_molds.fired;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -24,12 +24,12 @@ public class AnvilMoldBlockEntityRenderer implements BlockEntityRenderer<AnvilMo
 
     private static BlockRenderDispatcher blockRenderDispatcher;
 
-    private final static float MIN_X = (float) 5 /16;
-    private final static float MAX_X = (float) 11 /16;
-    private final static float MIN_Z = (float) 5 /16;
-    private final static float MAX_Z = (float) 11 /16;
-    private final static float MIN_Y = (float) 2 /16;
-    private final static float MAX_Y = (float) 10 /16;
+    private final static float MIN_X = (float) 5 / 16;
+    private final static float MAX_X = (float) 11 / 16;
+    private final static float MIN_Z = (float) 5 / 16;
+    private final static float MAX_Z = (float) 11 / 16;
+    private final static float MIN_Y = (float) 2 / 16;
+    private final static float MAX_Y = (float) 10 / 16;
 
     private final RandomSource randomSource = RandomSource.create();
     private final static ResourceLocation CASTING_TEXTURE = MILostFavor.locate("block/overlay/bronze_casting");
@@ -44,7 +44,7 @@ public class AnvilMoldBlockEntityRenderer implements BlockEntityRenderer<AnvilMo
 
         float progress = blockEntity.isSolidifying() ? blockEntity.getInterpolatedClientProgress(partialTick) : 1f;
 
-        if(!fluidTank.isEmpty()){
+        if (!fluidTank.isEmpty()) {
 
             FluidStack fluidStack = fluidTank.getFluid().copy();
 
@@ -57,7 +57,7 @@ public class AnvilMoldBlockEntityRenderer implements BlockEntityRenderer<AnvilMo
             float maxY = MIN_Y + (percent * (MAX_Y - MIN_Y)) - 0.01f;
 
             int color = extensions.getTintColor(fluidStack);
-            if(blockEntity.isSolidifying()) color = RenderUtil.modifyAlpha(color, 1f - progress);
+            if (blockEntity.isSolidifying()) color = RenderUtil.modifyAlpha(color, 1f - progress);
 
             VertexConsumer consumer = bufferSource.getBuffer(RenderType.translucent());
             Matrix4f matrix = poseStack.last().pose();
@@ -78,7 +78,7 @@ public class AnvilMoldBlockEntityRenderer implements BlockEntityRenderer<AnvilMo
 
         ItemStack stack0 = blockEntity.isSolidifying() ? blockEntity.getCurrentOutput() : blockEntity.getItemHandler().getStackInSlot(0);
 
-        if(!stack0.isEmpty()){
+        if (!stack0.isEmpty()) {
             for (int i = 0; i < stack0.getCount(); i++) {
 
                 renderAnvil(progress, blockEntity, poseStack, packedLight, packedOverlay, bufferSource, fluidTank);
@@ -87,8 +87,7 @@ public class AnvilMoldBlockEntityRenderer implements BlockEntityRenderer<AnvilMo
         }
     }
 
-    private void renderAnvil(float progress, AnvilMoldBlockEntity blockEntity, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, FluidTank fluidTank){
-
+    private void renderAnvil(float progress, AnvilMoldBlockEntity blockEntity, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, FluidTank fluidTank) {
 
 
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(CASTING_TEXTURE);
@@ -98,7 +97,7 @@ public class AnvilMoldBlockEntityRenderer implements BlockEntityRenderer<AnvilMo
         float maxY = MAX_Y - 0.01f;
 
         int color = 0xFFFFFFFF;
-        if(blockEntity.isSolidifying()) color = RenderUtil.modifyAlpha(color, progress);
+        if (blockEntity.isSolidifying()) color = RenderUtil.modifyAlpha(color, progress);
 
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.translucent());
         Matrix4f matrix = poseStack.last().pose();

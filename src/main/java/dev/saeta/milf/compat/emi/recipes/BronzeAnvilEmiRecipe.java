@@ -29,7 +29,7 @@ public class BronzeAnvilEmiRecipe implements EmiRecipe {
     public final float maxHit;
     public final Ingredient tool;
 
-    public BronzeAnvilEmiRecipe(RecipeHolder<AnvilRecipe> holder){
+    public BronzeAnvilEmiRecipe(RecipeHolder<AnvilRecipe> holder) {
         AnvilRecipe bronzeAnvilRecipe = holder.value();
 
         this.input = bronzeAnvilRecipe.input();
@@ -88,11 +88,11 @@ public class BronzeAnvilEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.BRONZE_ANVIL, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 7,25, EmiSlot.BRONZE));
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 23,2, EmiSlot.BRONZE).recipeContext(this));
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 39,25, EmiSlot.BRONZE).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 7, 25, EmiSlot.BRONZE));
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 23, 2, EmiSlot.BRONZE).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 39, 25, EmiSlot.BRONZE).recipeContext(this));
 
-        widgets.add(new NumberTextWidget(26,34,0xFF4e2d16, () -> maxHit).onlyPercentages()).tooltip(((something, noIdea) -> Collections.singletonList(
+        widgets.add(new NumberTextWidget(26, 34, 0xFF4e2d16, () -> maxHit).onlyPercentages()).tooltip(((something, noIdea) -> Collections.singletonList(
                 ClientTooltipComponent.create(
                         Component.translatable("emi.category.milf.anvil.max_hit", String.format("%.0f", maxHit * 100)).getVisualOrderText()
                 )

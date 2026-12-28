@@ -41,14 +41,14 @@ public class StoneNoseItem extends Item {
 
         Deposit deposit = level.registryAccess().registry(MILFRegistryKeys.DEPOSITS).map(registry -> registry.get(depositId)).orElse(null);
 
-        if(deposit == null){
+        if (deposit == null) {
             return stack;
         }
 
-        if(level instanceof ServerLevel serverLevel){
+        if (level instanceof ServerLevel serverLevel) {
             var deposits = DepositUtil.getAllDepositsInRange(new Deposit[]{deposit}, livingEntity.getOnPos(), serverLevel, 666);
 
-            if(livingEntity instanceof ServerPlayer serverPlayer){
+            if (livingEntity instanceof ServerPlayer serverPlayer) {
                 PacketDistributor.sendToPlayer(serverPlayer, new DepositsScanPayload(deposits));
 
             }
@@ -96,18 +96,18 @@ public class StoneNoseItem extends Item {
 
     }
 
-    private static class ClientName{
-        private static Component getDepositName(ItemStack stack,  ResourceLocation depositId){
+    private static class ClientName {
+        private static Component getDepositName(ItemStack stack, ResourceLocation depositId) {
             Component baseName = Component.translatable("item.milf.stone_nose");
 
             ClientLevel level = Minecraft.getInstance().level;
-            if(level == null){
+            if (level == null) {
                 return baseName;
             }
 
             Deposit deposit = level.registryAccess().registry(MILFRegistryKeys.DEPOSITS).map(registry -> registry.get(depositId)).orElse(null);
 
-            if(deposit == null){
+            if (deposit == null) {
                 return baseName;
             }
 

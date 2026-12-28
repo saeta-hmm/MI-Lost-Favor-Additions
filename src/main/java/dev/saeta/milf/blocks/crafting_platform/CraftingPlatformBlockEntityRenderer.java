@@ -3,9 +3,9 @@ package dev.saeta.milf.blocks.crafting_platform;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.registries.client.MILFModelLayerLocations;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -36,7 +36,6 @@ import java.util.List;
 public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<CraftingPlatformBlockEntity> {
 
 
-
     private static final ResourceLocation TEXTURE = MILostFavor.locate("textures/block/crafting_platform.png");
     private static ItemRenderer itemRenderer;
     private static BlockRenderDispatcher blockRenderDispatcher;
@@ -62,15 +61,15 @@ public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<
 
         poseStack.pushPose();
 
-        poseStack.scale(-1,-1,1f);
+        poseStack.scale(-1, -1, 1f);
 
         base.render(poseStack, vertexConsumer, packedLight, packedOverlay);
 
-        poseStack.translate(-0.5f,-0.5f,0.5f);
+        poseStack.translate(-0.5f, -0.5f, 0.5f);
 
         float useProgress = RenderUtil.EasingFunctions.easeInBack(blockEntity.getInterpolatedClientUseProgress());
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(useProgress* 3f));
+        poseStack.mulPose(Axis.YP.rotationDegrees(useProgress * 3f));
 
         float spinDegrees = blockEntity.getInterpolatedClientSpinDegrees(partialTick);
 
@@ -78,7 +77,7 @@ public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<
 
         poseStack.mulPose(Axis.YP.rotationDegrees(spinDegrees));
 
-        poseStack.translate(0.5f,0.5f,-0.5f);
+        poseStack.translate(0.5f, 0.5f, -0.5f);
 
         platform.render(poseStack, vertexConsumer, packedLight, packedOverlay);
 
@@ -89,30 +88,30 @@ public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<
 
         poseStack.pushPose();
 
-        poseStack.translate(0.5f,0.5f,0.5f);
+        poseStack.translate(0.5f, 0.5f, 0.5f);
 
         poseStack.mulPose(Axis.YN.rotationDegrees(useProgress * 3f));
         poseStack.mulPose(Axis.YN.rotationDegrees(spinDegrees));
 
-        poseStack.translate(-0.5f,-0.5f,-0.5f);
+        poseStack.translate(-0.5f, -0.5f, -0.5f);
 
-        if(blockEntity.getCurrentOutput().isEmpty()){
+        if (blockEntity.getCurrentOutput().isEmpty()) {
             for (int i = 0; i < blockEntity.getContainerSize(); i++) {
-                ItemStack stack =  blockEntity.getItem(i);
-                if(stack.isEmpty()) continue;
+                ItemStack stack = blockEntity.getItem(i);
+                if (stack.isEmpty()) continue;
 
                 poseStack.pushPose();
                 //  poseStack.translate(0.25, 0 ,0.25);
-                poseStack.translate((i % 3 + 0.5) / 3f,(i / 9 + 0.5) / 3f + 3 /16f,((i / 3) % 3 + 0.5) / 3f);
+                poseStack.translate((i % 3 + 0.5) / 3f, (i / 9 + 0.5) / 3f + 3 / 16f, ((i / 3) % 3 + 0.5) / 3f);
 
                 poseStack.scale(0.32f, 0.32f, 0.32f);
 
-                if(blockEntity.getClientSelectedGridPos() != null && blockEntity.gentIndexFromGridPos(blockEntity.getClientSelectedGridPos()) == i) {
-                    float sizeFloat = 1f - RenderUtil.EasingFunctions.easeInOutExpo(RenderUtil.mapProgressTo010(blockEntity.getInterpolatedSelectProgress(partialTick)))  ;
+                if (blockEntity.getClientSelectedGridPos() != null && blockEntity.gentIndexFromGridPos(blockEntity.getClientSelectedGridPos()) == i) {
+                    float sizeFloat = 1f - RenderUtil.EasingFunctions.easeInOutExpo(RenderUtil.mapProgressTo010(blockEntity.getInterpolatedSelectProgress(partialTick)));
                     poseStack.scale(0.7f + 0.22f * sizeFloat, 0.7f + 0.22f * sizeFloat, 0.7f + 0.22f * sizeFloat);
                 }
 
-                if(blockEntity.getItemRotation(i) != null){
+                if (blockEntity.getItemRotation(i) != null) {
                     poseStack.mulPose(Axis.YP.rotation(blockEntity.getItemRotation(i)));
                 }
 
@@ -132,20 +131,20 @@ public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<
         } else {
             ItemStack currentOutput = blockEntity.getCurrentOutput();
 
-            if(currentOutput.getItem() instanceof BlockItem blockItem){
+            if (currentOutput.getItem() instanceof BlockItem blockItem) {
                 Block block = blockItem.getBlock();
 
                 BlockState blockToRender = block.defaultBlockState();
 
                 poseStack.pushPose();
 
-                poseStack.translate(0.5f,0.5f,0.5f);
+                poseStack.translate(0.5f, 0.5f, 0.5f);
 
                 poseStack.mulPose(Axis.YP.rotationDegrees(blockEntity.getLastDirection().getOpposite().toYRot()));
 
-                poseStack.translate(-0.5f,-0.5f,-0.5f);
+                poseStack.translate(-0.5f, -0.5f, -0.5f);
 
-                poseStack.translate(0.001, 3/16f, 0.001);
+                poseStack.translate(0.001, 3 / 16f, 0.001);
                 poseStack.scale(0.9985f, 1f, 0.9985f);
 
                 List<RenderType> renderTypes = blockRenderDispatcher.getBlockModel(blockToRender).getRenderTypes(blockToRender, randomSource, ModelData.EMPTY).asList();
@@ -155,7 +154,7 @@ public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<
 
                 BlockPos pos = blockEntity.getBlockPos();
 
-                if(level != null){
+                if (level != null) {
                     blockRenderDispatcher.getModelRenderer().tesselateBlock(
                             level,
                             blockRenderDispatcher.getBlockModel(blockToRender),
@@ -178,14 +177,12 @@ public class CraftingPlatformBlockEntityRenderer implements BlockEntityRenderer<
         }
 
 
-
         poseStack.popPose();
-
 
 
     }
 
-    public static LayerDefinition createLayer(){
+    public static LayerDefinition createLayer() {
         MeshDefinition meshDefinition = new MeshDefinition();
         PartDefinition root = meshDefinition.getRoot();
 

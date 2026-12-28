@@ -36,6 +36,13 @@ file="META-INF/accesstransformer.cfg"
     side="BOTH"
 
 [[dependencies."${mod_id}"]]
+    modId = "handbaglib"
+    type = "required"
+    versionRange = "${handbaglib_version_range}"
+    ordering="NONE"
+    side = "BOTH"
+
+[[dependencies."${mod_id}"]]
     modId = "modern_industrialization"
     type = "required"
     versionRange = "${modern_industrialization_version_range}"
@@ -60,13 +67,6 @@ file="META-INF/accesstransformer.cfg"
     modId = "astages"
     type = "required"
     versionRange = "${astages_version_range}"
-    ordering = "NONE"
-    side = "BOTH"
-
-[[dependencies."${mod_id}"]]
-    modId = "immersiveengineering"
-    type = "required"
-    versionRange = "${immersiveengineering_version_range}"
     ordering = "NONE"
     side = "BOTH"
 

@@ -9,7 +9,6 @@ import net.neoforged.neoforge.registries.RegistryBuilder;
 public class MILFRegistries {
 
 
-
     private static <T> Registry<T> register(ResourceKey<? extends Registry<T>> key, boolean synced) {
         return new RegistryBuilder<>(key).sync(synced).create();
     }

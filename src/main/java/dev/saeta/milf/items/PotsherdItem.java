@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
-public class PotsherdItem extends Item{
+public class PotsherdItem extends Item {
     public PotsherdItem(Properties properties) {
         super(properties);
     }
@@ -17,7 +17,7 @@ public class PotsherdItem extends Item{
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
 
-        return  stack;
+        return stack;
     }
 
     @Override

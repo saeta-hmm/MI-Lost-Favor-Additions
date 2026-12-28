@@ -1,5 +1,6 @@
 package dev.saeta.milf.networking.payloads;
 
+import dev.saeta.handbaglib.util.RecipeUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.shapeable_blocks.chisel.ChiseledBlockEntity;
 import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlockEntity;
@@ -8,7 +9,6 @@ import dev.saeta.milf.recipes.SingleRecipeInput;
 import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFItemTags;
 import dev.saeta.milf.registries.MILFRecipeTypes;
-import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -33,7 +33,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 
-public record ShapingStartPayload(BlockPos pos, Direction face, ShapingType shapingType) implements CustomPacketPayload {
+public record ShapingStartPayload(BlockPos pos, Direction face,
+                                  ShapingType shapingType) implements CustomPacketPayload {
 
     public final static Type<ShapingStartPayload> TYPE = new Type<>(MILostFavor.locate("shaping_start"));
 
@@ -61,16 +62,16 @@ public record ShapingStartPayload(BlockPos pos, Direction face, ShapingType shap
 
             ItemStack blockItemStack = new ItemStack(state.getBlock());
 
-            switch (payload.shapingType){
+            switch (payload.shapingType) {
                 case CHISEL -> {
                     boolean isValidChiselInput = recipeManager.getAllRecipesFor(MILFRecipeTypes.CHISEL).stream()
                             .map(holder -> holder.value().input())
                             .anyMatch(ingredient -> ingredient.test(blockItemStack));
 
-                    if(isValidChiselInput){
+                    if (isValidChiselInput) {
                         level.setBlock(pos, MILFBlocks.CHISELED_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL);
 
-                        if(level.getBlockEntity(pos) instanceof ChiseledBlockEntity chiseledBlockEntity){
+                        if (level.getBlockEntity(pos) instanceof ChiseledBlockEntity chiseledBlockEntity) {
 
                             chiseledBlockEntity.setInputBlockItem(blockItemStack);
 
@@ -84,10 +85,10 @@ public record ShapingStartPayload(BlockPos pos, Direction face, ShapingType shap
                     var recipeInput = new SingleRecipeInput(blockItemStack);
                     var chiselHitRecipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.CHISEL_HIT, recipeInput);
 
-                    if(chiselHitRecipe.isPresent()){
+                    if (chiselHitRecipe.isPresent()) {
                         BlockState replaceState = Blocks.AIR.defaultBlockState();
                         ItemStack outputBlockItem = chiselHitRecipe.get().value().outputBlock();
-                        if(!outputBlockItem.isEmpty() && outputBlockItem.getItem() instanceof BlockItem blockItem){
+                        if (!outputBlockItem.isEmpty() && outputBlockItem.getItem() instanceof BlockItem blockItem) {
                             replaceState = blockItem.getBlock().getStateForPlacement(new BlockPlaceContext(
                                     level,
                                     player,
@@ -101,7 +102,7 @@ public record ShapingStartPayload(BlockPos pos, Direction face, ShapingType shap
                                     )
                             ));
 
-                            if(replaceState == null) replaceState = blockItem.getBlock().defaultBlockState();
+                            if (replaceState == null) replaceState = blockItem.getBlock().defaultBlockState();
                         }
                         level.setBlock(pos, replaceState, Block.UPDATE_ALL);
 
@@ -138,10 +139,10 @@ public record ShapingStartPayload(BlockPos pos, Direction face, ShapingType shap
                             .map(holder -> holder.value().input())
                             .anyMatch(ingredient -> ingredient.test(blockItemStack));
 
-                    if(isValidPotteryInput){
+                    if (isValidPotteryInput) {
                         level.setBlock(pos, MILFBlocks.MOLDED_BLOCK.get().defaultBlockState(), Block.UPDATE_ALL);
 
-                        if(level.getBlockEntity(pos) instanceof MoldedBlockEntity moldedBlockEntity){
+                        if (level.getBlockEntity(pos) instanceof MoldedBlockEntity moldedBlockEntity) {
 
                             moldedBlockEntity.setCurrentInputBlockItem(blockItemStack);
 
@@ -151,10 +152,6 @@ public record ShapingStartPayload(BlockPos pos, Direction face, ShapingType shap
                     }
                 }
             }
-
-
-
-
 
 
         };

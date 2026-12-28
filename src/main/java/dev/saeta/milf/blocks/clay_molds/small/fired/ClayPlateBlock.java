@@ -19,7 +19,7 @@ public class ClayPlateBlock extends AbstractClayPlateBlock {
     public static final MapCodec<ClayPlateBlock> CODEC = simpleCodec(ClayPlateBlock::new);
 
     public ClayPlateBlock(Properties properties) {
-        super(properties.strength(0.6f,2).sound(SoundType.DECORATED_POT));
+        super(properties.strength(0.6f, 2).sound(SoundType.DECORATED_POT));
     }
 
 
@@ -28,7 +28,7 @@ public class ClayPlateBlock extends AbstractClayPlateBlock {
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
 
     }
@@ -43,7 +43,7 @@ public class ClayPlateBlock extends AbstractClayPlateBlock {
         return new ClayPlateBlockEntity(pos, state);
     }
 
-    public static class ClayPlateItem extends AbstractClayPlateBlockItem{
+    public static class ClayPlateItem extends AbstractClayPlateBlockItem {
 
         public ClayPlateItem(Block block, Properties properties) {
             super(block, properties.stacksTo(1));

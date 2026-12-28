@@ -58,7 +58,7 @@ public record MIUpgraderRecipe(
         return MILFRecipeTypes.MI_UPGRADER;
     }
 
-    public static class Serializer implements RecipeSerializer<MIUpgraderRecipe>{
+    public static class Serializer implements RecipeSerializer<MIUpgraderRecipe> {
 
 
         private final static MapCodec<MIUpgraderRecipe> CODEC = RecordCodecBuilder.mapCodec(miUpgraderRecipeInstance -> miUpgraderRecipeInstance.group(

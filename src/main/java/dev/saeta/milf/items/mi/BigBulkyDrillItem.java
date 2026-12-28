@@ -46,17 +46,17 @@ public class BigBulkyDrillItem extends MILFAbstractSteamDrillItem {
     @Override
     public @Nullable Area getArea(BlockGetter level, Player player, ItemStack stack, boolean rayTraceOnly) {
 
-        if(!should5by3(stack, player)){
+        if (!should5by3(stack, player)) {
             return null;
         }
 
         Vec3 lookVec = player.getViewVector(0);
 
-        if(!rayTraceOnly){
+        if (!rayTraceOnly) {
             ClickedBlock clickedBlock = lastClickedBlock.get(player);
             if (clickedBlock != null) {
                 Area area = getArea(clickedBlock.pos(), clickedBlock.face(), lookVec);
-                if(checkIfMineableInArea(level, area)) return area;
+                if (checkIfMineableInArea(level, area)) return area;
             }
         }
 
@@ -66,13 +66,13 @@ public class BigBulkyDrillItem extends MILFAbstractSteamDrillItem {
             Direction facing = blockResult.getDirection();
 
             Area area = getArea(blockResult.getBlockPos(), facing, lookVec);
-            if(checkIfMineableInArea(level, area)) return area;
+            if (checkIfMineableInArea(level, area)) return area;
         }
 
         return null;
     }
 
-    private boolean checkIfMineableInArea(BlockGetter level, Area area){
+    private boolean checkIfMineableInArea(BlockGetter level, Area area) {
         if (area == null) return true;
 
         BlockState centerBlockState = level.getBlockState(area.center());
@@ -85,11 +85,11 @@ public class BigBulkyDrillItem extends MILFAbstractSteamDrillItem {
 
     }
 
-    private boolean isBlockMineable(BlockGetter level, BlockState state, BlockPos pos){
+    private boolean isBlockMineable(BlockGetter level, BlockState state, BlockPos pos) {
         return state.isAir() ||
                 state.is(BlockTags.MINEABLE_WITH_PICKAXE) &&
-                ( state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.BASE_STONE_NETHER) ) &&
-                state.getDestroySpeed(level, pos) > 0;
+                        (state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.BASE_STONE_NETHER)) &&
+                        state.getDestroySpeed(level, pos) > 0;
     }
 
     private static Area getArea(BlockPos pos, Direction hitFace, Vec3 lookVec) {
@@ -97,7 +97,7 @@ public class BigBulkyDrillItem extends MILFAbstractSteamDrillItem {
         Vec3 right = GeometryHelper.FACE_RIGHT[faceIndex];
         Vec3 up = GeometryHelper.FACE_UP[faceIndex];
         boolean isSideFace = hitFace.step().y() == 0;
-        if(isSideFace){
+        if (isSideFace) {
             right = right.scale(2);
             int rx = (int) right.x();
             int ry = (int) right.y();
@@ -128,7 +128,6 @@ public class BigBulkyDrillItem extends MILFAbstractSteamDrillItem {
         int dirX = (int) (rSign * right.x() + uSign * up.x());
         int dirY = (int) (rSign * right.y() + uSign * up.y());
         int dirZ = (int) (rSign * right.z() + uSign * up.z());
-
 
 
         return new Area(

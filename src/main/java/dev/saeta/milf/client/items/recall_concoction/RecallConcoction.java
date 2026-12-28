@@ -1,9 +1,9 @@
 package dev.saeta.milf.client.items.recall_concoction;
 
+import dev.saeta.handbaglib.client.ShadersManager;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.ShadersManager;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -26,19 +26,19 @@ public class RecallConcoction {
 
         Player player = Minecraft.getInstance().player;
         shaderProgressPrevTicks = shaderProgressTicks;
-        if(player == null || !(player.getMainHandItem().is(MILFItems.RECALL_CONCOCTION) || player.getOffhandItem().is(MILFItems.RECALL_CONCOCTION))) {
-            if(shaderProgressTicks > 0) {
+        if (player == null || !(player.getMainHandItem().is(MILFItems.RECALL_CONCOCTION) || player.getOffhandItem().is(MILFItems.RECALL_CONCOCTION))) {
+            if (shaderProgressTicks > 0) {
                 shaderProgressTicks -= 4;
-                if(shaderProgressTicks <= 0) {
+                if (shaderProgressTicks <= 0) {
                     shaderProgressTicks = 0;
                 }
             }
             return;
         }
 
-        if(player.isUsingItem()) {
+        if (player.isUsingItem()) {
 
-            if(shaderProgressTicks == 0) {
+            if (shaderProgressTicks == 0) {
                 var shaderInstance = new ShadersManager.TickingShaderInstance(SHADER, () -> {
 
                     float prevProgress = (float) shaderProgressPrevTicks / MAX_USE_TICKS;
@@ -47,7 +47,7 @@ public class RecallConcoction {
                     return RenderUtil.lerpClient(prevProgress, progress);
                 }, MAX_USE_TICKS
                 ).setPostChainHAndler((postChain, progress) -> {
-                    if(progress > 0){
+                    if (progress > 0) {
                         postChain.setUniform("Intensity", progress);
                         return true;
                     }
@@ -58,14 +58,14 @@ public class RecallConcoction {
                 ShadersManager.pushNewInstance(shaderInstance);
             }
 
-            if(shaderProgressTicks < MAX_USE_TICKS) {
+            if (shaderProgressTicks < MAX_USE_TICKS) {
                 shaderProgressTicks++;
             }
 
         } else {
-            if(shaderProgressTicks > 0) {
+            if (shaderProgressTicks > 0) {
                 shaderProgressTicks -= 4;
-                if(shaderProgressTicks <= 0) {
+                if (shaderProgressTicks <= 0) {
                     shaderProgressTicks = 0;
                 }
             }

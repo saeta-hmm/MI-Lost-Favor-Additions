@@ -83,8 +83,8 @@ public class ClayCrucibleEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.CLAY_CRUCIBLE, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 14,14, EmiSlot.CRUCIBLE_WIDE));
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 14,32, EmiSlot.CRUCIBLE_WIDE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 14, 14, EmiSlot.CRUCIBLE_WIDE));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 14, 32, EmiSlot.CRUCIBLE_WIDE));
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.CLAY_CRUCIBLE, 76, 0));
 
@@ -92,7 +92,7 @@ public class ClayCrucibleEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.CRUCIBLE, 59, 28, time));
 
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 61,9, EmiSlot.WOOD).withPointer(
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 61, 9, EmiSlot.WOOD).withPointer(
                 new EmiSlotPointer(EmiSlotPointer.Type.WOOD, EmiSlotPointer.Corner.TOP_LEFT)
         ));
 

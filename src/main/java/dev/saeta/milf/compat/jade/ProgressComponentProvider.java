@@ -10,7 +10,7 @@ import snownee.jade.api.view.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract sealed class ProgressComponentProvider <S, C>
+public abstract sealed class ProgressComponentProvider<S, C>
         implements IServerExtensionProvider<S>, IClientExtensionProvider<S, C> {
 
     @Override

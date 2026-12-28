@@ -17,7 +17,6 @@ public class FirePitBlockItem extends BlockItem {
     }
 
 
-
     @Override
     public InteractionResult useOn(UseOnContext context) {
         InteractionResult interactionresult = place(new FirePitBlockPlaceContext(context));
@@ -40,7 +39,7 @@ public class FirePitBlockItem extends BlockItem {
     }
 
 
-    private static class FirePitBlockPlaceContext extends BlockPlaceContext{
+    private static class FirePitBlockPlaceContext extends BlockPlaceContext {
 
         public FirePitBlockPlaceContext(UseOnContext context) {
             super(context);

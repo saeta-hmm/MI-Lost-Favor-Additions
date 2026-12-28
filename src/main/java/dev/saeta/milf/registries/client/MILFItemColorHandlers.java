@@ -14,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 public class MILFItemColorHandlers {
 
     @SubscribeEvent
-    public static void registerItemColorHandlers(RegisterColorHandlersEvent.Item event){
+    public static void registerItemColorHandlers(RegisterColorHandlersEvent.Item event) {
         registerMold(MILFBlocks.CLAY_CRUCIBLE, event);
 
         registerMold(MILFBlocks.CLAY_MOLD_HAMMER, event);
@@ -26,7 +26,7 @@ public class MILFItemColorHandlers {
 
     }
 
-    private static void registerMold(DeferredBlock<? extends Block> block, RegisterColorHandlersEvent.Item event){
+    private static void registerMold(DeferredBlock<? extends Block> block, RegisterColorHandlersEvent.Item event) {
         event.register(new DynamicFluidContainerModel.Colors(), block.get().asItem());
     }
 

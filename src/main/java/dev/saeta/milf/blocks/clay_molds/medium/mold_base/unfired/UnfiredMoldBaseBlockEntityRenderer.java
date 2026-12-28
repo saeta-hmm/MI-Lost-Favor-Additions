@@ -27,12 +27,12 @@ public class UnfiredMoldBaseBlockEntityRenderer implements BlockEntityRenderer<U
     private static BlockRenderDispatcher blockRenderDispatcher;
     private final RandomSource randomSource = RandomSource.create();
 
-    protected final static float MIN_X = (float) 5 /16;
-    protected final static float MAX_X = (float) 11 /16;
-    protected final static float MIN_Z = (float) 5 /16;
-    protected final static float MAX_Z = (float) 11 /16;
-    protected final static float MIN_Y = (float) 1 /16;
-    protected final static float MAX_Y = (float) 4.015 /16;
+    protected final static float MIN_X = (float) 5 / 16;
+    protected final static float MAX_X = (float) 11 / 16;
+    protected final static float MIN_Z = (float) 5 / 16;
+    protected final static float MAX_Z = (float) 11 / 16;
+    protected final static float MIN_Y = (float) 1 / 16;
+    protected final static float MAX_Y = (float) 4.015 / 16;
 
     public UnfiredMoldBaseBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
         blockRenderDispatcher = context.getBlockRenderDispatcher();
@@ -45,9 +45,9 @@ public class UnfiredMoldBaseBlockEntityRenderer implements BlockEntityRenderer<U
 
         ItemStack stack = itemHandler.getStackInSlot(0);
 
-        if(!stack.isEmpty()){
+        if (!stack.isEmpty()) {
 
-            if(stack.getItem() instanceof BlockItem blockItem){
+            if (stack.getItem() instanceof BlockItem blockItem) {
                 renderAnvil(blockEntity, poseStack, bufferSource, packedOverlay, blockItem);
 
             } else {
@@ -63,7 +63,7 @@ public class UnfiredMoldBaseBlockEntityRenderer implements BlockEntityRenderer<U
     private void renderAnvil(UnfiredMoldBaseBlockEntity blockEntity, PoseStack poseStack, MultiBufferSource bufferSource, int packedOverlay, BlockItem blockItem) {
         poseStack.pushPose();
 
-        poseStack.translate(0, -4/16f, 0);
+        poseStack.translate(0, -4 / 16f, 0);
 
         //poseStack.mulPose(Axis.YN.rotationDegrees(90));
 
@@ -77,19 +77,20 @@ public class UnfiredMoldBaseBlockEntityRenderer implements BlockEntityRenderer<U
             case SOUTH -> poseStack.mulPose(Axis.XN.rotationDegrees(90));
             case EAST -> poseStack.mulPose(Axis.ZP.rotationDegrees(90));
             case WEST -> poseStack.mulPose(Axis.ZN.rotationDegrees(90));
-            default -> {}
+            default -> {
+            }
         }
 
         poseStack.scale(0.9f, 0.9f, 0.9f);
 
         poseStack.translate(-0.5, -0.5, -0.5);
 
-        poseStack.translate(0, 3/16f, 0);
+        poseStack.translate(0, 3 / 16f, 0);
 
         Level level = blockEntity.getLevel();
         BlockPos pos = blockEntity.getBlockPos().above();
 
-        if(level != null){
+        if (level != null) {
             blockRenderDispatcher.getModelRenderer().tesselateBlock(
                     level,
                     blockRenderDispatcher.getBlockModel(blockToRender),
@@ -110,14 +111,14 @@ public class UnfiredMoldBaseBlockEntityRenderer implements BlockEntityRenderer<U
         poseStack.popPose();
     }
 
-    protected void renderSingleItem(ItemStack stack,int index, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, UnfiredMoldBaseBlockEntity blockEntity){
+    protected void renderSingleItem(ItemStack stack, int index, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, UnfiredMoldBaseBlockEntity blockEntity) {
 
 
         poseStack.pushPose();
 
         Direction direction = blockEntity.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
 
-        if(stack.is(MILFItems.STONE_ROD)){
+        if (stack.is(MILFItems.STONE_ROD)) {
             applyRodTransforms(direction, poseStack, 4, index);
         } else {
             applyBrickTransforms(direction, poseStack, 3, index);
@@ -208,7 +209,7 @@ public class UnfiredMoldBaseBlockEntityRenderer implements BlockEntityRenderer<U
                 poseStack.translate(-0.5, -0.5, -0.5);
 
                 poseStack.translate(10.5 / 16f, yOffset, MIN_X + (MAX_X - MIN_X) * ((float) (index) / Math.max(1, slots - 1)));
-                poseStack.scale(1, 1,3);
+                poseStack.scale(1, 1, 3);
 
             }
             case SOUTH -> {

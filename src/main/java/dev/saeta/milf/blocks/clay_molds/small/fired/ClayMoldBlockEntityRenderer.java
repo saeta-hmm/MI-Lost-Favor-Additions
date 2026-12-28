@@ -3,8 +3,8 @@ package dev.saeta.milf.blocks.clay_molds.small.fired;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import dev.saeta.milf.client.render_stuff.AlphaMultiBufferSource;
-import dev.saeta.milf.util.RenderUtil;
+import dev.saeta.handbaglib.util.RenderUtil;
+import dev.saeta.milf.client.rendering.AlphaMultiBufferSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -23,12 +23,12 @@ import org.joml.Matrix4f;
 
 public class ClayMoldBlockEntityRenderer implements BlockEntityRenderer<ClayMoldBlockEntity> {
 
-    private final static float MIN_X = (float) 4 /16;
-    private final static float MAX_X = (float) 12 /16;
-    private final static float MIN_Z = (float) 4 /16;
-    private final static float MAX_Z = (float) 12 /16;
-    private final static float MIN_Y = (float) 1 /16;
-    private final static float MAX_Y = (float) 2.01 /16;
+    private final static float MIN_X = (float) 4 / 16;
+    private final static float MAX_X = (float) 12 / 16;
+    private final static float MIN_Z = (float) 4 / 16;
+    private final static float MAX_Z = (float) 12 / 16;
+    private final static float MIN_Y = (float) 1 / 16;
+    private final static float MAX_Y = (float) 2.01 / 16;
 
     private static ItemRenderer itemRenderer;
 
@@ -43,7 +43,7 @@ public class ClayMoldBlockEntityRenderer implements BlockEntityRenderer<ClayMold
 
         float progress = blockEntity.isSolidifying() ? blockEntity.getInterpolatedClientProgress(partialTick) : 1f;
 
-        if(!fluidTank.isEmpty()){
+        if (!fluidTank.isEmpty()) {
 
             poseStack.pushPose();
             FluidStack fluidStack = fluidTank.getFluid().copy();
@@ -53,17 +53,16 @@ public class ClayMoldBlockEntityRenderer implements BlockEntityRenderer<ClayMold
             TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(extensions.getStillTexture());
 
 
-
             int color = extensions.getTintColor(fluidStack);
             //AlphaMultiBufferSource wrappedBufferSource = new AlphaMultiBufferSource(bufferSource,1f -  progress);
 
-            if(blockEntity.isSolidifying()) color = RenderUtil.modifyAlpha(color, 1f - progress);
+            if (blockEntity.isSolidifying()) color = RenderUtil.modifyAlpha(color, 1f - progress);
 
             VertexConsumer consumer = bufferSource.getBuffer(RenderType.translucent());
             Matrix4f matrix = poseStack.last().pose();
 
             RenderUtil.renderUpFaceWithSprite(
-                consumer,
+                    consumer,
                     matrix,
                     sprite,
                     true,
@@ -79,9 +78,9 @@ public class ClayMoldBlockEntityRenderer implements BlockEntityRenderer<ClayMold
 
         ItemStack stack0 = blockEntity.isSolidifying() ? blockEntity.getCurrentOutput() : blockEntity.getItemHandler().getStackInSlot(0);
 
-        if(!stack0.isEmpty()){
+        if (!stack0.isEmpty()) {
             for (int i = 0; i < stack0.getCount(); i++) {
-                AlphaMultiBufferSource wrappedBufferSource = new AlphaMultiBufferSource(bufferSource,progress);
+                AlphaMultiBufferSource wrappedBufferSource = new AlphaMultiBufferSource(bufferSource, progress);
 
 
                 renderSingleItem(stack0, progress, poseStack, packedLight, packedOverlay, wrappedBufferSource, blockEntity.getLevel());
@@ -90,12 +89,12 @@ public class ClayMoldBlockEntityRenderer implements BlockEntityRenderer<ClayMold
         }
     }
 
-    protected void renderSingleItem(ItemStack stack, float progress, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level){
+    protected void renderSingleItem(ItemStack stack, float progress, PoseStack poseStack, int packedLight, int packedOverlay, MultiBufferSource bufferSource, Level level) {
 
 
         poseStack.pushPose();
 
-        poseStack.translate(0.5, (double) 1.8 / 16 + 1/64f, 1 - 0.5*0.8);
+        poseStack.translate(0.5, (double) 1.8 / 16 + 1 / 64f, 1 - 0.5 * 0.8);
 
         poseStack.mulPose(Axis.XN.rotationDegrees(90));
 

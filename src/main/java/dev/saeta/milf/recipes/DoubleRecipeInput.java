@@ -6,7 +6,7 @@ import net.minecraft.world.item.crafting.RecipeInput;
 public record DoubleRecipeInput(
         ItemStack input1,
         ItemStack input2
-)implements RecipeInput {
+) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return switch (index) {

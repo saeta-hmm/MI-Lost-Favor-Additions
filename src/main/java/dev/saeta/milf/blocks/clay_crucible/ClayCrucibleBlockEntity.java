@@ -66,7 +66,7 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
                 relevantRecipes = recipeManager.getAllRecipesFor(MILFRecipeTypes.CLAY_CRUCIBLE).stream().map(holder -> (CrucibleRecipe) holder.value()).toList();
             }
 
-            for(CrucibleRecipe recipe : relevantRecipes){
+            for (CrucibleRecipe recipe : relevantRecipes) {
                 SizedIngredient thisPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input1() : recipe.input2();
                 SizedIngredient otherPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input2() : recipe.input1();
 
@@ -91,13 +91,13 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
 
             List<CrucibleRecipe> relevantRecipes = List.of();
 
-            if(isKilnPart()){
+            if (isKilnPart()) {
                 relevantRecipes = recipeManager.getAllRecipesFor(MILFRecipeTypes.CLAY_CRUCIBLE_KILN).stream().map(holder -> (CrucibleRecipe) holder.value()).toList();
-            } else if (isDirt()){
+            } else if (isDirt()) {
                 relevantRecipes = recipeManager.getAllRecipesFor(MILFRecipeTypes.CLAY_CRUCIBLE).stream().map(holder -> (CrucibleRecipe) holder.value()).toList();
             }
 
-            for(CrucibleRecipe recipe : relevantRecipes){
+            for (CrucibleRecipe recipe : relevantRecipes) {
                 SizedIngredient thisPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input1() : recipe.input2();
                 SizedIngredient otherPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input2() : recipe.input1();
 
@@ -151,7 +151,7 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
     }
 
     @Override
-    public AbstractBEItemHandler getItemHandler(){
+    public AbstractBEItemHandler getItemHandler() {
         return itemHandler;
     }
 
@@ -185,28 +185,28 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
     }
 
     @Override
-    public boolean isLit(){
+    public boolean isLit() {
         return isLit;
     }
 
-    public boolean isInProgress(){
+    public boolean isInProgress() {
         return progress > 0;
     }
 
-    public boolean isKilnPart(){
+    public boolean isKilnPart() {
         return getBlockState().getValue(ClayCrucibleBlock.KILN_PART);
     }
 
-    public boolean isSealed(){
+    public boolean isSealed() {
         return getBlockState().getValue(ClayCrucibleBlock.SEALED);
     }
 
-    public boolean isDirt(){
+    public boolean isDirt() {
         return getBlockState().getValue(ClayCrucibleBlock.DIRT);
     }
 
     @Override
-    public float getCurrentProgress(){
+    public float getCurrentProgress() {
         return (float) progress / currentRecipeTime;
     }
 
@@ -214,12 +214,12 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
         return isFull;
     }
 
-    public boolean checkAndSetIfFull(){
+    public boolean checkAndSetIfFull() {
         CrucibleRecipe recipe = getCurrentRecipe();
-        if(recipe != null){
+        if (recipe != null) {
 
-            if(isKilnPart()){
-                if(isSealed()){
+            if (isKilnPart()) {
+                if (isSealed()) {
                     setFull(true);
                     setLit(true);
                     currentRecipeTime = recipe.time();
@@ -243,19 +243,19 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
 
     private CrucibleRecipe getCurrentRecipe() {
 
-        if(level == null) return null;
+        if (level == null) return null;
 
         ItemStack inputStack1 = itemHandler.getStackInSlot(INPUT_SLOT_1);
         if (inputStack1.isEmpty()) return null;
         ItemStack inputStack2 = itemHandler.getStackInSlot(INPUT_SLOT_2);
         if (inputStack2.isEmpty()) return null;
 
-        if(isKilnPart()){
+        if (isKilnPart()) {
             ClayCrucibleKilnRecipeInput crucibleKilnRecipeInput = new ClayCrucibleKilnRecipeInput(inputStack1, inputStack2);
 
             var holder = level.getRecipeManager().getRecipeFor(MILFRecipeTypes.CLAY_CRUCIBLE_KILN, crucibleKilnRecipeInput, level);
 
-            if(holder.isPresent()){
+            if (holder.isPresent()) {
                 return holder.get().value();
             }
 
@@ -263,9 +263,9 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
         } else {
             ClayCrucibleRecipeInput clayCrucibleRecipeInput = new ClayCrucibleRecipeInput(inputStack1, inputStack2);
 
-            var holder =  level.getRecipeManager().getRecipeFor(MILFRecipeTypes.CLAY_CRUCIBLE, clayCrucibleRecipeInput, level);
+            var holder = level.getRecipeManager().getRecipeFor(MILFRecipeTypes.CLAY_CRUCIBLE, clayCrucibleRecipeInput, level);
 
-            if(holder.isPresent()){
+            if (holder.isPresent()) {
                 return holder.get().value();
             }
         }
@@ -273,8 +273,8 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
         return null;
     }
 
-    public void increaseProgress(){
-        if(isKilnPart() && isLit) progress++;
+    public void increaseProgress() {
+        if (isKilnPart() && isLit) progress++;
     }
 
     @Override
@@ -292,17 +292,17 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
         return worldPosition;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, ClayCrucibleBlockEntity clayCrucibleBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, ClayCrucibleBlockEntity clayCrucibleBlockEntity) {
         clayCrucibleBlockEntity.tick();
     }
 
-    private void tick(){
-        if(level == null) return;
-        if(!isLit) return;
+    private void tick() {
+        if (level == null) return;
+        if (!isLit) return;
 
-        if(isKilnPart()){
+        if (isKilnPart()) {
 
-            if(progress >= currentRecipeTime){
+            if (progress >= currentRecipeTime) {
                 progress = 0;
 
                 ItemStack inputStack1 = itemHandler.getStackInSlot(INPUT_SLOT_1);
@@ -312,7 +312,7 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
 
                 Optional<RecipeHolder<ClayCrucibleKilnRecipe>> optionalClayCrucibleKilnRecipeRecipeHolder = level.getRecipeManager().getRecipeFor(MILFRecipeTypes.CLAY_CRUCIBLE_KILN, crucibleKilnRecipeInput, level);
 
-                if(optionalClayCrucibleKilnRecipeRecipeHolder.isEmpty()) {
+                if (optionalClayCrucibleKilnRecipeRecipeHolder.isEmpty()) {
                     isLit = false;
                     isFull = false;
 
@@ -326,8 +326,8 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
 
                 fluidTank.setFluid(fluidStack);
 
-                itemHandler.extractItem(INPUT_SLOT_1, clayCrucibleKilnRecipe.input1().count(),false);
-                itemHandler.extractItem(INPUT_SLOT_2, clayCrucibleKilnRecipe.input2().count(),false);
+                itemHandler.extractItem(INPUT_SLOT_1, clayCrucibleKilnRecipe.input1().count(), false);
+                itemHandler.extractItem(INPUT_SLOT_2, clayCrucibleKilnRecipe.input2().count(), false);
 
                 isLit = false;
                 isFull = false;
@@ -336,14 +336,14 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
                 return;
             }
 
-            if(progress %10 == 0){
+            if (progress % 10 == 0) {
                 setChanged();
             }
 
-        }else{
+        } else {
             progress++;
 
-            if(progress >= currentRecipeTime){
+            if (progress >= currentRecipeTime) {
                 progress = 0;
 
                 ItemStack inputStack = itemHandler.getStackInSlot(INPUT_SLOT_1);
@@ -353,7 +353,7 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
 
                 Optional<RecipeHolder<ClayCrucibleRecipe>> optionalClayCrucibleRecipeRecipeHolder = level.getRecipeManager().getRecipeFor(MILFRecipeTypes.CLAY_CRUCIBLE, clayCrucibleRecipeInput, level);
 
-                if(optionalClayCrucibleRecipeRecipeHolder.isEmpty()) {
+                if (optionalClayCrucibleRecipeRecipeHolder.isEmpty()) {
                     isLit = false;
                     isFull = false;
 
@@ -367,8 +367,8 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
 
                 fluidTank.setFluid(fluidStack);
 
-                itemHandler.extractItem(INPUT_SLOT_1,clayCrucibleRecipe.input1().count(),false);
-                itemHandler.extractItem(INPUT_SLOT_2,clayCrucibleRecipe.input2().count(),false);
+                itemHandler.extractItem(INPUT_SLOT_1, clayCrucibleRecipe.input1().count(), false);
+                itemHandler.extractItem(INPUT_SLOT_2, clayCrucibleRecipe.input2().count(), false);
 
                 isLit = false;
                 isFull = false;
@@ -377,7 +377,7 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
                 return;
             }
 
-            if(progress %10 == 0){
+            if (progress % 10 == 0) {
                 setChanged();
             }
         }
@@ -408,7 +408,7 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
             fluidTank.readFromNBT(registries, tag.getCompound("fluid"));
         }
 
-        if(tag.contains("isFull")){
+        if (tag.contains("isFull")) {
             isFull = tag.getBoolean("isFull");
         }
 
@@ -430,7 +430,7 @@ public class ClayCrucibleBlockEntity extends ItemHandlerBlockEntity implements F
     protected void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
 
-        if(!fluidTank.isEmpty()){
+        if (!fluidTank.isEmpty()) {
             components.set(MILFDataComponents.FLUID, SimpleFluidContent.copyOf(fluidTank.getFluid()));
         }
 

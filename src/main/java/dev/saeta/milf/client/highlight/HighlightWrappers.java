@@ -10,11 +10,11 @@ public class HighlightWrappers {
     public static class HighlightMultiBufferSource implements MultiBufferSource {
 
         private final MultiBufferSource multiBufferSource;
-        private int red,green,blue;
+        private int red, green, blue;
 
         @Override
         public VertexConsumer getBuffer(RenderType renderType) {
-            return new HighlightVertexConsumer(multiBufferSource.getBuffer(new HighlightRenderType(renderType)),  red, green, blue);
+            return new HighlightVertexConsumer(multiBufferSource.getBuffer(new HighlightRenderType(renderType)), red, green, blue);
         }
 
         public HighlightMultiBufferSource(MultiBufferSource multiBufferSource) {
@@ -22,7 +22,7 @@ public class HighlightWrappers {
             setColor(0xFFFFFF);
         }
 
-        public void setColor(int color){
+        public void setColor(int color) {
             this.red = (color >> 16) & 0xFF;
             this.green = (color >> 8) & 0xFF;
             this.blue = color & 0xFF;
@@ -38,7 +38,7 @@ public class HighlightWrappers {
                     renderType.bufferSize(),
                     renderType.affectsCrumbling(),
                     renderType.sortOnUpload(),
-                    ()->{
+                    () -> {
                         renderType.setupRenderState();
                         RenderSystem.setShader(() -> HighlightRenderer.highlightShader);
                     },

@@ -2,13 +2,13 @@ package dev.saeta.milf.client.items.stone_nose;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.client.ShadersManager;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.AbstractUsableItemHandler;
-import dev.saeta.milf.client.ShadersManager;
 import dev.saeta.milf.items.StoneNoseItem;
 import dev.saeta.milf.networking.payloads.StoneNoseUsePayload;
 import dev.saeta.milf.registries.MILFItemTags;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -41,7 +41,7 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public void handleInteractions(InputEvent.MouseButton.InteractionKeyMappingTriggered event) {
-        if(isPrimed && event.getHand() == InteractionHand.OFF_HAND) {
+        if (isPrimed && event.getHand() == InteractionHand.OFF_HAND) {
             event.setSwingHand(false);
             event.setCanceled(true);
         }
@@ -51,9 +51,9 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
     public void onTick() {
         shaderProgressPrevTicks = shaderProgressTicks;
         super.onTick();
-        if(isHoldingLMB && isPrimed){
+        if (isHoldingLMB && isPrimed) {
 
-            if(shaderProgressTicks == 0) {
+            if (shaderProgressTicks == 0) {
                 var shaderInstance = new ShadersManager.TickingShaderInstance(SHADER, () -> {
 
                     float prevProgress = (float) shaderProgressPrevTicks / MAX_SHADER_TICKS;
@@ -65,7 +65,7 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
                     return progress;
                 }, maxUseTicks
                 ).setPostChainHAndler((postChain, progress) -> {
-                    if(progress > 0){
+                    if (progress > 0) {
                         postChain.setUniform("Intensity", progress);
                         return true;
                     }
@@ -76,18 +76,18 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
                 ShadersManager.pushNewInstance(shaderInstance);
             }
 
-            if(useTicks < maxUseTicks){
+            if (useTicks < maxUseTicks) {
                 useTicks++;
             }
 
-            if(shaderProgressTicks < maxUseTicks){
+            if (shaderProgressTicks < maxUseTicks) {
                 shaderProgressTicks++;
             }
 
-            if(useTicks == maxUseTicks * 3/4) {
+            if (useTicks == maxUseTicks * 3 / 4) {
                 Minecraft.getInstance().player.playSound(SoundEvents.SNIFFER_SNIFFING);
             }
-            if(useTicks == maxUseTicks ) {
+            if (useTicks == maxUseTicks) {
                 useTicks = 0;
                 Minecraft.getInstance().player.playSound(SoundEvents.TURTLE_AMBIENT_LAND, 1.9f, 1.4f);
                 PacketDistributor.sendToServer(new StoneNoseUsePayload());
@@ -96,9 +96,9 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
                 prepareAnimationProgress = 0;
             }
         } else {
-            if(shaderProgressTicks > 0) {
+            if (shaderProgressTicks > 0) {
                 shaderProgressTicks -= 7;
-                if(shaderProgressTicks <= 0) {
+                if (shaderProgressTicks <= 0) {
                     shaderProgressTicks = 0;
                 }
             }
@@ -107,7 +107,7 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public boolean onLeftClick(boolean isPress) {
-        if(!isPress){
+        if (!isPress) {
             useTicks = 0;
         }
         return super.onLeftClick(isPress);
@@ -196,26 +196,25 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
 
         poseStack.pushPose();
 
-        if(easedUseProgress < 0.5){
-            poseStack.translate(0.01*Math.sin(interpolatedUseProgress*170),0.01*Math.sin(interpolatedUseProgress*130),0.01*Math.sin(interpolatedUseProgress*190));
+        if (easedUseProgress < 0.5) {
+            poseStack.translate(0.01 * Math.sin(interpolatedUseProgress * 170), 0.01 * Math.sin(interpolatedUseProgress * 130), 0.01 * Math.sin(interpolatedUseProgress * 190));
 
         } else {
-            poseStack.translate(0, (easedUseProgress-0.5)*2 * -0.1, (easedUseProgress-0.5)*2 * 0.06);
-            poseStack.mulPose(Axis.XP.rotationDegrees((float) (25 * (easedUseProgress-0.5)*2)));
+            poseStack.translate(0, (easedUseProgress - 0.5) * 2 * -0.1, (easedUseProgress - 0.5) * 2 * 0.06);
+            poseStack.mulPose(Axis.XP.rotationDegrees((float) (25 * (easedUseProgress - 0.5) * 2)));
         }
 
 
-
-        if(interpolatedUseProgress > 0.75) {
-            var localProgress = RenderUtil.EasingFunctions.easeOutExpo17((float) (interpolatedUseProgress-0.75)*4);
-            poseStack.translate(0,-0.5 * (localProgress),-0.5 * (localProgress));
+        if (interpolatedUseProgress > 0.75) {
+            var localProgress = RenderUtil.EasingFunctions.easeOutExpo17((float) (interpolatedUseProgress - 0.75) * 4);
+            poseStack.translate(0, -0.5 * (localProgress), -0.5 * (localProgress));
         }
 
         poseStack.pushPose();
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(-5 * easedPrepareAnimationProgress));
-        if(easedUseProgress > 0.6){
-            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (5 * (easedUseProgress-0.5)*2)));
+        if (easedUseProgress > 0.6) {
+            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (5 * (easedUseProgress - 0.5) * 2)));
         }
 
         PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
@@ -235,8 +234,8 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
         poseStack.pushPose();
 
         poseStack.mulPose(Axis.ZP.rotationDegrees(5 * easedPrepareAnimationProgress));
-        if(easedUseProgress > 0.6){
-            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress-0.5)*2)));
+        if (easedUseProgress > 0.6) {
+            poseStack.mulPose(Axis.ZP.rotationDegrees((float) (-5 * (easedUseProgress - 0.5) * 2)));
         }
 
         RenderUtil.renderHand(
@@ -250,7 +249,6 @@ public class StoneNoseUseHandler extends AbstractUsableItemHandler {
         );
 
         poseStack.popPose();
-
 
 
         poseStack.translate(-0.02, 0.745, -0.03);

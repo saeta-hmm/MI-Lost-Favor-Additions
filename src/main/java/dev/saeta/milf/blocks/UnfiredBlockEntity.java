@@ -1,10 +1,10 @@
 package dev.saeta.milf.blocks;
 
+import dev.saeta.handbaglib.util.RecipeUtil;
 import dev.saeta.milf.blocks.fire_pit.FirePitProcessable;
 import dev.saeta.milf.recipes.SingleRecipeInput;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFRecipeTypes;
-import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -32,14 +32,14 @@ public abstract class UnfiredBlockEntity extends BlockEntity implements FirePitP
     @Override
     public void firePitTick() {
         firingTicks++;
-        if(firingTicks >= MAX_FIRING_TICKS){
-            if(level == null) return;
+        if (firingTicks >= MAX_FIRING_TICKS) {
+            if (level == null) return;
             var input = new SingleRecipeInput(new ItemStack(getBlockState().getBlock()));
             var recipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.PIT_FIRING, input);
 
-            if(recipe.isPresent() ){
+            if (recipe.isPresent()) {
                 ItemStack output = recipe.get().value().assemble(input, level.registryAccess());
-                if(output.getItem() instanceof BlockItem blockItem){
+                if (output.getItem() instanceof BlockItem blockItem) {
                     handleRecipeOutput(blockItem);
                     //level.setBlock(worldPosition, blockItem.getBlock().withPropertiesOf(getBlockState()), Block.UPDATE_ALL);
                 }
@@ -48,7 +48,7 @@ public abstract class UnfiredBlockEntity extends BlockEntity implements FirePitP
             firingTicks = 0;
         }
 
-        if(firingTicks % 10 == 0){
+        if (firingTicks % 10 == 0) {
             setChanged();
         }
     }
@@ -70,7 +70,7 @@ public abstract class UnfiredBlockEntity extends BlockEntity implements FirePitP
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
 
-        if(tag.contains("firingTicks")){
+        if (tag.contains("firingTicks")) {
             firingTicks = tag.getInt("firingTicks");
         }
 
@@ -79,7 +79,7 @@ public abstract class UnfiredBlockEntity extends BlockEntity implements FirePitP
     @Override
     public void setChanged() {
         super.setChanged();
-        if(level != null && !level.isClientSide() && level.isLoaded(worldPosition)){
+        if (level != null && !level.isClientSide() && level.isLoaded(worldPosition)) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }
     }

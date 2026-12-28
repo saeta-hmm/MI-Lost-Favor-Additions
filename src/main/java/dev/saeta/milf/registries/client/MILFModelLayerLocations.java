@@ -12,7 +12,7 @@ public class MILFModelLayerLocations {
     public static final ModelLayerLocation CRAFTING_PLATFORM = new ModelLayerLocation(MILostFavor.locate("crafting_platform"), "crafting_platform");
 
 
-    public static void register(EntityRenderersEvent.RegisterLayerDefinitions event){
+    public static void register(EntityRenderersEvent.RegisterLayerDefinitions event) {
 
         event.registerLayerDefinition(MILFModelLayerLocations.POT_BELLOWS, PotBellowsBlockEntityRenderer::createLayer);
         event.registerLayerDefinition(MILFModelLayerLocations.CRAFTING_PLATFORM, CraftingPlatformBlockEntityRenderer::createLayer);

@@ -33,19 +33,20 @@ public class MoldBaseBlock extends AbstractFiredMoldBaseBlock implements Capabil
         event.registerBlockEntity(
                 Capabilities.FluidHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_BASE.get(),
-                ( blockEntity,  direction) -> blockEntity.getFluidTank()
+                (blockEntity, direction) -> blockEntity.getFluidTank()
         );
 
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_BASE.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (level.isClientSide()) return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_BASE.get(), MoldBaseBlockEntity::clientTick);
+        if (level.isClientSide())
+            return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_BASE.get(), MoldBaseBlockEntity::clientTick);
         return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_BASE.get(), MoldBaseBlockEntity::serverTick);
     }
 
@@ -53,8 +54,6 @@ public class MoldBaseBlock extends AbstractFiredMoldBaseBlock implements Capabil
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new MoldBaseBlockEntity(pos, state);
     }
-
-
 
 
 }

@@ -59,7 +59,7 @@ public record AnvilRecipe(
         return MILFRecipeTypes.ANVIL;
     }
 
-    public static class Serializer implements RecipeSerializer<AnvilRecipe>{
+    public static class Serializer implements RecipeSerializer<AnvilRecipe> {
 
         private static final StreamCodec<RegistryFriendlyByteBuf, AnvilTier> ENUM_STREAM_CODEC = NeoForgeStreamCodecs.enumCodec(AnvilTier.class);
 
@@ -69,7 +69,7 @@ public record AnvilRecipe(
                 StringRepresentable.fromEnum(AnvilTier::values).fieldOf("tier").forGetter(AnvilRecipe::tier),
                 Codec.FLOAT.optionalFieldOf("baseHit", 0.1f).forGetter(AnvilRecipe::baseHit),
                 Ingredient.CODEC_NONEMPTY.fieldOf("tool").forGetter(AnvilRecipe::tool)
-                ).apply(anvilRecipeInstance, AnvilRecipe::new));
+        ).apply(anvilRecipeInstance, AnvilRecipe::new));
 
         private final static StreamCodec<RegistryFriendlyByteBuf, AnvilRecipe> STREAM_CODEC = StreamCodec.of(
                 (buf, recipe) -> {

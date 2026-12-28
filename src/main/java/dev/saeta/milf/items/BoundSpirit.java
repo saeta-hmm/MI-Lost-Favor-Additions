@@ -16,12 +16,12 @@ public class BoundSpirit {
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        if(event.isEndConquered()) return;
-        if(event.getEntity().level().isClientSide()) return;
+        if (event.isEndConquered()) return;
+        if (event.getEntity().level().isClientSide()) return;
 
         GraveComponent lastGrave = GraveUtil.getLastGrave(event.getEntity());
 
-        if(lastGrave != null) {
+        if (lastGrave != null) {
             BlockPos gravePos = lastGrave.getPos();
             var graveDim = lastGrave.getWorldRegistryKey();
 

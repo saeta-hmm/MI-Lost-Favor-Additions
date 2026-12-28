@@ -1,8 +1,8 @@
 package dev.saeta.milf.client.notifications;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -39,7 +39,7 @@ public class Notification {
         notificationHeight = Minecraft.getInstance().font.lineHeight;
     }
 
-    public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
+    public void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
 
         PoseStack poseStack = guiGraphics.pose();
 
@@ -52,20 +52,19 @@ public class Notification {
         );
 
 
-
         float progress = (float) age / lifespan;
         float prevProgress = (float) prevAge / lifespan;
         float interpolatedProgress = Mth.lerp(deltaTracker.getGameTimeDeltaPartialTick(true), prevProgress, progress);
 
-        if(interpolatedProgress <= inFloat){
-            float subProgress = interpolatedProgress * (1f/ inFloat);
+        if (interpolatedProgress <= inFloat) {
+            float subProgress = interpolatedProgress * (1f / inFloat);
             float easedProgress = RenderUtil.EasingFunctions.easeInOutQuad(subProgress);
 
             poseStack.translate((notificationWidth - X_OFFSET * 1.5) * (1 - easedProgress), 0, 0);
 
-        } else if (interpolatedProgress >= 1- outFloat){
+        } else if (interpolatedProgress >= 1 - outFloat) {
 
-            float subProgress = (1 - interpolatedProgress) * (1f/ outFloat);
+            float subProgress = (1 - interpolatedProgress) * (1f / outFloat);
             float easedProgress = RenderUtil.EasingFunctions.easeInOutQuad(subProgress);
 
             poseStack.translate((notificationWidth - X_OFFSET * 1.5) * (1 - easedProgress), 0, 0);
@@ -76,53 +75,53 @@ public class Notification {
             //poseStack.translate(-20, 0, 0);
 
         }
-        guiGraphics.blitSprite(NOTIFICATION_9_SLICE, -SPRITE_PADDING,0, notificationWidth + SPRITE_PADDING*2, 14);
+        guiGraphics.blitSprite(NOTIFICATION_9_SLICE, -SPRITE_PADDING, 0, notificationWidth + SPRITE_PADDING * 2, 14);
 
-        guiGraphics.drawString(Minecraft.getInstance().font, text, 0,(16-notificationHeight)/2, 0xfbfbfc);
+        guiGraphics.drawString(Minecraft.getInstance().font, text, 0, (16 - notificationHeight) / 2, 0xfbfbfc);
 
         poseStack.popPose();
 
 
     }
 
-    public void tick(){
+    public void tick() {
         prevAge = age;
         age++;
-        if((float) age / lifespan >= (1-outFloat)){
-            if(!didPlayOutSound) playOutSound();
+        if ((float) age / lifespan >= (1 - outFloat)) {
+            if (!didPlayOutSound) playOutSound();
         }
     }
 
-    public boolean canRemove(){
+    public boolean canRemove() {
         return age >= lifespan;
     }
 
-    public boolean tryRemove(){
-        if(canRemove()){
+    public boolean tryRemove() {
+        if (canRemove()) {
             onRemove();
             return true;
         }
         return false;
     }
 
-    private void playOutSound(){
+    private void playOutSound() {
         LocalPlayer player = Minecraft.getInstance().player;
-        if(player != null) player.playSound(SoundEvents.UI_TOAST_OUT);
+        if (player != null) player.playSound(SoundEvents.UI_TOAST_OUT);
         didPlayOutSound = true;
     }
 
-    public void onRemove(){
+    public void onRemove() {
 
     }
 
-    public void onPush(int index){
-        if(index == -1) return;
+    public void onPush(int index) {
+        if (index == -1) return;
         LocalPlayer player = Minecraft.getInstance().player;
-        if(player != null) player.playSound(SoundEvents.UI_TOAST_IN);
+        if (player != null) player.playSound(SoundEvents.UI_TOAST_IN);
         setIndex(index);
     }
 
-    public void setIndex(int index){
+    public void setIndex(int index) {
         meIndex = index;
     }
 

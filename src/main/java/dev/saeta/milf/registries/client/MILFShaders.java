@@ -4,7 +4,6 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.client.highlight.HighlightRenderer;
 import dev.saeta.milf.client.items.ms_s_second_order.StaticEffectMultiBufferSource;
-import dev.saeta.milf.client.render_stuff.AlphaMultiBufferSource;
 import net.minecraft.client.renderer.ShaderInstance;
 import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 

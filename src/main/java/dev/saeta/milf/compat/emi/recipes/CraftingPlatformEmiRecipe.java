@@ -25,7 +25,7 @@ public class CraftingPlatformEmiRecipe implements EmiRecipe {
     public final ResourceLocation id;
 
 
-    public CraftingPlatformEmiRecipe(RecipeHolder<CraftingPlatformRecipe> holder){
+    public CraftingPlatformEmiRecipe(RecipeHolder<CraftingPlatformRecipe> holder) {
         CraftingPlatformRecipe craftingPlatformRecipe = holder.value();
 
         this.ingredients = craftingPlatformRecipe.ingredients();
@@ -44,7 +44,6 @@ public class CraftingPlatformEmiRecipe implements EmiRecipe {
     public @Nullable ResourceLocation getId() {
         return id;
     }
-
 
 
     @Override
@@ -108,16 +107,16 @@ public class CraftingPlatformEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.CRAFTING_PLATFORM_OVERLAY, 0, 40));
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 52,101){
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 52, 101) {
             @Override
             public boolean shouldDrawSlotHighlight(int mouseX, int mouseY) {
                 return false;
             }
         }.recipeContext(this));
 
-        widgets.add(new CraftingPlatformGridWidget(getInputs(), 80-8, 0));
+        widgets.add(new CraftingPlatformGridWidget(getInputs(), 80 - 8, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 79,47 + 40));
+        widgets.add(new MILFEmiSlotWidget(getCatalysts().get(0), 79, 47 + 40));
 
     }
 

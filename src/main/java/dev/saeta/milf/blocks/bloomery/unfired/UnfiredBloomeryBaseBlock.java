@@ -18,10 +18,10 @@ import org.jetbrains.annotations.Nullable;
 
 public class UnfiredBloomeryBaseBlock extends AbstractBloomeryBaseBlock {
 
-    private final static VoxelShape BASE = Block.box(0,0,0,16,5,16);
-    private final static VoxelShape BASE_CENTER = Block.box(5,0,5,11,4,11);
+    private final static VoxelShape BASE = Block.box(0, 0, 0, 16, 5, 16);
+    private final static VoxelShape BASE_CENTER = Block.box(5, 0, 5, 11, 4, 11);
 
-    private final static VoxelShape PIT = Block.box(2,1,2,14,5,14);
+    private final static VoxelShape PIT = Block.box(2, 1, 2, 14, 5, 14);
 
     protected final static VoxelShape SHAPE = Shapes.or(
             Shapes.join(
@@ -40,7 +40,7 @@ public class UnfiredBloomeryBaseBlock extends AbstractBloomeryBaseBlock {
                     BooleanOp.ONLY_FIRST
             ),
             BASE_CENTER
-    ).move(0,1/ 16f,0);
+    ).move(0, 1 / 16f, 0);
 
     public static final MapCodec<UnfiredBloomeryBaseBlock> CODEC = simpleCodec(UnfiredBloomeryBaseBlock::new);
 
@@ -63,7 +63,7 @@ public class UnfiredBloomeryBaseBlock extends AbstractBloomeryBaseBlock {
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = defaultBlockState();
-        if( context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
+        if (context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
             state = state.setValue(FIRE_PIT_PART, true);
         }
         return state;

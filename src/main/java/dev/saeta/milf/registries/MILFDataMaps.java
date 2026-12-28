@@ -18,7 +18,7 @@ public class MILFDataMaps {
     ).synced(HighlightColorGroup.LIST_CODEC, false).build();
 
     public static void register(RegisterDataMapTypesEvent event) {
-         event.register(HIGHLIGHT_COLOR_GROUPS);
+        event.register(HIGHLIGHT_COLOR_GROUPS);
     }
 
 }

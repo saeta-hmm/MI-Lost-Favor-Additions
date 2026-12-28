@@ -1,7 +1,5 @@
 package dev.saeta.milf.blocks;
 
-import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -15,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
@@ -41,13 +38,13 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
 
     public abstract boolean canPlaceItem(int slot, ItemStack stack);
 
-    protected void extract(ItemStack toExtract){
+    protected void extract(ItemStack toExtract) {
         Block.popResourceFromFace(level, worldPosition, Direction.UP, toExtract);
     }
 
-    public boolean tryInsert(ItemStack toInsert){
-        if(item.getFirst().isEmpty() && !toInsert.isEmpty() && canPlaceItem(0, toInsert)) {
-            if(!level.isClientSide){
+    public boolean tryInsert(ItemStack toInsert) {
+        if (item.getFirst().isEmpty() && !toInsert.isEmpty() && canPlaceItem(0, toInsert)) {
+            if (!level.isClientSide) {
                 ItemStack itemToSet = modifyInsertStack(toInsert);
                 setItem(0, itemToSet);
                 onInsert(itemToSet);
@@ -58,13 +55,13 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
         return false;
     }
 
-    protected ItemStack modifyInsertStack(ItemStack toInsert){
+    protected ItemStack modifyInsertStack(ItemStack toInsert) {
         return toInsert;
     }
 
-    public boolean tryExtract(){
-        if(!item.getFirst().isEmpty()){
-            if(!level.isClientSide){
+    public boolean tryExtract() {
+        if (!item.getFirst().isEmpty()) {
+            if (!level.isClientSide) {
                 ItemStack toExtract = removeItem(0, 1);
                 onExtract(toExtract);
                 extract(toExtract);
@@ -75,7 +72,7 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
         return false;
     }
 
-    public boolean isEmpty(){
+    public boolean isEmpty() {
         return getItem(0).isEmpty();
     }
 
@@ -83,9 +80,9 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
         return Optional.ofNullable(currentRecipeId);
     }
 
-    public void dropContent(){
+    public void dropContent() {
         for (int i = 0; i < getContainerSize(); i++) {
-            if(getItem(i).isEmpty()) continue;
+            if (getItem(i).isEmpty()) continue;
             ItemStack toExtract = removeItem(0, getItem(i).getCount());
             onExtract(toExtract);
             extract(toExtract);
@@ -104,7 +101,7 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
 
     @Override
     protected void setItems(NonNullList<ItemStack> items) {
-        item =  items;
+        item = items;
     }
 
     @Override
@@ -121,7 +118,7 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
             return level.getBlockEntity(worldPosition) == this
                     && player.canInteractWithBlock(worldPosition, -2)
                     && !player.getMainHandItem().isEmpty()
-                    && (currentRecipeId==null || canOpen(player));
+                    && (currentRecipeId == null || canOpen(player));
         }
     }
 
@@ -138,7 +135,7 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
     @Override
     public void setChanged() {
         super.setChanged();
-        if(level != null && !level.isClientSide() && level.isLoaded(worldPosition)){
+        if (level != null && !level.isClientSide() && level.isLoaded(worldPosition)) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }
         updateCurrentRecipeId();
@@ -148,7 +145,7 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         ContainerHelper.saveAllItems(tag, item, registries);
-        if(currentRecipeId != null){
+        if (currentRecipeId != null) {
             tag.putString("currentRecipeId", currentRecipeId.toString());
         }
     }
@@ -158,7 +155,7 @@ public abstract class WorldInteractionBlockEntity extends BaseContainerBlockEnti
         super.loadAdditional(tag, registries);
         item = NonNullList.withSize(getContainerSize(), ItemStack.EMPTY);
         ContainerHelper.loadAllItems(tag, item, registries);
-        if(tag.contains("currentRecipeId")){
+        if (tag.contains("currentRecipeId")) {
             currentRecipeId = ResourceLocation.tryParse(tag.getString("currentRecipeId"));
         }
     }

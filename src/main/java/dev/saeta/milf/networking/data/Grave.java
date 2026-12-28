@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public record Grave(BlockPos pos, ResourceKey<Level> dimension, long creationTime){
+public record Grave(BlockPos pos, ResourceKey<Level> dimension, long creationTime) {
     public static final StreamCodec<ByteBuf, Grave> STREAM_CODEC = StreamCodec.composite(
             BlockPos.STREAM_CODEC, Grave::pos,
             ResourceKey.streamCodec(Registries.DIMENSION), Grave::dimension,

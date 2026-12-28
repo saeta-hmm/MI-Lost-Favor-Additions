@@ -22,9 +22,9 @@ public class BronzeAnvilBlockEntity extends AbstractAnvilBlockEntity {
     }
 
 
-    public void onHit(float accuracy, float progress, float hitMultiplier){
+    public void onHit(float accuracy, float progress, float hitMultiplier) {
 
-        if(level == null) return;
+        if (level == null) return;
 
         level.playSound(
                 null,

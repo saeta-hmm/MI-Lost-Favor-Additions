@@ -33,7 +33,7 @@ public record BasinStirPayload(BlockPos pos) implements CustomPacketPayload {
             ServerLevel level = (ServerLevel) player.level();
             BlockEntity blockEntity = level.getBlockEntity(payload.pos);
 
-            if(!(blockEntity instanceof StoneBasinBlockEntity stoneBasinBlockEntity)) return;
+            if (!(blockEntity instanceof StoneBasinBlockEntity stoneBasinBlockEntity)) return;
 
             stoneBasinBlockEntity.stir();
 

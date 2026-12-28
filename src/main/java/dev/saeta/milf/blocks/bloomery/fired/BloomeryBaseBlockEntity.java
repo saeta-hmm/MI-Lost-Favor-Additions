@@ -52,7 +52,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
         @Override
         public int getSlotLimit(int slot) {
 
-            if(slot == COAL_SLOT) return 4;
+            if (slot == COAL_SLOT) return 4;
 
             int defaultLimit = 64;
             if (level == null) return defaultLimit;
@@ -66,7 +66,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
             List<BloomeryRecipe> relevantRecipes;
             relevantRecipes = recipeManager.getAllRecipesFor(MILFRecipeTypes.BLOOMERY).stream().map(holder -> (BloomeryRecipe) holder.value()).toList();
 
-            for(BloomeryRecipe recipe : relevantRecipes){
+            for (BloomeryRecipe recipe : relevantRecipes) {
                 SizedIngredient thisPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input1() : recipe.input2();
                 SizedIngredient otherPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input2() : recipe.input1();
 
@@ -83,7 +83,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
             if (stack.isEmpty()) return false;
             if (level == null) return false;
 
-            if(slot == COAL_SLOT) return stack.is(MILFItemTags.BLOOMERY_COALS);
+            if (slot == COAL_SLOT) return stack.is(MILFItemTags.BLOOMERY_COALS);
 
             RecipeManager recipeManager = level.getRecipeManager();
 
@@ -94,7 +94,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
             relevantRecipes = recipeManager.getAllRecipesFor(MILFRecipeTypes.BLOOMERY).stream().map(holder -> (BloomeryRecipe) holder.value()).toList();
 
 
-            for(BloomeryRecipe recipe : relevantRecipes){
+            for (BloomeryRecipe recipe : relevantRecipes) {
                 SizedIngredient thisPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input1() : recipe.input2();
                 SizedIngredient otherPossibleInput = (slot == INPUT_SLOT_1) ? recipe.input2() : recipe.input1();
 
@@ -124,11 +124,11 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
                     );
 
             currentRecipe.ifPresentOrElse(bloomeryRecipeRecipeHolder -> {
-                        currentRecipeTime = bloomeryRecipeRecipeHolder.value().time();
-                        currentRecipeCoalCount = bloomeryRecipeRecipeHolder.value().coalCount();
-                        requiresBellows = bloomeryRecipeRecipeHolder.value().requiresBellows();
-                        hasValidRecipe = true;
-                    }, () -> hasValidRecipe = false);
+                currentRecipeTime = bloomeryRecipeRecipeHolder.value().time();
+                currentRecipeCoalCount = bloomeryRecipeRecipeHolder.value().coalCount();
+                requiresBellows = bloomeryRecipeRecipeHolder.value().requiresBellows();
+                hasValidRecipe = true;
+            }, () -> hasValidRecipe = false);
 
             setChanged();
 
@@ -144,7 +144,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
 
     public void setLit(boolean value) {
         isLit = value;
-        if (this.level != null){
+        if (this.level != null) {
             level.setBlock(worldPosition, getBlockState().setValue(BlockStateProperties.LIT, value), Block.UPDATE_NONE);
         }
         setChanged();
@@ -171,13 +171,13 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
 
     @Override
     public boolean canExtractSlot(int slot) {
-        if(slot == COAL_SLOT && isLit) return false;
+        if (slot == COAL_SLOT && isLit) return false;
         return true;
     }
 
     @Override
     public boolean shouldDropSlot(int slot) {
-        if(slot == COAL_SLOT && isLit) return false;
+        if (slot == COAL_SLOT && isLit) return false;
         return true;
     }
 
@@ -188,29 +188,29 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
 
     @Override
     public Direction getOutputDirection() {
-        if(level == null) return null;
-        BlockState stateAbove =level.getBlockState(worldPosition.above());
-        if(stateAbove.is(MILFBlocks.KILN)) return stateAbove.getValue(KilnBlock.FACING);
+        if (level == null) return null;
+        BlockState stateAbove = level.getBlockState(worldPosition.above());
+        if (stateAbove.is(MILFBlocks.KILN)) return stateAbove.getValue(KilnBlock.FACING);
         return super.getOutputDirection();
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, BloomeryBaseBlockEntity bloomeryBaseBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, BloomeryBaseBlockEntity bloomeryBaseBlockEntity) {
         bloomeryBaseBlockEntity.tick();
     }
 
-    private void tick(){
-        if(level == null) return;
-        if(!isLit) return;
-        if(hasValidRecipe && !requiresBellows) handleTick();
+    private void tick() {
+        if (level == null) return;
+        if (!isLit) return;
+        if (hasValidRecipe && !requiresBellows) handleTick();
     }
 
-    public void handleTick(){
-        if(level == null) return;
-        if(!(level instanceof ServerLevel serverLevel)) return;
-        if(!isLit || !hasValidRecipe) return;
+    public void handleTick() {
+        if (level == null) return;
+        if (!(level instanceof ServerLevel serverLevel)) return;
+        if (!isLit || !hasValidRecipe) return;
         increaseProgress();
 
-        if(progress % 3 == 0){
+        if (progress % 3 == 0) {
             serverLevel.sendParticles(
                     ParticleTypes.CAMPFIRE_SIGNAL_SMOKE,
                     worldPosition.getX() + 0.5,
@@ -223,8 +223,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
         }
 
 
-
-        if(progress % (currentRecipeTime / currentRecipeCoalCount) == 0){
+        if (progress % (currentRecipeTime / currentRecipeCoalCount) == 0) {
             ItemStack coalStack = itemHandler.getStackInSlot(COAL_SLOT);
             coalStack.shrink(1);
             itemHandler.setStackInSlot(COAL_SLOT, coalStack);
@@ -234,7 +233,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
                     1f, 0.8f + (float) level.random.nextInt(1, 2) / 10);
         }
 
-        if(progress >= currentRecipeTime){
+        if (progress >= currentRecipeTime) {
             progress = 0;
             setLit(false);
             hasValidRecipe = false;
@@ -253,7 +252,7 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
                     level
             );
 
-            if(recipe.isPresent()){
+            if (recipe.isPresent()) {
                 itemHandler.setStackInSlot(INPUT_SLOT_1, ItemStack.EMPTY);
                 itemHandler.setStackInSlot(INPUT_SLOT_2, ItemStack.EMPTY);
 
@@ -264,11 +263,11 @@ public class BloomeryBaseBlockEntity extends ItemHandlerBlockEntity implements F
         }
     }
 
-    public void increaseProgress(){
+    public void increaseProgress() {
         progress++;
     }
 
-    public float getCurrentProgress(){
+    public float getCurrentProgress() {
         return (float) progress / currentRecipeTime;
     }
 

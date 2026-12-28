@@ -1,8 +1,8 @@
 package dev.saeta.milf.client.blocks.world_interaction;
 
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.AbstractWorldInteractionScreen;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -22,25 +22,25 @@ public class WorldInteractionBlockHandler {
 
     @SubscribeEvent
     public static void onRenderHud(RenderGuiLayerEvent.Pre event) {
-        if(Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?>) {
-            if(event.getName() != VanillaGuiLayers.CAMERA_OVERLAYS) event.setCanceled(true);
+        if (Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?>) {
+            if (event.getName() != VanillaGuiLayers.CAMERA_OVERLAYS) event.setCanceled(true);
 
         }
     }
 
     @SubscribeEvent
     public static void onRenderBlockHighlight(RenderHighlightEvent.Block event) {
-        if(Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?>) {
+        if (Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?>) {
             event.setCanceled(true);
 
         }
     }
 
     @SubscribeEvent
-    public static void onComputeCameraAngle(ViewportEvent.ComputeCameraAngles event){
+    public static void onComputeCameraAngle(ViewportEvent.ComputeCameraAngles event) {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
-        if(player != null && minecraft.screen instanceof AbstractWorldInteractionScreen<?> worldInteractionScreen) {
+        if (player != null && minecraft.screen instanceof AbstractWorldInteractionScreen<?> worldInteractionScreen) {
 
             Vec3 targetPos = worldInteractionScreen.getCameraTargetPos();
             Vec3 cameraPos = event.getCamera().getPosition();
@@ -48,7 +48,7 @@ public class WorldInteractionBlockHandler {
             Vec3 delta = targetPos.subtract(cameraPos);
             double horizontalDistance = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
 
-            float targetYaw = Mth.wrapDegrees( (float) (Math.atan2(delta.z, delta.x) * Mth.RAD_TO_DEG - 90) - event.getYaw());
+            float targetYaw = Mth.wrapDegrees((float) (Math.atan2(delta.z, delta.x) * Mth.RAD_TO_DEG - 90) - event.getYaw());
             float targetPitch = (float) (-Math.atan2(delta.y, horizontalDistance) * Mth.RAD_TO_DEG) - event.getPitch();
 
 
@@ -69,7 +69,7 @@ public class WorldInteractionBlockHandler {
     }
 
     @SubscribeEvent
-    public static void onComputePov(ViewportEvent.ComputeFov event){
+    public static void onComputePov(ViewportEvent.ComputeFov event) {
         if (!event.usedConfiguredFov()) {
             return;
         }
@@ -99,22 +99,22 @@ public class WorldInteractionBlockHandler {
     }
 
     @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event){
-        if(Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?> abstractWorldInteractionScreen) {
+    public static void onClientTick(ClientTickEvent.Pre event) {
+        if (Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?> abstractWorldInteractionScreen) {
             abstractWorldInteractionScreen.getWorldInteractionScreenController().onClientTick();
         }
     }
 
     @SubscribeEvent
     public static void handleClick(InputEvent.MouseButton.Pre event) {
-        if(Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?> abstractWorldInteractionScreen) {
+        if (Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?> abstractWorldInteractionScreen) {
             abstractWorldInteractionScreen.getWorldInteractionScreenController().handleClick(event);
         }
     }
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
-        if(Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?> abstractWorldInteractionScreen) {
+        if (Minecraft.getInstance().screen instanceof AbstractWorldInteractionScreen<?> abstractWorldInteractionScreen) {
             abstractWorldInteractionScreen.getWorldInteractionScreenController().onRenderHand(event);
         }
     }

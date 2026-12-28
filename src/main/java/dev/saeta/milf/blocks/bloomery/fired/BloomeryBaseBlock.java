@@ -27,11 +27,11 @@ import org.jetbrains.annotations.Nullable;
 
 public class BloomeryBaseBlock extends AbstractBloomeryBaseBlock implements CapabilityProvider {
 
-    private final static VoxelShape DIRT = Block.box(0,0,0,16,11,16);
-    private final static VoxelShape BASE = Block.box(0,11,0,16,16,16);
-    private final static VoxelShape BASE_CENTER = Block.box(5,11,5,11,15,11);
+    private final static VoxelShape DIRT = Block.box(0, 0, 0, 16, 11, 16);
+    private final static VoxelShape BASE = Block.box(0, 11, 0, 16, 16, 16);
+    private final static VoxelShape BASE_CENTER = Block.box(5, 11, 5, 11, 15, 11);
 
-    private final static VoxelShape PIT = Block.box(2,12,2,14,16,14);
+    private final static VoxelShape PIT = Block.box(2, 12, 2, 14, 16, 14);
 
     protected final static VoxelShape SHAPE = Shapes.or(
             Shapes.join(
@@ -53,7 +53,7 @@ public class BloomeryBaseBlock extends AbstractBloomeryBaseBlock implements Capa
                     BooleanOp.ONLY_FIRST
             ),
             BASE_CENTER
-    ).move(0, -10/16f,0);
+    ).move(0, -10 / 16f, 0);
 
     public static final MapCodec<BloomeryBaseBlock> CODEC = simpleCodec(BloomeryBaseBlock::new);
 
@@ -69,7 +69,7 @@ public class BloomeryBaseBlock extends AbstractBloomeryBaseBlock implements Capa
 
         if (level.getGameTime() % 20 != 0) return;
 
-        if(bloomeryBaseBlockEntity.isLit() && level instanceof ServerLevel serverLevel){
+        if (bloomeryBaseBlockEntity.isLit() && level instanceof ServerLevel serverLevel) {
 
             serverLevel.sendParticles(
                     ParticleTypes.SMALL_FLAME,
@@ -117,7 +117,7 @@ public class BloomeryBaseBlock extends AbstractBloomeryBaseBlock implements Capa
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.BLOOMERY_BASE.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
 
     }

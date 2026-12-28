@@ -38,45 +38,45 @@ public class NumberTextWidget extends Widget implements WidgetTooltipHolder<Numb
 
     }
 
-    public NumberTextWidget stripIntegerPart(){
+    public NumberTextWidget stripIntegerPart() {
         stripIntegerPart = true;
         return this;
     }
 
-    public NumberTextWidget onlyPercentages(){
+    public NumberTextWidget onlyPercentages() {
         onlyPercentages = true;
         return this;
     }
 
-    public NumberTextWidget centered(){
+    public NumberTextWidget centered() {
         isCentered = true;
         return this;
     }
 
     @Override
     public Bounds getBounds() {
-        if(isCentered){
+        if (isCentered) {
             int width = getWidth();
-            return new Bounds((int) (x- (float) width /2), (int) (y-1), width, 7);
+            return new Bounds((int) (x - (float) width / 2), (int) (y - 1), width, 7);
         }
-        return new Bounds((int) (x-1), (int) (y-1), getWidth()+2, 7);
+        return new Bounds((int) (x - 1), (int) (y - 1), getWidth() + 2, 7);
     }
 
-    private int getWidth(){
+    private int getWidth() {
         Number number = numberSupplier.get();
 
         String numberString = format(number);
 
-        if(stripIntegerPart){
+        if (stripIntegerPart) {
             numberString = numberString.substring(numberString.indexOf('.'));
-        } else if(onlyPercentages){
+        } else if (onlyPercentages) {
             numberString = numberString.substring(numberString.indexOf('.') + 1);
         }
 
         return numberString.length() * 4;
     }
 
-    private String format(Number number){
+    private String format(Number number) {
 
         double value = number.doubleValue();
 
@@ -87,9 +87,9 @@ public class NumberTextWidget extends Widget implements WidgetTooltipHolder<Numb
             numberString = String.format(Locale.ROOT, "%.2f", value);
         }
 
-        if(stripIntegerPart){
+        if (stripIntegerPart) {
             numberString = numberString.substring(numberString.indexOf('.'));
-        } else if(onlyPercentages){
+        } else if (onlyPercentages) {
             numberString = numberString.substring(numberString.indexOf('.') + 1);
         }
 
@@ -114,7 +114,7 @@ public class NumberTextWidget extends Widget implements WidgetTooltipHolder<Numb
         EmiDrawContext context = EmiDrawContext.wrap(draw);
         context.resetColor();
 
-        context.setColor(r,g,b,a);
+        context.setColor(r, g, b, a);
 
         //PoseStack poseStack = draw.pose();
 
@@ -126,9 +126,9 @@ public class NumberTextWidget extends Widget implements WidgetTooltipHolder<Numb
                 index = 10;
             } else if (c >= '1' && c <= '9') {
                 index = c - '1';
-            } else if (c == '0'){
+            } else if (c == '0') {
                 index = 9;
-            } else  {
+            } else {
                 continue;
             }
 

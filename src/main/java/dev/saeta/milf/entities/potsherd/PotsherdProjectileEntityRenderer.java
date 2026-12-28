@@ -2,8 +2,8 @@ package dev.saeta.milf.entities.potsherd;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -29,7 +29,7 @@ public class PotsherdProjectileEntityRenderer extends EntityRenderer<PotsherdPro
 
         float shake = (float) entity.shakeTime - partialTicks;
 
-        if(shake > 0) {
+        if (shake > 0) {
             float shakeAngle = Mth.sign(Math.sin(shake * 5)) * RenderUtil.EasingFunctions.easeInBack(shake / 7) * shake * 5;
 
             //float shakeAngle = (float) (Mth.clamp( Math.sinh(shake * 3) * Math.pow(Math.sin(shake) / 2, 2)  , -2, 2)    * shake * 2);
@@ -37,7 +37,7 @@ public class PotsherdProjectileEntityRenderer extends EntityRenderer<PotsherdPro
             poseStack.mulPose(Axis.YP.rotationDegrees(shakeAngle / 10.9f));
         }
 
-        if(!entity.isInGround()) {
+        if (!entity.isInGround()) {
 
             float spinDegrees = ((float) entity.tickCount + partialTicks) * 40;
 

@@ -36,12 +36,12 @@ public abstract class AbstractMoldBaseBlock extends DirectionalItemHandlerBlock 
         });
 
         SHAPES.put(Direction.WEST, new VoxelShape[]{
-                Block.box(3,0,1,13,4,15),
-                Block.box(3,1,1,13,5,15)
+                Block.box(3, 0, 1, 13, 4, 15),
+                Block.box(3, 1, 1, 13, 5, 15)
         });
         SHAPES.put(Direction.EAST, new VoxelShape[]{
-                Block.box(3,0,1,13,4,15),
-                Block.box(3,1,1,13,5,15)
+                Block.box(3, 0, 1, 13, 4, 15),
+                Block.box(3, 1, 1, 13, 5, 15)
         });
 
     }
@@ -65,7 +65,7 @@ public abstract class AbstractMoldBaseBlock extends DirectionalItemHandlerBlock 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
-        if( context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
+        if (context.getLevel().getBlockState(context.getClickedPos().below()).is(MILFBlocks.FIRE_PIT)) {
             state = state.setValue(FIRE_PIT_PART, true);
         }
         return state;

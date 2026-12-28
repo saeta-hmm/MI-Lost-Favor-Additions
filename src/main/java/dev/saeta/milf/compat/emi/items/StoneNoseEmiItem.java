@@ -18,7 +18,7 @@ import java.util.Map;
 
 public class StoneNoseEmiItem {
 
-    public static void register(EmiRegistry registry){
+    public static void register(EmiRegistry registry) {
 
         Item baseStoneNose = MILFItems.STONE_NOSE.get();
 
@@ -29,10 +29,14 @@ public class StoneNoseEmiItem {
         );
 
         ClientLevel level = Minecraft.getInstance().level;
-        if(level == null){return;}
+        if (level == null) {
+            return;
+        }
 
         Registry<Deposit> depositRegistry = level.registryAccess().registry(MILFRegistryKeys.DEPOSITS).orElse(null);
-        if(depositRegistry == null){return;}
+        if (depositRegistry == null) {
+            return;
+        }
 
 
         for (Map.Entry<ResourceKey<Deposit>, Deposit> entry : depositRegistry.entrySet()) {

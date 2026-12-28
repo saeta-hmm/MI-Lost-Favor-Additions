@@ -17,7 +17,8 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 
 import java.util.Optional;
 
-public record GrecallConcoctionResponsePayload(Optional<BlockPos> pos, GrecallConcoctionTier tier) implements CustomPacketPayload {
+public record GrecallConcoctionResponsePayload(Optional<BlockPos> pos,
+                                               GrecallConcoctionTier tier) implements CustomPacketPayload {
 
     public final static Type<GrecallConcoctionResponsePayload> TYPE = new Type<>(MILostFavor.locate("grecall_concoction_response"));
 
@@ -39,10 +40,10 @@ public record GrecallConcoctionResponsePayload(Optional<BlockPos> pos, GrecallCo
             ServerPlayer serverPlayer = (ServerPlayer) context.player();
             ServerLevel serverLevel = serverPlayer.serverLevel();
 
-            if(ClientRequestsManager.verifyRequest(serverPlayer)){
+            if (ClientRequestsManager.verifyRequest(serverPlayer)) {
                 GraveComponent grave;
 
-                if(payload.pos.isPresent()){
+                if (payload.pos.isPresent()) {
                     grave = GraveUtil.getGraveFromPos(serverPlayer, payload.pos().get());
 
                 } else {
@@ -50,17 +51,17 @@ public record GrecallConcoctionResponsePayload(Optional<BlockPos> pos, GrecallCo
 
                 }
 
-                if(payload.tier() == GrecallConcoctionTier.T1){
+                if (payload.tier() == GrecallConcoctionTier.T1) {
 
 
-                    if(grave != null && GraveUtil.isGraveInSameDimension(grave, serverLevel) && GraveUtil.isGraveInRange(grave, serverPlayer, 1000)) {
+                    if (grave != null && GraveUtil.isGraveInSameDimension(grave, serverLevel) && GraveUtil.isGraveInRange(grave, serverPlayer, 1000)) {
                         GraveUtil.retrieveGrave(grave, serverPlayer, serverLevel);
                     }
 
 
-                } else if (payload.tier() == GrecallConcoctionTier.T2){
+                } else if (payload.tier() == GrecallConcoctionTier.T2) {
 
-                    if(grave != null){
+                    if (grave != null) {
                         GraveUtil.retrieveGrave(grave, serverPlayer, serverLevel);
                     }
                 }

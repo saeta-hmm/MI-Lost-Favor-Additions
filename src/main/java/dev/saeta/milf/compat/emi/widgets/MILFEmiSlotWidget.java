@@ -32,35 +32,35 @@ public class MILFEmiSlotWidget extends SlotWidget {
         drawBack(false);
     }
 
-    public MILFEmiSlotWidget withPointer(EmiSlotPointer pointer){
+    public MILFEmiSlotWidget withPointer(EmiSlotPointer pointer) {
         this.pointer = pointer;
         return this;
     }
 
-    public MILFEmiSlotWidget customSize(int x, int y){
+    public MILFEmiSlotWidget customSize(int x, int y) {
         this.customBackground(SLOTS_TEXTURE, slotType.getU(), slotType.getV(), x, y);
         return this;
     }
 
-    public MILFEmiSlotWidget cycleAmount(int from, int to){
+    public MILFEmiSlotWidget cycleAmount(int from, int to) {
         minAmount = from;
         maxAmount = to;
         return this;
     }
 
-    public int getX(){
+    public int getX() {
         return x;
     }
 
-    public int getY(){
+    public int getY() {
         return y;
     }
 
-    public int getWidth(){
+    public int getWidth() {
         return slotType.getWidth();
     }
 
-    public int getHeight(){
+    public int getHeight() {
         return slotType.getHeight();
     }
 
@@ -72,12 +72,12 @@ public class MILFEmiSlotWidget extends SlotWidget {
     @Override
     public void render(GuiGraphics draw, int mouseX, int mouseY, float delta) {
 
-        if(pointer != null){
+        if (pointer != null) {
 
             PoseStack poseStack = draw.pose();
 
-            if(pointer.topLeft){
-                draw.blit(SLOTS_TEXTURE, x - pointer.getXOffset(),y - pointer.getYOffset(), pointer.type.u, pointer.type.v, pointer.type.width, pointer.type.height);
+            if (pointer.topLeft) {
+                draw.blit(SLOTS_TEXTURE, x - pointer.getXOffset(), y - pointer.getYOffset(), pointer.type.u, pointer.type.v, pointer.type.width, pointer.type.height);
             }
 
             if (pointer.topRight) {
@@ -110,7 +110,7 @@ public class MILFEmiSlotWidget extends SlotWidget {
 
     @Override
     public EmiIngredient getStack() {
-        if(minAmount != -1 && maxAmount != -1){
+        if (minAmount != -1 && maxAmount != -1) {
             int currentAmount = minAmount + (int) ((System.currentTimeMillis() / 1000) % (maxAmount - minAmount + 1));
             return super.getStack().setAmount(currentAmount);
         }

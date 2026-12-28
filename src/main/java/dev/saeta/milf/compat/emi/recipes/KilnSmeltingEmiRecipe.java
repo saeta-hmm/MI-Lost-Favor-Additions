@@ -60,27 +60,27 @@ public class KilnSmeltingEmiRecipe implements EmiRecipe {
 
     }
 
-    public static void parseFurnaceRecipes(EmiRegistry registry){
+    public static void parseFurnaceRecipes(EmiRegistry registry) {
 
         outer:
         for (RecipeHolder<SmeltingRecipe> holder : registry.getRecipeManager().getAllRecipesFor(RecipeType.SMELTING)) {
 
             SmeltingRecipe recipe = holder.value();
 
-            for (var ingredient : recipe.getIngredients()){
+            for (var ingredient : recipe.getIngredients()) {
 
-                for(var stack : ingredient.getItems()){
+                for (var stack : ingredient.getItems()) {
 
 
                     Block block = Block.byItem(stack.getItem());
 
                     BlockState state = block.defaultBlockState();
 
-                    if(state.isAir()) continue outer;
+                    if (state.isAir()) continue outer;
 
-                    if(block instanceof Fallable) continue outer;
+                    if (block instanceof Fallable) continue outer;
 
-                    if(!state.canOcclude()) continue outer;
+                    if (!state.canOcclude()) continue outer;
 
                 }
 
@@ -92,11 +92,11 @@ public class KilnSmeltingEmiRecipe implements EmiRecipe {
 
             BlockState state = block.defaultBlockState();
 
-            if(state.isAir()) continue outer;
+            if (state.isAir()) continue outer;
 
-            if(block instanceof Fallable) continue outer;
+            if (block instanceof Fallable) continue outer;
 
-            if(!state.canOcclude()) continue outer;
+            if (!state.canOcclude()) continue outer;
 
             ResourceLocation id = MILostFavor.locate("/kiln_smelting/furnace_parsed/" + holder.id().getNamespace() + "/" + holder.id().getPath());
 
@@ -152,14 +152,14 @@ public class KilnSmeltingEmiRecipe implements EmiRecipe {
 
     @Override
     public int getDisplayHeight() {
-        return 90 ;
+        return 90;
     }
 
     @Override
     public void addWidgets(WidgetHolder widgets) {
         //left
 
-        var firePitInput = new MILFEmiSlotWidget(getInputs().get(1), 23,67, EmiSlot.FIRE_PIT);
+        var firePitInput = new MILFEmiSlotWidget(getInputs().get(1), 23, 67, EmiSlot.FIRE_PIT);
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.FIRE_PIT, 0, 53)
                 .addEmiStackTooltip(EmiStack.of(MILFBlocks.FIRE_PIT))
@@ -169,13 +169,13 @@ public class KilnSmeltingEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.KILN, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23,21, EmiSlot.KILN));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 23, 21, EmiSlot.KILN));
         widgets.add(firePitInput);
 
 
         //right
 
-        var firePitOutput = new MILFEmiSlotWidget(getOutputs().get(1), 103,67, EmiSlot.FIRE_PIT).recipeContext(this);
+        var firePitOutput = new MILFEmiSlotWidget(getOutputs().get(1), 103, 67, EmiSlot.FIRE_PIT).recipeContext(this);
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.FIRE_PIT, 80, 53)
                 .addEmiStackTooltip(EmiStack.of(MILFBlocks.FIRE_PIT))
@@ -184,25 +184,25 @@ public class KilnSmeltingEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiTextureWidget(EmiTexture.KILN, 80, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 103,21, EmiSlot.KILN).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 103, 21, EmiSlot.KILN).recipeContext(this));
         widgets.add(firePitOutput);
 
         //center
 
         widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.KILN, 61, 22, time));
 
-        if(requiresBellows){
+        if (requiresBellows) {
 
             widgets.addTexture(
                     MILostFavor.locate("textures/gui/kiln_bellows_pipe_emi.png"),
-                    59,35,26,32,0,0, 26, 32, 26, 32
+                    59, 35, 26, 32, 0, 0, 26, 32, 26, 32
             ).tooltip((something, noIdea) -> Collections.singletonList(
                     ClientTooltipComponent.create(
                             Component.translatable("emi.category.milf.clay_crucible_kiln.requires_bellows").getVisualOrderText()
                     )
             ));
 
-            widgets.add(new MILFEmiSlotWidget(EmiStack.of(MILFBlocks.POT_BELLOWS.asItem()), 63,67, EmiSlot.BELLOWS).catalyst(true));
+            widgets.add(new MILFEmiSlotWidget(EmiStack.of(MILFBlocks.POT_BELLOWS.asItem()), 63, 67, EmiSlot.BELLOWS).catalyst(true));
 
         }
 

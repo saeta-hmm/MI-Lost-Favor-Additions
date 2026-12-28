@@ -44,19 +44,20 @@ public class RodMoldBlock extends AbstractMultislotMoldBlock implements Capabili
         event.registerBlockEntity(
                 Capabilities.FluidHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_ROD.get(),
-                ( blockEntity,  direction) -> blockEntity.getFluidHandler()
+                (blockEntity, direction) -> blockEntity.getFluidHandler()
         );
 
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_ROD.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (level.isClientSide()) return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_ROD.get(), RodMoldBlockEntity::clientTick);
+        if (level.isClientSide())
+            return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_ROD.get(), RodMoldBlockEntity::clientTick);
         return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_ROD.get(), RodMoldBlockEntity::serverTick);
     }
 }

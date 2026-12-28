@@ -152,7 +152,6 @@
   "block.milf.everburning_roots_vine_block" : "Everburning Vines Block",
 
   "block.milf.redacted_block" : "████████ Block",
-  "block.milf.improved_workbench" : "Improved Workbench",
   "block.milf.crafting_platform" : "Crafting Platform",
   "block.milf.chopping_block" : "Chopping Block",
   "block.milf.tanning_rack" : "Tanning Rack",
@@ -175,8 +174,6 @@
 
   "milf.recall_concoction.new_pos" : "New recall position saved!",
 
-
-  "milf.improved_workbench.ui.search": "search",
 
   "emi.category.milf.clay_crucible":  "Clay Crucible",
   "emi.category.milf.clay_crucible.seconds_tooltip":  "%s Seconds",

@@ -64,11 +64,12 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
     }
 
     protected abstract int getInitialCapacity();
+
     public abstract int getSlots();
 
     @Override
     public float getCurrentProgress(int slot) {
-        return (float) castingTicks[slot] /castingMaxTicks[slot];
+        return (float) castingTicks[slot] / castingMaxTicks[slot];
     }
 
     @Override
@@ -79,7 +80,7 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
     @Override
     public boolean canCastInto() {
         for (int i = 0; i < slots; i++) {
-            if(itemHandler.getStackInSlot(i).isEmpty()) return true;
+            if (itemHandler.getStackInSlot(i).isEmpty()) return true;
         }
         return false;
     }
@@ -121,46 +122,46 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
     }
 
     // I HATE NETWORKING!!!
-    public float getInterpolatedClientProgress(float partialTick, int slot){
+    public float getInterpolatedClientProgress(float partialTick, int slot) {
         return Mth.clamp((clientCastingTicks[slot] + partialTick) / (float) castingMaxTicks[slot], 0, 1);
     }
 
-    protected void clientTick(){
+    protected void clientTick() {
         for (int i = 0; i < getSlots(); i++) {
             clientSlotTick(i);
         }
     }
 
-    protected void clientSlotTick(int slot){
-        if(isSolidifying[slot]) {
+    protected void clientSlotTick(int slot) {
+        if (isSolidifying[slot]) {
             clientCastingTicks[slot]++;
         }
 
-        if(castingTicks[slot] != lastServerCastingTicks[slot]){
+        if (castingTicks[slot] != lastServerCastingTicks[slot]) {
             lastServerCastingTicks[slot] = castingTicks[slot];
             clientCastingTicks[slot] = castingTicks[slot];
         }
     }
 
-    protected void serverSlotTick(int slot){
-        if(isSolidifying[slot]) {
+    protected void serverSlotTick(int slot) {
+        if (isSolidifying[slot]) {
             castingTicks[slot]++;
 
-            if(castingTicks[slot]%10 == 0) setChanged();
+            if (castingTicks[slot] % 10 == 0) setChanged();
         }
 
-        if(castingTicks[slot] == castingMaxTicks[slot]){
+        if (castingTicks[slot] == castingMaxTicks[slot]) {
             castingTicks[slot] = 0;
             castingMaxTicks[slot] = -109;
 
-            if(level == null) return;
+            if (level == null) return;
 
             RecipeManager recipeManager = level.getRecipeManager();
             CastingRecipeInput castingRecipeInput = new CastingRecipeInput(new ItemStack(getBlockState().getBlock()), fluidTanks[slot].getFluid());
 
             var recipe = recipeManager.getRecipeFor(MILFRecipeTypes.CASTING, castingRecipeInput, level);
 
-            if(recipe.isPresent()){
+            if (recipe.isPresent()) {
 
                 fluidTanks[slot].setFluid(FluidStack.EMPTY);
                 itemHandler.setStackInSlot(slot, currentOutputs[slot]);
@@ -172,24 +173,24 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         }
     }
 
-    protected void serverTick(){
+    protected void serverTick() {
         for (int i = 0; i < getSlots(); i++) {
             serverSlotTick(i);
         }
     }
 
-    public void setCapacity(int capacity){
+    public void setCapacity(int capacity) {
         this.capacity = capacity;
     }
 
-    public boolean tryExtract(){
+    public boolean tryExtract() {
 
-        if(level == null) return false;
+        if (level == null) return false;
         boolean[] hasOutput = new boolean[slots];
         boolean shouldExtract = false;
 
         for (int i = 0; i < getSlots(); i++) {
-            if(isSolidifying[i] || itemHandler.getStackInSlot(i).isEmpty() || !fluidTanks[i].isEmpty()) continue;
+            if (isSolidifying[i] || itemHandler.getStackInSlot(i).isEmpty() || !fluidTanks[i].isEmpty()) continue;
             hasOutput[i] = true;
             shouldExtract = true;
         }
@@ -197,9 +198,10 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         if (!shouldExtract) return false;
 
         for (int i = 0; i < getSlots(); i++) {
-            if(hasOutput[i]) {
+            if (hasOutput[i]) {
                 Block.popResource(level, worldPosition, itemHandler.getStackInSlot(i));
-            };
+            }
+            ;
         }
 
         Block.popResource(level, worldPosition, moldRemains);
@@ -230,7 +232,6 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         tag.putByteArray("isSolidifying", solidifyingBytes);
 
 
-
         ListTag outputs = new ListTag();
         for (int i = 0; i < slots; i++) {
             outputs.add(currentOutputs[i].saveOptional(registries));
@@ -246,17 +247,17 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         super.loadAdditional(tag, registries);
 
 
-        if(tag.contains("capacity")){
+        if (tag.contains("capacity")) {
             capacity = tag.getInt("capacity");
             setCapacity(capacity);
         }
 
-        if(tag.contains("castingTicks")){
+        if (tag.contains("castingTicks")) {
             castingTicks = tag.getIntArray("castingTicks");
             clientCastingTicks = tag.getIntArray("castingTicks");
         }
 
-        if(tag.contains("castingMaxTicks")){
+        if (tag.contains("castingMaxTicks")) {
             castingMaxTicks = tag.getIntArray("castingMaxTicks");
         }
 
@@ -281,8 +282,8 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
             }
         }
 
-        if(tag.contains("moldRemains")){
-            if(tag.getCompound("moldRemains").isEmpty()) {
+        if (tag.contains("moldRemains")) {
+            if (tag.getCompound("moldRemains").isEmpty()) {
                 moldRemains = ItemStack.EMPTY;
             } else {
                 moldRemains = ItemStack.parse(registries, tag.getCompound("moldRemains")).orElse(ItemStack.EMPTY);
@@ -305,18 +306,18 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
 
         }
 
-        List<ItemStack>stacks = new ArrayList<>();
+        List<ItemStack> stacks = new ArrayList<>();
 
         for (int i = 0; i < slots; i++) {
             ItemStack stack = itemHandler.getStackInSlot(i);
             stacks.add(stack.copy());
 
         }
-        components.set(MILFDataComponents.FLUIDS, new MultiFluidContents(fluids) );
+        components.set(MILFDataComponents.FLUIDS, new MultiFluidContents(fluids));
 
-        components.set(MILFDataComponents.STACKS, ItemContainerContents.fromItems(stacks) );
+        components.set(MILFDataComponents.STACKS, ItemContainerContents.fromItems(stacks));
 
-        components.set(MILFDataComponents.SINGLE_STACK, new StoredItem(moldRemains.copy()) );
+        components.set(MILFDataComponents.SINGLE_STACK, new StoredItem(moldRemains.copy()));
     }
 
     @Override
@@ -346,10 +347,10 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
     @Override
     public void onLoad() {
         super.onLoad();
-        if(level != null && !level.isClientSide) checkCurrentRecipes();
+        if (level != null && !level.isClientSide) checkCurrentRecipes();
     }
 
-    public class AbstractMultislotCastableMoldItemHandler extends AbstractBEItemHandler{
+    public class AbstractMultislotCastableMoldItemHandler extends AbstractBEItemHandler {
         public AbstractMultislotCastableMoldItemHandler(int size) {
             super(size);
         }
@@ -403,8 +404,8 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         @Override
         public int fill(FluidStack resource, FluidAction action) {
             for (int i = 0; i < getSlots(); i++) {
-                if(!itemHandler.getStackInSlot(i).isEmpty() || isSolidifying(i)) continue;
-                if(fluidTanks[i].fill(resource, FluidAction.SIMULATE) != 0){
+                if (!itemHandler.getStackInSlot(i).isEmpty() || isSolidifying(i)) continue;
+                if (fluidTanks[i].fill(resource, FluidAction.SIMULATE) != 0) {
                     return fluidTanks[i].fill(resource, action);
                 }
             }
@@ -414,8 +415,8 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
             for (int i = 0; i < getSlots(); i++) {
-                if(isSolidifying(i)) continue;
-                if(!fluidTanks[i].drain(resource, FluidAction.SIMULATE).isEmpty()){
+                if (isSolidifying(i)) continue;
+                if (!fluidTanks[i].drain(resource, FluidAction.SIMULATE).isEmpty()) {
                     return fluidTanks[i].drain(resource, action);
                 }
             }
@@ -425,8 +426,8 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             for (int i = 0; i < getSlots(); i++) {
-                if(isSolidifying(i)) continue;
-                if(!fluidTanks[i].drain(maxDrain, FluidAction.SIMULATE).isEmpty()){
+                if (isSolidifying(i)) continue;
+                if (!fluidTanks[i].drain(maxDrain, FluidAction.SIMULATE).isEmpty()) {
                     return fluidTanks[i].drain(maxDrain, action);
                 }
             }
@@ -442,7 +443,7 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
 
         public AbstractMultislotCastableMoldFluidTank(int capacity, int slot) {
             super(capacity);
-            this.slot =slot;
+            this.slot = slot;
         }
 
         protected void onContentsChanged() {
@@ -451,15 +452,15 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
 
     }
 
-    protected void checkCurrentRecipeInSlot(int slot){
-        if(level == null) return;
+    protected void checkCurrentRecipeInSlot(int slot) {
+        if (level == null) return;
 
         RecipeManager recipeManager = level.getRecipeManager();
         CastingRecipeInput castingRecipeInput = new CastingRecipeInput(new ItemStack(getBlockState().getBlock()), fluidTanks[slot].getFluid());
 
         var recipe = recipeManager.getRecipeFor(MILFRecipeTypes.CASTING, castingRecipeInput, level);
 
-        if(recipe.isPresent() && !isSolidifying[slot]){
+        if (recipe.isPresent() && !isSolidifying[slot]) {
             isSolidifying[slot] = true;
             castingMaxTicks[slot] = recipe.get().value().time();
             currentOutputs[slot] = recipe.get().value().assemble(castingRecipeInput, level.registryAccess());
@@ -469,7 +470,7 @@ public abstract class AbstractMultislotCastableMoldBlockEntity extends AbstractC
         setChanged();
     }
 
-    public void checkCurrentRecipes(){
+    public void checkCurrentRecipes() {
         for (int i = 0; i < slots; i++) {
             checkCurrentRecipeInSlot(i);
         }

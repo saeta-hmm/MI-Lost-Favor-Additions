@@ -2,10 +2,10 @@ package dev.saeta.milf.client.blocks.basin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.saeta.handbaglib.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.blocks.basin.StoneBasinBlockEntity;
-import dev.saeta.milf.client.AbstractUsableItemHandler;
 import dev.saeta.milf.networking.payloads.BasinStirPayload;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,7 +21,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import static dev.saeta.milf.util.RenderUtil.applyEmptyArmTransforms;
+import static dev.saeta.handbaglib.util.RenderUtil.applyEmptyArmTransforms;
 
 public class StoneBasinUseHandler extends AbstractUsableItemHandler {
 
@@ -31,8 +31,8 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
         super(25);
     }
 
-    public static StoneBasinUseHandler getNewInstance(){
-        if(Minecraft.getInstance().player != null && !Minecraft.getInstance().player.isShiftKeyDown()){
+    public static StoneBasinUseHandler getNewInstance() {
+        if (Minecraft.getInstance().player != null && !Minecraft.getInstance().player.isShiftKeyDown()) {
             return new StoneBasinUseHandler();
         }
         return null;
@@ -48,7 +48,7 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public boolean onLeftClick(boolean isPress) {
-        if(!isPress){
+        if (!isPress) {
             //useTicks = 0;
             stirTicks = 0;
         }
@@ -68,28 +68,28 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
     @Override
     protected void onPrimedTick() {
         super.onPrimedTick();
-        if(isHoldingLMB){
+        if (isHoldingLMB) {
             useTicks++;
             stirTicks++;
 
-            if(useTicks >= maxUseTicks){
-                useTicks=0;
+            if (useTicks >= maxUseTicks) {
+                useTicks = 0;
                 prevUseTicks = 0;
             }
 
-            if(stirTicks >= 10){
-                stirTicks=0;
+            if (stirTicks >= 10) {
+                stirTicks = 0;
                 stir();
             }
         }
     }
 
-    private void stir(){
+    private void stir() {
         Minecraft minecraft = Minecraft.getInstance();
         HitResult hitResult = minecraft.hitResult;
 
-        if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
-            Level level= minecraft.level;
+        if (hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS) {
+            Level level = minecraft.level;
             BlockPos pos = blockHitResult.getBlockPos();
 
             if (level.getBlockEntity(pos) instanceof StoneBasinBlockEntity stoneBasinBlockEntity) {
@@ -114,11 +114,11 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
-        if(player == null) return;
+        if (player == null) return;
 
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
 
 
         float prevStirProgress = (float) prevUseTicks / maxUseTicks;
@@ -131,26 +131,26 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
 
         poseStack.pushPose();
 
-        if(interactionHand ==  InteractionHand.MAIN_HAND){
+        if (interactionHand == InteractionHand.MAIN_HAND) {
 
 
             applyEmptyArmTransforms(poseStack, HumanoidArm.RIGHT, equipProgress, swingProgress);
 
-            poseStack.mulPose(Axis.YP.rotationDegrees(11* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(-4* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-15* easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.YP.rotationDegrees(11 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(-4 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.XP.rotationDegrees(-15 * easedPrepareAnimationProgress));
 
-            poseStack.translate(0.11* easedPrepareAnimationProgress,-0.06 * easedPrepareAnimationProgress,-0.22* easedPrepareAnimationProgress);
+            poseStack.translate(0.11 * easedPrepareAnimationProgress, -0.06 * easedPrepareAnimationProgress, -0.22 * easedPrepareAnimationProgress);
 
-            poseStack.translate(-0.18 * easedUseProgress,0.08 * easedUseProgress,0.15 * easedUseProgress);
+            poseStack.translate(-0.18 * easedUseProgress, 0.08 * easedUseProgress, 0.15 * easedUseProgress);
 
 
             poseStack.mulPose(Axis.ZP.rotationDegrees(-25 * easedUseProgress));
             poseStack.mulPose(Axis.XP.rotationDegrees(-15 * easedUseProgress));
 
-            if(easedUseProgress >= 0.84){
+            if (easedUseProgress >= 0.84) {
                 float localProgress = 1f - easedUseProgress / 0.84f;
-                poseStack.translate(-0.18 * localProgress,0.08 * localProgress,0.15 * localProgress);
+                poseStack.translate(-0.18 * localProgress, 0.08 * localProgress, 0.15 * localProgress);
                 poseStack.mulPose(Axis.ZP.rotationDegrees(-25 * localProgress));
 
             }
@@ -161,36 +161,34 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
 
             applyEmptyArmTransforms(poseStack, HumanoidArm.LEFT, equipProgress, swingProgress);
 
-            poseStack.translate(-0.12 * easedUseProgress,-0.04 * easedUseProgress,0);
+            poseStack.translate(-0.12 * easedUseProgress, -0.04 * easedUseProgress, 0);
 
-            if(easedUseProgress >= 0.83) {
-                float localProgress = 1f - easedUseProgress /0.83f;
+            if (easedUseProgress >= 0.83) {
+                float localProgress = 1f - easedUseProgress / 0.83f;
                 localProgress = RenderUtil.EasingFunctions.easeInExpo(localProgress);
-                poseStack.translate(0,0.22 * localProgress,0.12 * localProgress);
+                poseStack.translate(0, 0.22 * localProgress, 0.12 * localProgress);
 
             }
 
-            poseStack.mulPose(Axis.YP.rotationDegrees(-11* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.ZP.rotationDegrees(4* easedPrepareAnimationProgress));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-15* easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.YP.rotationDegrees(-11 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.ZP.rotationDegrees(4 * easedPrepareAnimationProgress));
+            poseStack.mulPose(Axis.XP.rotationDegrees(-15 * easedPrepareAnimationProgress));
 
             poseStack.mulPose(Axis.YP.rotationDegrees(-15 * easedUseProgress));
-            poseStack.translate(-0.09 * easedUseProgress,0,0);
+            poseStack.translate(-0.09 * easedUseProgress, 0, 0);
 
 
+            poseStack.translate(-0.11 * easedPrepareAnimationProgress, -0.06 * easedPrepareAnimationProgress, -0.22 * easedPrepareAnimationProgress);
 
-
-            poseStack.translate(-0.11* easedPrepareAnimationProgress,-0.06 * easedPrepareAnimationProgress,-0.22* easedPrepareAnimationProgress);
-
-            poseStack.translate(-0.18 * easedUseProgress,0.19 * easedUseProgress,0.15 * easedUseProgress);
+            poseStack.translate(-0.18 * easedUseProgress, 0.19 * easedUseProgress, 0.15 * easedUseProgress);
 
             poseStack.mulPose(Axis.ZP.rotationDegrees(-25 * easedUseProgress));
             poseStack.mulPose(Axis.XP.rotationDegrees(-15 * easedUseProgress));
             poseStack.mulPose(Axis.YP.rotationDegrees(-15 * easedUseProgress));
 
-            if(easedUseProgress >= 0.71){
+            if (easedUseProgress >= 0.71) {
                 float localProgress = 1f - easedUseProgress / 0.71f;
-                poseStack.translate(0.11 * localProgress,-0.32 * localProgress,0.15 * localProgress);
+                poseStack.translate(0.11 * localProgress, -0.32 * localProgress, 0.15 * localProgress);
 
                 poseStack.mulPose(Axis.XP.rotationDegrees(12 * localProgress));
                 poseStack.mulPose(Axis.ZP.rotationDegrees(14 * localProgress));
@@ -198,7 +196,7 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
 
             }
 
-            poseStack.translate(0,-0.52 + 0.52 * easedPrepareAnimationProgress,0);
+            poseStack.translate(0, -0.52 + 0.52 * easedPrepareAnimationProgress, 0);
 
             poseStack.mulPose(Axis.XP.rotationDegrees(23));
             poseStack.mulPose(Axis.XP.rotationDegrees(-23 * easedPrepareAnimationProgress));
@@ -207,13 +205,10 @@ public class StoneBasinUseHandler extends AbstractUsableItemHandler {
             poseStack.mulPose(Axis.YP.rotationDegrees(-16 * easedPrepareAnimationProgress));
 
 
-
-
             playerRenderer.renderLeftHand(poseStack, multiBufferSource, packedLight, player);
 
 
         }
-
 
 
         poseStack.popPose();

@@ -2,10 +2,10 @@ package dev.saeta.milf.client.items.fire_striker;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.saeta.milf.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.networking.payloads.FireStrikerUsePayload;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -26,8 +26,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
-import static dev.saeta.milf.util.RenderUtil.applyItemArmAttackTransform;
-import static dev.saeta.milf.util.RenderUtil.applyItemArmTransform;
+import static dev.saeta.handbaglib.util.RenderUtil.applyItemArmAttackTransform;
+import static dev.saeta.handbaglib.util.RenderUtil.applyItemArmTransform;
 
 public class FireStrikerUseHandler extends AbstractUsableItemHandler {
 
@@ -52,21 +52,21 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
     @Override
     protected void onPrimedTick() {
         super.onPrimedTick();
-        if(isHoldingLMB){
+        if (isHoldingLMB) {
             useTicks++;
 
-            if(useTicks == maxUseTicks / 3 - SOUND_DELAY ){
+            if (useTicks == maxUseTicks / 3 - SOUND_DELAY) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forLocalAmbience(SoundEvents.FLINTANDSTEEL_USE, 0.64f, 0.8f));
                 spawnParticles();
-            } else if (useTicks == maxUseTicks * 2 / 3- SOUND_DELAY ) {
+            } else if (useTicks == maxUseTicks * 2 / 3 - SOUND_DELAY) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forLocalAmbience(SoundEvents.FLINTANDSTEEL_USE, 0.84f, 0.95f));
                 spawnParticles();
-            }else if (useTicks == maxUseTicks- SOUND_DELAY){
+            } else if (useTicks == maxUseTicks - SOUND_DELAY) {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forLocalAmbience(SoundEvents.FLINTANDSTEEL_USE, 1f, 1.22f));
                 spawnParticles();
             }
 
-            if(useTicks == maxUseTicks){
+            if (useTicks == maxUseTicks) {
                 isHoldingLMB = false;
                 useTicks = 0;
                 prevUseTicks = 0;
@@ -76,7 +76,7 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
 
                 HitResult hitResult = minecraft.hitResult;
 
-                if(hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS){
+                if (hitResult instanceof BlockHitResult blockHitResult && blockHitResult.getType() != HitResult.Type.MISS) {
 
                     BlockPos pos = blockHitResult.getBlockPos();
                     PacketDistributor.sendToServer(new FireStrikerUsePayload(pos));
@@ -88,7 +88,7 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
 
     @Override
     public boolean onLeftClick(boolean isPress) {
-        if(!isPress){
+        if (!isPress) {
             useTicks = 0;
             prevUseTicks = 0;
         }
@@ -101,13 +101,13 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
         return !isHoldingLMB;
     }
 
-    private void spawnParticles(){
+    private void spawnParticles() {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         ClientLevel level = minecraft.level;
         HitResult hitResult = minecraft.hitResult;
 
-        if(player == null || level == null || hitResult == null) return;
+        if (player == null || level == null || hitResult == null) return;
 
         Vec3 lookVector = player.getLookAngle();
         Vec3 eyePosition = player.getEyePosition();
@@ -116,17 +116,17 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
         level.addParticle(
                 ParticleTypes.SMOKE,
                 flintPosition.x, flintPosition.y - 0.23, flintPosition.z,
-                0,-0.109*1.66,0
+                0, -0.109 * 1.66, 0
         );
 
-        if(hitResult.getType() == HitResult.Type.MISS) return;
+        if (hitResult.getType() == HitResult.Type.MISS) return;
 
         Vec3 hitVector = hitResult.getLocation();
 
         level.addParticle(
                 ParticleTypes.WHITE_SMOKE,
                 hitVector.x, hitVector.y, hitVector.z,
-                0,0,0
+                0, 0, 0
         );
 
     }
@@ -149,7 +149,7 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
 
-        if(player == null) return;
+        if (player == null) return;
 
         EntityRenderDispatcher entityRenderDispatcher = minecraft.getEntityRenderDispatcher();
 
@@ -168,20 +168,20 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
         poseStack.pushPose();
 
         ItemDisplayContext context;
-        if(stack.is(MILFItems.FIRE_STRIKER)) {
+        if (stack.is(MILFItems.FIRE_STRIKER)) {
 
             context = ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
 
             applyItemArmAttackTransform(poseStack, HumanoidArm.RIGHT, swingProgress);
             applyItemArmTransform(poseStack, HumanoidArm.RIGHT, equipProgress);
 
-            poseStack.translate(-0.42*easedPrepareAnimationProgress, easedPrepareAnimationProgress * 0.47 - 0.28*subProgress, easedPrepareAnimationProgress * -0.16 - 0.13*subProgress );
+            poseStack.translate(-0.42 * easedPrepareAnimationProgress, easedPrepareAnimationProgress * 0.47 - 0.28 * subProgress, easedPrepareAnimationProgress * -0.16 - 0.13 * subProgress);
 
             poseStack.mulPose(Axis.XN.rotationDegrees(easedPrepareAnimationProgress * 35));
             poseStack.mulPose(Axis.ZN.rotationDegrees(easedPrepareAnimationProgress * 15));
             poseStack.mulPose(Axis.YN.rotationDegrees(easedPrepareAnimationProgress * -65));
 
-            poseStack.mulPose(Axis.XN.rotationDegrees(easedPrepareAnimationProgress * 25*subProgress));
+            poseStack.mulPose(Axis.XN.rotationDegrees(easedPrepareAnimationProgress * 25 * subProgress));
 
 
             poseStack.mulPose(Axis.XN.rotationDegrees(easedPrepareAnimationProgress * 75));
@@ -194,14 +194,14 @@ public class FireStrikerUseHandler extends AbstractUsableItemHandler {
             applyItemArmTransform(poseStack, HumanoidArm.LEFT, equipProgress);
 
             //l/r  u/d f/b
-            poseStack.translate(easedPrepareAnimationProgress* 0.44, easedPrepareAnimationProgress*0.04, easedPrepareAnimationProgress*-0.36);
+            poseStack.translate(easedPrepareAnimationProgress * 0.44, easedPrepareAnimationProgress * 0.04, easedPrepareAnimationProgress * -0.36);
 
             poseStack.translate(0, 0, -0.11 * subProgress);
             poseStack.mulPose(Axis.XN.rotationDegrees(12 * subProgress));
 
-            poseStack.mulPose(Axis.ZN.rotationDegrees(easedPrepareAnimationProgress*15));
-            poseStack.mulPose(Axis.ZN.rotationDegrees(easedPrepareAnimationProgress*-33));
-            poseStack.mulPose(Axis.XN.rotationDegrees(easedPrepareAnimationProgress*15));
+            poseStack.mulPose(Axis.ZN.rotationDegrees(easedPrepareAnimationProgress * 15));
+            poseStack.mulPose(Axis.ZN.rotationDegrees(easedPrepareAnimationProgress * -33));
+            poseStack.mulPose(Axis.XN.rotationDegrees(easedPrepareAnimationProgress * 15));
         }
 
 

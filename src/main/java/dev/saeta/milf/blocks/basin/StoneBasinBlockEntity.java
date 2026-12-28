@@ -1,5 +1,7 @@
 package dev.saeta.milf.blocks.basin;
 
+import dev.saeta.handbaglib.util.RecipeUtil;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.blocks.AbstractBEItemHandler;
 import dev.saeta.milf.blocks.ItemHandlerBlockEntity;
 import dev.saeta.milf.blocks.ProgressProvider;
@@ -8,8 +10,6 @@ import dev.saeta.milf.recipes.basin.StoneBasinRecipeInput;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFDataComponents;
 import dev.saeta.milf.registries.MILFRecipeTypes;
-import dev.saeta.milf.util.RecipeUtil;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -54,7 +54,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
 
         @Override
         protected void onContentsChanged(int slot) {
-            if(level == null) return;
+            if (level == null) return;
 
             checkRecipe();
 
@@ -68,7 +68,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            if(level == null) return super.insertItem(slot, stack, simulate);
+            if (level == null) return super.insertItem(slot, stack, simulate);
             ItemStack toInsert = stack.copy();
             toInsert.set(MILFDataComponents.RANDOM_SEED, level.random.nextInt(109, 109109));
             return super.insertItem(slot, toInsert, simulate);
@@ -86,7 +86,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            if(level == null || stack.isEmpty()) return false;
+            if (level == null || stack.isEmpty()) return false;
 
             var recipes = RecipeUtil.getAllRecipes(level, MILFRecipeTypes.STONE_BASIN);
 
@@ -98,7 +98,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
     protected final FluidTank fluidTank = new FluidTank(500) {
         @Override
         protected void onContentsChanged() {
-            if(level == null) return;
+            if (level == null) return;
             checkRecipe();
             setChanged();
         }
@@ -114,7 +114,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
         super(MILFBlockEntities.STONE_BASIN.get(), pos, blockState);
     }
 
-    private void checkRecipe(){
+    private void checkRecipe() {
         List<ItemStack> inputs = new ArrayList<>();
 
         for (int i = 0; i < itemHandler.getSlots(); i++) {
@@ -125,7 +125,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
 
         var recipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.STONE_BASIN, recipeInput);
 
-        if(recipe.isPresent()){
+        if (recipe.isPresent()) {
             stirs = 0;
             currentRecipeStirs = recipe.get().value().stirs();
             currentOutput = recipe.get().value().output();
@@ -136,13 +136,13 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
         }
     }
 
-    public void onFullStir(){
-        if(level == null) return;
+    public void onFullStir() {
+        if (level == null) return;
 
         stirs++;
         setChanged();
 
-        if(stirs == currentRecipeStirs){
+        if (stirs == currentRecipeStirs) {
 
             List<ItemStack> inputs = new ArrayList<>();
 
@@ -154,7 +154,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
 
             var recipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.STONE_BASIN, recipeInput);
 
-            if(recipe.isPresent()){
+            if (recipe.isPresent()) {
 
                 for (int i = 0; i < itemHandler.getSlots(); i++) {
                     itemHandler.setStackInSlot(i, ItemStack.EMPTY);
@@ -185,22 +185,22 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
         }
     }
 
-    public void stir(){
+    public void stir() {
         useTicks = (int) Mth.approach(useTicks, MAX_USE_TICKS, STIR_USE_TICKS);
         clientUseTicks = (int) Mth.approach(clientUseTicks, MAX_USE_TICKS, STIR_USE_TICKS);
         lastServerUseTicks = useTicks;
         setChanged();
     }
 
-    public boolean canStir(){
+    public boolean canStir() {
         return currentOutput != ItemStack.EMPTY;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, StoneBasinBlockEntity stoneBasinBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, StoneBasinBlockEntity stoneBasinBlockEntity) {
         stoneBasinBlockEntity.serverTick();
     }
 
-    public static void clientTick(Level level, BlockPos pos, BlockState state, StoneBasinBlockEntity stoneBasinBlockEntity){
+    public static void clientTick(Level level, BlockPos pos, BlockState state, StoneBasinBlockEntity stoneBasinBlockEntity) {
         stoneBasinBlockEntity.clientTick();
     }
 
@@ -208,40 +208,39 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
         return useTicks;
     }
 
-    public float getInterpolatedStirSpeed(float partialTick){
-        if(clientUseTicks == 0) return 0;
+    public float getInterpolatedStirSpeed(float partialTick) {
+        if (clientUseTicks == 0) return 0;
         float ticks = Mth.clampedLerp(prevClientUseTicks, clientUseTicks, partialTick);
         return Mth.clamp(ticks / MAX_USE_TICKS, 0f, 1f);
     }
 
-    public float getInterpolatedOffset(float partialTick){
-        if(stirOffset == 0) return 0;
+    public float getInterpolatedOffset(float partialTick) {
+        if (stirOffset == 0) return 0;
         float ticks = Mth.clampedLerp(prevStirOffset, stirOffset, partialTick);
         return Mth.clamp(ticks / MAX_USE_TICKS, 0f, 1f);
     }
 
-    private void clientTick(){
+    private void clientTick() {
         prevClientUseTicks = clientUseTicks;
         prevStirAngle = stirAngle;
         prevStirOffset = stirOffset;
         stirOffset = Mth.approachDegrees(stirOffset, clientUseTicks, canStir() ? 1 : 5);
-        if(clientUseTicks >0) {
+        if (clientUseTicks > 0) {
             clientUseTicks = (int) Mth.approachDegrees(clientUseTicks, 0, canStir() ? -1 : -5);
             float speed = Mth.clamp((float) clientUseTicks / MAX_USE_TICKS, 0f, 1f);
             speed = RenderUtil.EasingFunctions.easeInOutSine(speed);
             stirAngle += speed * 360 / 20;
-            if(stirAngle >= 360){
+            if (stirAngle >= 360) {
                 stirAngle %= 360f;
                 stirs++;
                 PacketDistributor.sendToServer(new BasinStirSyncPayload(worldPosition));
             }
         }
 
-        if(useTicks != lastServerUseTicks){
+        if (useTicks != lastServerUseTicks) {
             lastServerUseTicks = useTicks;
             clientUseTicks = useTicks;
         }
-
 
 
     }
@@ -252,9 +251,9 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
         return Mth.lerp(partialTick, prevStirAngle, stirAngle) % 360f;
     }
 
-    private void serverTick(){
-        if(level == null) return;
-        if(useTicks >0){
+    private void serverTick() {
+        if (level == null) return;
+        if (useTicks > 0) {
             useTicks--;
         }
 
@@ -294,7 +293,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
 
         tag.putInt("currentRecipeStirs", currentRecipeStirs);
 
-        tag.put("currentOutput",currentOutput.saveOptional(registries));
+        tag.put("currentOutput", currentOutput.saveOptional(registries));
 
 
     }
@@ -307,15 +306,15 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
             fluidTank.readFromNBT(registries, tag.getCompound("fluid"));
         }
 
-        if(tag.contains("stirs")){
+        if (tag.contains("stirs")) {
             stirs = tag.getInt("stirs");
         }
 
-        if(tag.contains("currentRecipeStirs")){
+        if (tag.contains("currentRecipeStirs")) {
             currentRecipeStirs = tag.getInt("currentRecipeStirs");
         }
 
-        if(tag.contains("currentOutput")){
+        if (tag.contains("currentOutput")) {
             currentOutput = ItemStack.parseOptional(registries, tag.getCompound("currentOutput"));
         }
 
@@ -323,7 +322,7 @@ public class StoneBasinBlockEntity extends ItemHandlerBlockEntity implements Pro
 
     @Override
     public float getCurrentProgress() {
-        if(currentRecipeStirs == -109) return 0;
+        if (currentRecipeStirs == -109) return 0;
         return (float) stirs / currentRecipeStirs;
     }
 }

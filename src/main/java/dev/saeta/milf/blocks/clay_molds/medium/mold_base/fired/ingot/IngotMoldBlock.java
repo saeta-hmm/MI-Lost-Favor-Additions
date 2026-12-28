@@ -44,20 +44,21 @@ public class IngotMoldBlock extends AbstractMultislotMoldBlock implements Capabi
         event.registerBlockEntity(
                 Capabilities.FluidHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_INGOT.get(),
-                ( blockEntity,  direction) -> blockEntity.getFluidHandler()
+                (blockEntity, direction) -> blockEntity.getFluidHandler()
         );
 
 
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD_INGOT.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (level.isClientSide()) return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_INGOT.get(), IngotMoldBlockEntity::clientTick);
+        if (level.isClientSide())
+            return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_INGOT.get(), IngotMoldBlockEntity::clientTick);
         return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD_INGOT.get(), IngotMoldBlockEntity::serverTick);
     }
 }

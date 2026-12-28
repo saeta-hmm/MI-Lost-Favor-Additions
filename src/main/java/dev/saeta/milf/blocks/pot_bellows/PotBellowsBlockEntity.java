@@ -28,27 +28,27 @@ public class PotBellowsBlockEntity extends BlockEntity {
         super(MILFBlockEntities.POT_BELLOWS.get(), pos, blockState);
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, PotBellowsBlockEntity potBellowsBlockEntity){
+    public static void tick(Level level, BlockPos pos, BlockState state, PotBellowsBlockEntity potBellowsBlockEntity) {
         potBellowsBlockEntity.tick();
     }
 
-    public float getProgress(){
+    public float getProgress() {
         return (float) activeTicks / MAX_ACTIVE_TICKS;
     }
 
-    public float getInterpolatedProgress(float partialTick){
+    public float getInterpolatedProgress(float partialTick) {
         float prev = (float) prevActiveTicks / MAX_ACTIVE_TICKS;
         float curr = (float) activeTicks / MAX_ACTIVE_TICKS;
         return Mth.lerp(partialTick, prev, curr);
     }
 
-    public float getLeatherOffset(float partialTick){
+    public float getLeatherOffset(float partialTick) {
         float progress = 1 - getInterpolatedProgress(partialTick);
 
         final float MAX_OFFSET = 0.25f;
         final float PEAK_PROGRESS = 0.1f;
 
-        if(progress < PEAK_PROGRESS){
+        if (progress < PEAK_PROGRESS) {
             return MAX_OFFSET * (float) Math.sin((Math.PI / 2) * (progress / PEAK_PROGRESS));
         }
 
@@ -56,11 +56,11 @@ public class PotBellowsBlockEntity extends BlockEntity {
 
     }
 
-    public boolean canActivate(){
+    public boolean canActivate() {
         return activeTicks == 0;
     }
 
-    public void activate(){
+    public void activate() {
         activeTicks = MAX_ACTIVE_TICKS;
         prevActiveTicks = MAX_ACTIVE_TICKS;
         setChanged();
@@ -72,21 +72,20 @@ public class PotBellowsBlockEntity extends BlockEntity {
         }
     }
 
-    private void tick(){
-        if(level == null) return;
-        if(activeTicks <= 0) {
+    private void tick() {
+        if (level == null) return;
+        if (activeTicks <= 0) {
             prevActiveTicks = activeTicks;
             return;
         }
 
-        if(level.getBlockEntity(worldPosition.relative(getBlockState().getValue(PotBellowsBlock.FACING).getOpposite())) instanceof KilnBlockEntity kilnBlockEntity){
+        if (level.getBlockEntity(worldPosition.relative(getBlockState().getValue(PotBellowsBlock.FACING).getOpposite())) instanceof KilnBlockEntity kilnBlockEntity) {
             kilnBlockEntity.passBellowsTick();
 
-            if(activeTicks % 10 == 0){
+            if (activeTicks % 10 == 0) {
                 kilnBlockEntity.spawnBellowsParticles();
             }
         }
-
 
 
         prevActiveTicks = activeTicks;

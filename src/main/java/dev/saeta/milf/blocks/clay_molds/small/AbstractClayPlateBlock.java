@@ -17,8 +17,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public abstract class AbstractClayPlateBlock extends ItemHandlerBlock implements CapabilityProvider {
 
     private final static VoxelShape SHAPE = Shapes.or(
-            Block.box(4,0,4,12,1,12),
-            Block.box(3,1,3,13,2,13)
+            Block.box(4, 0, 4, 12, 1, 12),
+            Block.box(3, 1, 3, 13, 2, 13)
     );
 
     public AbstractClayPlateBlock(Properties properties) {

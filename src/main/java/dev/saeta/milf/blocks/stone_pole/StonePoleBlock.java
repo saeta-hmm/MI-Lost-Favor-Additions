@@ -9,7 +9,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class StonePoleBlock extends Block {
 
-    private final static VoxelShape SHAPE = Block.box(7,0,7,9,16,9);
+    private final static VoxelShape SHAPE = Block.box(7, 0, 7, 9, 16, 9);
 
     public StonePoleBlock(Properties properties) {
         super(properties);

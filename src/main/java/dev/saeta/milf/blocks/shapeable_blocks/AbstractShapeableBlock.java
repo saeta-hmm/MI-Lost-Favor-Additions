@@ -43,7 +43,7 @@ public abstract class AbstractShapeableBlock extends BaseEntityBlock {
     @Override
     protected void spawnDestroyParticles(Level level, Player player, BlockPos pos, BlockState state) {
 
-        if(level.getBlockEntity(pos) instanceof AbstractShapeableBlockEntity abstractShapeableBlockEntity){
+        if (level.getBlockEntity(pos) instanceof AbstractShapeableBlockEntity abstractShapeableBlockEntity) {
             super.spawnDestroyParticles(level, player, pos, abstractShapeableBlockEntity.getCurrentInputBlockState());
             return;
         }
@@ -60,7 +60,7 @@ public abstract class AbstractShapeableBlock extends BaseEntityBlock {
     public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if(blockEntity instanceof AbstractShapeableBlockEntity abstractShapeableBlockEntity){
+        if (blockEntity instanceof AbstractShapeableBlockEntity abstractShapeableBlockEntity) {
             ItemStack itemStack = abstractShapeableBlockEntity.getCurrentInputBlockItem().copy();
 
             Component name = itemStack.getHoverName();

@@ -92,7 +92,6 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(MILFBlocks.KISUNY_PLUSH.get());
         dropSelf(MILFBlocks.BRAZEN_BULL.get());
         dropSelf(MILFBlocks.REDACTED_BLOCK.get());
-        dropSelf(MILFBlocks.IMPROVED_WORKBENCH.get());
 
         dropOther(MILFBlocks.FIRE_PIT.get(), Blocks.DIRT);
 
@@ -107,16 +106,15 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
     }
 
 
-
-    private void dropMold(Block block){
+    private void dropMold(Block block) {
         add(block, moldDrop(block));
     }
 
-    private void dropMultislotMold(Block block){
+    private void dropMultislotMold(Block block) {
         add(block, multislotMoldDrop(block));
     }
 
-    private LootTable.Builder multislotMoldDrop(Block block){
+    private LootTable.Builder multislotMoldDrop(Block block) {
 
         return LootTable.lootTable()
                 .withPool(
@@ -133,7 +131,7 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
 
     }
 
-    private LootTable.Builder moldDrop(Block block){
+    private LootTable.Builder moldDrop(Block block) {
 
         return LootTable.lootTable()
                 .withPool(
@@ -150,7 +148,7 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
 
     }
 
-    private LootTable.Builder crucibleDrop(Block block){
+    private LootTable.Builder crucibleDrop(Block block) {
         return LootTable.lootTable()
 
                 .withPool(
@@ -171,10 +169,10 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
                 );
     }
 
-    private void dropMultiple(Block block, ItemLike... drops){
+    private void dropMultiple(Block block, ItemLike... drops) {
         LootTable.Builder builder = createSingleItemTable(block);
 
-        for(ItemLike drop : drops){
+        for (ItemLike drop : drops) {
             builder.withPool(LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
                     .setBonusRolls(ConstantValue.exactly(0))
@@ -185,7 +183,7 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
         add(block, builder);
     }
 
-    private void bloomeryDrop(Block block){
+    private void bloomeryDrop(Block block) {
         LootTable.Builder builder = createSingleItemTable(block);
 
         builder.withPool(LootPool.lootPool()

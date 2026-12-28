@@ -37,7 +37,7 @@ public class UnfiredKilnBlock extends AbstractKilnBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new UnfiredKilnBlockEntity(pos,state);
+        return new UnfiredKilnBlockEntity(pos, state);
     }
 
 

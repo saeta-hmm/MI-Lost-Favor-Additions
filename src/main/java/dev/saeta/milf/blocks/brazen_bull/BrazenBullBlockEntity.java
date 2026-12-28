@@ -27,13 +27,13 @@ public class BrazenBullBlockEntity extends ItemHandlerBlockEntity {
 
         @Override
         protected void onContentsChanged(int slot) {
-            if(level == null) return;
+            if (level == null) return;
 
             if (!level.isClientSide()) {
                 BlockState state = getBlockState();
 
-                if(state.is(MILFBlocks.BRAZEN_BULL) && !imDead) {
-                    if(itemHandler.getStackInSlot(slot).isEmpty()) {
+                if (state.is(MILFBlocks.BRAZEN_BULL) && !imDead) {
+                    if (itemHandler.getStackInSlot(slot).isEmpty()) {
                         level.setBlock(worldPosition, getBlockState().setValue(BrazenBullBlock.KISU_INSIDE, false), BrazenBullBlock.UPDATE_ALL);
                     } else {
                         level.setBlock(worldPosition, getBlockState().setValue(BrazenBullBlock.KISU_INSIDE, true), BrazenBullBlock.UPDATE_ALL);
@@ -54,7 +54,7 @@ public class BrazenBullBlockEntity extends ItemHandlerBlockEntity {
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            if(level == null || stack.isEmpty()) return false;
+            if (level == null || stack.isEmpty()) return false;
 
 
             return stack.is(MILFBlocks.KISUNY_PLUSH.asItem());
@@ -87,19 +87,19 @@ public class BrazenBullBlockEntity extends ItemHandlerBlockEntity {
         return true;
     }
 
-    public static void serverTick(Level level, BlockPos pos, BlockState state, BrazenBullBlockEntity brazenBullBlockEntity){
+    public static void serverTick(Level level, BlockPos pos, BlockState state, BrazenBullBlockEntity brazenBullBlockEntity) {
         brazenBullBlockEntity.tick();
     }
 
-    private void tick(){
-        if(level == null) return;
-        if(itemHandler.getStackInSlot(0).isEmpty()) return;
-        if(!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
-        if(!firePitBlockEntity.isLit()) return;
+    private void tick() {
+        if (level == null) return;
+        if (itemHandler.getStackInSlot(0).isEmpty()) return;
+        if (!(level.getBlockEntity(worldPosition.below()) instanceof FirePitBlockEntity firePitBlockEntity)) return;
+        if (!firePitBlockEntity.isLit()) return;
 
         ticks++;
 
-        if(ticks % 100 == 0){
+        if (ticks % 100 == 0) {
             ticks = 0;
             level.playSound(null, worldPosition,
                     SoundEvents.GOAT_SCREAMING_AMBIENT, SoundSource.BLOCKS, 1f, 0.2f + level.getRandom().nextFloat() / 3);

@@ -41,7 +41,7 @@ public class KilnBlock extends AbstractKilnBlock implements Equipable, Capabilit
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        if(state.getValue(CONTAINS_BLOCK)) return Shapes.or(
+        if (state.getValue(CONTAINS_BLOCK)) return Shapes.or(
                 SHAPES.get(state.getValue(BlockStateProperties.HORIZONTAL_FACING)),
                 Block.box(3, 10, 3, 13, 20, 13)
         );
@@ -52,7 +52,7 @@ public class KilnBlock extends AbstractKilnBlock implements Equipable, Capabilit
     public SoundEvent getInsertSound(boolean isFailed, UseItemOnContext context) {
         ItemStack stack = context.stack();
 
-        if(stack.getItem() instanceof BlockItem blockItem){
+        if (stack.getItem() instanceof BlockItem blockItem) {
 
             return isFailed ?
                     blockItem.getBlock().defaultBlockState().getSoundType(context.level(), context.pos(), null).getPlaceSound() :
@@ -91,7 +91,7 @@ public class KilnBlock extends AbstractKilnBlock implements Equipable, Capabilit
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new KilnBlockEntity(pos,state);
+        return new KilnBlockEntity(pos, state);
     }
 
     @Override
@@ -104,7 +104,7 @@ public class KilnBlock extends AbstractKilnBlock implements Equipable, Capabilit
         event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK,
                 MILFBlockEntities.KILN.get(),
-                ( blockEntity,  direction) -> blockEntity.getItemHandler()
+                (blockEntity, direction) -> blockEntity.getItemHandler()
         );
     }
 }

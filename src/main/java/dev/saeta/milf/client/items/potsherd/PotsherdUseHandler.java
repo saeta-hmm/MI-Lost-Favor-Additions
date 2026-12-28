@@ -2,10 +2,10 @@ package dev.saeta.milf.client.items.potsherd;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.saeta.milf.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.client.AbstractUsableItemHandler;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.networking.payloads.ThrowPayload;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -48,14 +48,14 @@ public class PotsherdUseHandler extends AbstractUsableItemHandler {
 
     @Override
     protected void onUseTick() {
-        if(useTicks == maxUseTicks / 2){
+        if (useTicks == maxUseTicks / 2) {
             prepareAnimationProgress = preAnimationFraction;
         }
     }
 
     @Override
     public void handleInteractions(InputEvent.MouseButton.InteractionKeyMappingTriggered event) {
-        if(isPrimed && event.getHand() == InteractionHand.OFF_HAND) {
+        if (isPrimed && event.getHand() == InteractionHand.OFF_HAND) {
             event.setSwingHand(false);
             event.setCanceled(true);
         }
@@ -77,7 +77,7 @@ public class PotsherdUseHandler extends AbstractUsableItemHandler {
         EntityRenderDispatcher dispatcher = minecraft.getEntityRenderDispatcher();
 
 
-        if(!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
+        if (!(dispatcher.getRenderer(player) instanceof PlayerRenderer playerRenderer)) return;
         ItemRenderer itemRenderer = minecraft.getItemRenderer();
 
         poseStack.pushPose();
@@ -86,18 +86,17 @@ public class PotsherdUseHandler extends AbstractUsableItemHandler {
         float prevUseProgress = (float) prevUseTicks / maxUseTicks;
 
         float interpolatedUseProgress = Mth.lerp(minecraft.getTimer().getGameTimeDeltaPartialTick(true), prevUseProgress, useProgress);
-        float easedUseProgress = - RenderUtil.EasingFunctions.easeInOutExpo(interpolatedUseProgress);
+        float easedUseProgress = -RenderUtil.EasingFunctions.easeInOutExpo(interpolatedUseProgress);
 
         float easedPrepareAnimationProgress = RenderUtil.EasingFunctions.easeInQuadOutExpo(prepareAnimationLocalProgress);
 
         poseStack.translate(0.3 - 0.16 * easedPrepareAnimationProgress, -0.9 + 0.35 * easedPrepareAnimationProgress, -0.18);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(235* easedPrepareAnimationProgress));
+        poseStack.mulPose(Axis.ZP.rotationDegrees(235 * easedPrepareAnimationProgress));
 
         poseStack.mulPose(Axis.XP.rotationDegrees(-180 + 90 * easedPrepareAnimationProgress));
 
         poseStack.mulPose(Axis.XP.rotationDegrees(-35 * easedUseProgress));
         poseStack.mulPose(Axis.ZP.rotationDegrees(-25 * easedUseProgress));
-
 
 
         PlayerModel<AbstractClientPlayer> model = playerRenderer.getModel();
@@ -112,10 +111,11 @@ public class PotsherdUseHandler extends AbstractUsableItemHandler {
                 model.rightSleeve
         );
 
-        if(useTicks != 0) {
+        if (useTicks != 0) {
             poseStack.popPose();
             return;
-        };
+        }
+        ;
 
         poseStack.mulPose(Axis.YP.rotationDegrees(90));
         poseStack.translate(0.1, 0.6, -0.35);

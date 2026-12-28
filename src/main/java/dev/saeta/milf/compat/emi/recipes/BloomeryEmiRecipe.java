@@ -65,7 +65,7 @@ public class BloomeryEmiRecipe implements EmiRecipe {
     @Override
     public List<EmiIngredient> getCatalysts() {
         List<EmiIngredient> catalysts = new ArrayList<>();
-        if(requiresBellows){
+        if (requiresBellows) {
             catalysts.add(EmiStack.of(MILFBlocks.POT_BELLOWS.get().asItem()));
         }
         return catalysts;
@@ -102,9 +102,9 @@ public class BloomeryEmiRecipe implements EmiRecipe {
         //left
         widgets.add(new MILFEmiTextureWidget(EmiTexture.BLOOMERY, 0, 0));
 
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 13,67, EmiSlot.KILN));
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 33,67, EmiSlot.KILN));
-        widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 23,48, EmiSlot.KILN));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(1), 13, 67, EmiSlot.KILN));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(0), 33, 67, EmiSlot.KILN));
+        widgets.add(new MILFEmiSlotWidget(getInputs().get(2), 23, 48, EmiSlot.KILN));
 
         //right
         widgets.add(new MILFEmiTextureWidget(EmiTexture.BLOOMERY, 80, 0));
@@ -115,18 +115,18 @@ public class BloomeryEmiRecipe implements EmiRecipe {
 
         widgets.add(new MILFEmiArrowWidget(EmiProgressArrow.KILN, 61, 22, time));
 
-        if(requiresBellows){
+        if (requiresBellows) {
 
             widgets.addTexture(
                     MILostFavor.locate("textures/gui/kiln_bellows_pipe_emi.png"),
-                    59,35,26,32,0,0, 26, 32, 26, 32
+                    59, 35, 26, 32, 0, 0, 26, 32, 26, 32
             ).tooltip((something, noIdea) -> Collections.singletonList(
                     ClientTooltipComponent.create(
-                            Component.translatable("emi.category.milf.clay_crucible_kiln.requires_bellows", time /20).getVisualOrderText()
+                            Component.translatable("emi.category.milf.clay_crucible_kiln.requires_bellows", time / 20).getVisualOrderText()
                     )
             ));
 
-            widgets.add(new MILFEmiSlotWidget(EmiStack.of(MILFBlocks.POT_BELLOWS.asItem()), 63,67, EmiSlot.BELLOWS).recipeContext(this));
+            widgets.add(new MILFEmiSlotWidget(EmiStack.of(MILFBlocks.POT_BELLOWS.asItem()), 63, 67, EmiSlot.BELLOWS).recipeContext(this));
 
         }
     }

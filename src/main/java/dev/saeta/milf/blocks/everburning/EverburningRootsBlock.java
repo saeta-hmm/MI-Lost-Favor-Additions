@@ -19,7 +19,7 @@ public class EverburningRootsBlock extends Block implements SimpleWaterloggedBlo
 
     public EverburningRootsBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(WATERLOGGED,false));
+        registerDefaultState(defaultBlockState().setValue(WATERLOGGED, false));
     }
 
     @Override
@@ -32,7 +32,7 @@ public class EverburningRootsBlock extends Block implements SimpleWaterloggedBlo
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
         boolean isWater = fluidState.getType() == Fluids.WATER;
-        return defaultBlockState().setValue(WATERLOGGED ,isWater);
+        return defaultBlockState().setValue(WATERLOGGED, isWater);
     }
 
     @Override
@@ -42,7 +42,7 @@ public class EverburningRootsBlock extends Block implements SimpleWaterloggedBlo
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if(state.getValue(WATERLOGGED)){
+        if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 

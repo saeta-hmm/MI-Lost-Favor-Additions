@@ -87,7 +87,8 @@ public abstract class MILFAbstractSteamDrillItem extends SteamDrillItem {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, MILFAbstractSteamDrillItem::trackClickedFace);
     }
 
-    protected record ClickedBlock(BlockPos pos, Direction face) {}
+    protected record ClickedBlock(BlockPos pos, Direction face) {
+    }
 
     @Nullable
     private static List<ItemStack> totalDrops = null;

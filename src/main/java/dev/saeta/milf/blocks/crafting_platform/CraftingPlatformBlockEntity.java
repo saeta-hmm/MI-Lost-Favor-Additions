@@ -1,10 +1,10 @@
 package dev.saeta.milf.blocks.crafting_platform;
 
+import dev.saeta.handbaglib.util.RecipeUtil;
 import dev.saeta.milf.recipes.crafting_platform.CraftingPlatformRecipe;
 import dev.saeta.milf.recipes.crafting_platform.CraftingPlatformRecipeInput;
 import dev.saeta.milf.registries.MILFBlockEntities;
 import dev.saeta.milf.registries.MILFRecipeTypes;
-import dev.saeta.milf.util.RecipeUtil;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -16,7 +16,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -75,21 +74,21 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
     }
 
     public float getInterpolatedClientSpinDegrees(float partialTicks) {
-        return Mth.lerp(partialTicks,  prevClientSpinDegrees, clientSpinDegrees);
+        return Mth.lerp(partialTicks, prevClientSpinDegrees, clientSpinDegrees);
     }
 
     public float getInterpolatedSelectProgress(float partialTicks) {
-        return Mth.lerp(partialTicks,  (float) prevClientSelectTicks / MAX_SELECT_TICKS, (float) clientSelectTicks / MAX_SELECT_TICKS);
+        return Mth.lerp(partialTicks, (float) prevClientSelectTicks / MAX_SELECT_TICKS, (float) clientSelectTicks / MAX_SELECT_TICKS);
     }
 
     public int getSlotsMask() {
-        if(!currentOutput.isEmpty()) {
+        if (!currentOutput.isEmpty()) {
             return (1 << getContainerSize()) - 1;
         }
         return slotsMask;
     }
 
-    private void computeSlotsMask(){
+    private void computeSlotsMask() {
         int mask = 0;
         for (int i = 0; i < getContainerSize(); i++) {
             if (!getItem(i).isEmpty()) {
@@ -111,13 +110,13 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         return clientSelectedGridPos;
     }
 
-    public boolean checkGridPos(Vec3i gridPos){
+    public boolean checkGridPos(Vec3i gridPos) {
         int index = gridPos.getX() + gridPos.getZ() * 3 + gridPos.getY() * 9;
         return (slotsMask & (1 << index)) != 0;
     }
 
-    public void setClientSelectedGridPos(Vec3i gridPos){
-        if(gridPos == null || !gridPos.equals(clientSelectedGridPos)){
+    public void setClientSelectedGridPos(Vec3i gridPos) {
+        if (gridPos == null || !gridPos.equals(clientSelectedGridPos)) {
             clientSelectTicks = 0;
             prevClientSelectTicks = 0;
         }
@@ -125,29 +124,29 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
 
     }
 
-    public int gentIndexFromGridPos(Vec3i gridPos){
+    public int gentIndexFromGridPos(Vec3i gridPos) {
         return gridPos.getX() + gridPos.getZ() * 3 + gridPos.getY() * 9;
     }
 
-    public static void clientTick(Level level, BlockPos pos, BlockState state, CraftingPlatformBlockEntity craftingPlatformBlockEntity){
+    public static void clientTick(Level level, BlockPos pos, BlockState state, CraftingPlatformBlockEntity craftingPlatformBlockEntity) {
         craftingPlatformBlockEntity.tick();
     }
 
-    private void tick(){
-        if(level == null) return;
+    private void tick() {
+        if (level == null) return;
         prevClientSpinDegrees = clientSpinDegrees;
 
-        if(clientSpinDegrees > 0){
+        if (clientSpinDegrees > 0) {
             clientSpinDegrees -= 15;
-            if(clientSpinDegrees < 0){
+            if (clientSpinDegrees < 0) {
                 clientSpinDegrees = 0;
             }
         }
 
-        if(clientSelectedGridPos != null){
+        if (clientSelectedGridPos != null) {
             prevClientSelectTicks = clientSelectTicks;
-            clientSelectTicks ++;
-            if(clientSelectTicks % 100 == 0){
+            clientSelectTicks++;
+            if (clientSelectTicks % 100 == 0) {
                 prevClientSelectTicks = 0;
                 clientSelectTicks = 0;
             }
@@ -157,7 +156,7 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
 
     }
 
-    public static int rotateSlotIndex(int index, Direction direction){
+    public static int rotateSlotIndex(int index, Direction direction) {
 
         int x = index % 3;
         int z = (index / 3) % 3;
@@ -190,20 +189,20 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         return rotX + rotZ * 3 + y * 9;
     }
 
-    public Optional<RecipeHolder<CraftingPlatformRecipe>> getCurrentRecipe(){
+    public Optional<RecipeHolder<CraftingPlatformRecipe>> getCurrentRecipe() {
 
         for (Direction direction : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
 
-            List<ItemStack> possibleInput = NonNullList.withSize(craftingGrid.size(),  ItemStack.EMPTY);
+            List<ItemStack> possibleInput = NonNullList.withSize(craftingGrid.size(), ItemStack.EMPTY);
 
             for (int i = 0; i < craftingGrid.size(); i++) {
                 ItemStack stack = craftingGrid.get(i);
-                possibleInput.set(rotateSlotIndex(i, direction),stack);
+                possibleInput.set(rotateSlotIndex(i, direction), stack);
             }
 
             var possibleRecipe = RecipeUtil.getValidRecipe(level, MILFRecipeTypes.CRAFTING_PLATFORM, new CraftingPlatformRecipeInput(possibleInput));
 
-            if(possibleRecipe.isPresent()){
+            if (possibleRecipe.isPresent()) {
                 lastDirection = direction;
                 setChanged();
                 return possibleRecipe;
@@ -215,7 +214,7 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
 
     }
 
-    public void extractOutput(){
+    public void extractOutput() {
         level.playSound(
                 null,
                 worldPosition,
@@ -231,12 +230,12 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         setChanged();
     }
 
-    public void onToolHit(){
+    public void onToolHit() {
         toolHits++;
 
-        if(level.isClientSide){
-            clientSpinDegrees = 45*(toolHits+1);
-            if(clientSpinDegrees > 360){
+        if (level.isClientSide) {
+            clientSpinDegrees = 45 * (toolHits + 1);
+            if (clientSpinDegrees > 360) {
                 clientSpinDegrees = 360;
             }
         } else {
@@ -245,19 +244,21 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
                     worldPosition,
                     SoundEvents.CHISELED_BOOKSHELF_INSERT,
                     SoundSource.BLOCKS,
-                    0.6f + 0.1f* toolHits,
-                    0.4f+0.3f* toolHits
+                    0.6f + 0.1f * toolHits,
+                    0.4f + 0.3f * toolHits
             );
         }
 
-        if(toolHits % 3 == 0){
+        if (toolHits % 3 == 0) {
             toolHits = 0;
 
-            if(level.isClientSide){return;}
+            if (level.isClientSide) {
+                return;
+            }
 
             var holder = getCurrentRecipe();
 
-            if(holder.isPresent()){
+            if (holder.isPresent()) {
                 var recipe = holder.get().value();
 
                 currentOutput = recipe.result().copy();
@@ -273,7 +274,7 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         return currentOutput;
     }
 
-    public void setItemRotation(int index, float rotation){
+    public void setItemRotation(int index, float rotation) {
         indexToItemRotationMap.put(index, rotation);
         setChanged();
     }
@@ -282,7 +283,7 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         return indexToItemRotationMap.get(index);
     }
 
-    public void setItemRotationsFromDirection(Direction direction){
+    public void setItemRotationsFromDirection(Direction direction) {
         for (int i = 0; i < 27; i++) {
             indexToItemRotationMap.put(i, direction.toYRot() * Mth.DEG_TO_RAD);
         }
@@ -298,7 +299,6 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
     public boolean canTakeItem(Container target, int slot, ItemStack stack) {
         return false;
     }
-
 
 
     @Override
@@ -337,8 +337,8 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         super.saveAdditional(tag, registries);
         saveAllItems(tag, craftingGrid, true, registries);
 
-        if(!currentOutput.isEmpty()){
-            tag.put("currentOutputItem",currentOutput.save(registries));
+        if (!currentOutput.isEmpty()) {
+            tag.put("currentOutputItem", currentOutput.save(registries));
         }
 
     }
@@ -351,8 +351,8 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
             ItemStack itemstack = items.get(i);
             if (!itemstack.isEmpty()) {
                 CompoundTag compoundtag = new CompoundTag();
-                compoundtag.putByte("Slot", (byte)i);
-                if(indexToItemRotationMap.containsKey(i)){
+                compoundtag.putByte("Slot", (byte) i);
+                if (indexToItemRotationMap.containsKey(i)) {
                     compoundtag.putFloat("Rotation", indexToItemRotationMap.get(i));
                 }
                 listtag.add(itemstack.save(levelRegistry, compoundtag));
@@ -373,7 +373,7 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
         loadAllItems(tag, craftingGrid, registries);
         computeSlotsMask();
 
-        if(tag.contains("currentOutputItem")){
+        if (tag.contains("currentOutputItem")) {
             currentOutput = ItemStack.parseOptional(registries, tag.getCompound("currentOutputItem"));
         } else {
             currentOutput = ItemStack.EMPTY;
@@ -389,8 +389,8 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
             int j = compoundtag.getByte("Slot") & 255;
             if (j >= 0 && j < items.size()) {
                 items.set(j, ItemStack.parse(levelRegistry, compoundtag).orElse(ItemStack.EMPTY));
-                if(compoundtag.contains("Rotation")){
-                    indexToItemRotationMap.put(j,  compoundtag.getFloat("Rotation"));
+                if (compoundtag.contains("Rotation")) {
+                    indexToItemRotationMap.put(j, compoundtag.getFloat("Rotation"));
                 }
             }
 
@@ -401,7 +401,7 @@ public class CraftingPlatformBlockEntity extends BaseContainerBlockEntity {
     public void setChanged() {
         super.setChanged();
         computeSlotsMask();
-        if(level != null && !level.isClientSide() && level.isLoaded(worldPosition)){
+        if (level != null && !level.isClientSide() && level.isLoaded(worldPosition)) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }
 

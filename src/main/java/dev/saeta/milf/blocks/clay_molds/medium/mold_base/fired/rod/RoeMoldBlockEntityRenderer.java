@@ -77,12 +77,12 @@ public class RoeMoldBlockEntityRenderer extends AbstractMultislotMoldBaseBlockEn
 
     @Override
     protected float getFluidMinOffset() {
-        return 4f/16;
+        return 4f / 16;
     }
 
     @Override
     protected float getFluidMaxOffset() {
-        return 12f/16;
+        return 12f / 16;
     }
 
 }

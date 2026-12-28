@@ -30,7 +30,7 @@ public class PotteryEmiRecipe implements EmiRecipe {
     public final int topHits;
     public final int sideHits;
 
-    public PotteryEmiRecipe(RecipeHolder<PotteryRecipe> holder){
+    public PotteryEmiRecipe(RecipeHolder<PotteryRecipe> holder) {
         PotteryRecipe potteryRecipe = holder.value();
 
         this.input = potteryRecipe.input();
@@ -54,24 +54,24 @@ public class PotteryEmiRecipe implements EmiRecipe {
     @Override
     public List<EmiIngredient> getInputs() {
         List<EmiIngredient> inputs = new ArrayList<>();
-        if(input.test(MILFBlocks.POTTERY_CLAY.toStack())){
-            if(topHits < 4){
+        if (input.test(MILFBlocks.POTTERY_CLAY.toStack())) {
+            if (topHits < 4) {
                 inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 4));
-            } else if(topHits < 8){
+            } else if (topHits < 8) {
                 inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 3));
-            }else if(topHits < 12){
+            } else if (topHits < 12) {
                 inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 2));
-            }else if(topHits < 16){
+            } else if (topHits < 16) {
                 inputs.add(EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 1));
             }
-        } else if(input.test(MILFBlocks.FIRE_CLAY.toStack())){
-            if(topHits < 4){
+        } else if (input.test(MILFBlocks.FIRE_CLAY.toStack())) {
+            if (topHits < 4) {
                 inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 4));
-            } else if(topHits < 8){
+            } else if (topHits < 8) {
                 inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 3));
-            }else if(topHits < 12){
+            } else if (topHits < 12) {
                 inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 2));
-            }else if(topHits < 16){
+            } else if (topHits < 16) {
                 inputs.add(EmiStack.of(MILFItems.FIRE_CLAY_BALL, 1));
             }
         } else {
@@ -112,48 +112,48 @@ public class PotteryEmiRecipe implements EmiRecipe {
 
         var inputIngredient = getCatalysts().get(0);
 
-        if(inputIngredient.getEmiStacks().getFirst().isEqual(EmiStack.of(MILFBlocks.POTTERY_CLAY))){
+        if (inputIngredient.getEmiStacks().getFirst().isEqual(EmiStack.of(MILFBlocks.POTTERY_CLAY))) {
             EmiIngredient clayIngredient;
-            if(topHits < 4){
+            if (topHits < 4) {
                 clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 4);
-            } else if(topHits < 8){
+            } else if (topHits < 8) {
                 clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 3);
-            }else if(topHits < 12){
+            } else if (topHits < 12) {
                 clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 2);
-            }else{
+            } else {
                 clayIngredient = EmiStack.of(MILFItems.POTTERY_CLAY_BALL, 1);
             }
 
-            widgets.add(new MILFEmiSlotWidget(clayIngredient, 67,45, EmiSlot.CLAY).withPointer(new EmiSlotPointer(EmiSlotPointer.Type.CLAY, EmiSlotPointer.Corner.TOP_LEFT)));
+            widgets.add(new MILFEmiSlotWidget(clayIngredient, 67, 45, EmiSlot.CLAY).withPointer(new EmiSlotPointer(EmiSlotPointer.Type.CLAY, EmiSlotPointer.Corner.TOP_LEFT)));
 
         }
 
-        if(inputIngredient.getEmiStacks().getFirst().isEqual(EmiStack.of(MILFBlocks.FIRE_CLAY))){
+        if (inputIngredient.getEmiStacks().getFirst().isEqual(EmiStack.of(MILFBlocks.FIRE_CLAY))) {
             EmiIngredient clayIngredient;
-            if(topHits < 4){
+            if (topHits < 4) {
                 clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 4);
-            } else if(topHits < 8){
+            } else if (topHits < 8) {
                 clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 3);
-            }else if(topHits < 12){
+            } else if (topHits < 12) {
                 clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 2);
-            }else{
+            } else {
                 clayIngredient = EmiStack.of(MILFItems.FIRE_CLAY_BALL, 1);
             }
-            widgets.add(new MILFEmiSlotWidget(clayIngredient, 67,45, EmiSlot.CLAY).withPointer(new EmiSlotPointer(EmiSlotPointer.Type.CLAY, EmiSlotPointer.Corner.TOP_LEFT)));
+            widgets.add(new MILFEmiSlotWidget(clayIngredient, 67, 45, EmiSlot.CLAY).withPointer(new EmiSlotPointer(EmiSlotPointer.Type.CLAY, EmiSlotPointer.Corner.TOP_LEFT)));
 
         }
 
-        widgets.add(new MILFEmiSlotWidget(inputIngredient, 27,27, EmiSlot.CLAY).customSize(36,36).drawBack(false));
+        widgets.add(new MILFEmiSlotWidget(inputIngredient, 27, 27, EmiSlot.CLAY).customSize(36, 36).drawBack(false));
 
-        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 67,5, EmiSlot.CLAY).drawBack(false).recipeContext(this));
+        widgets.add(new MILFEmiSlotWidget(getOutputs().get(0), 67, 5, EmiSlot.CLAY).drawBack(false).recipeContext(this));
 
-        widgets.add(new NumberTextWidget(45.5f,19.5f, 0xFFa0a7b8, () -> topHits).centered()).tooltip(((something, noIdea) -> Collections.singletonList(
+        widgets.add(new NumberTextWidget(45.5f, 19.5f, 0xFFa0a7b8, () -> topHits).centered()).tooltip(((something, noIdea) -> Collections.singletonList(
                 ClientTooltipComponent.create(
                         Component.translatable("emi.category.milf.chisel.top_hits", String.valueOf(topHits)).getVisualOrderText()
                 )
         )));
 
-        widgets.add(new NumberTextWidget(22.5f,42.5f, 0xFFa0a7b8, () -> sideHits).centered()).tooltip(((something, noIdea) -> Collections.singletonList(
+        widgets.add(new NumberTextWidget(22.5f, 42.5f, 0xFFa0a7b8, () -> sideHits).centered()).tooltip(((something, noIdea) -> Collections.singletonList(
                 ClientTooltipComponent.create(
                         Component.translatable("emi.category.milf.chisel.side_hits", String.valueOf(sideHits)).getVisualOrderText()
                 )

@@ -1,5 +1,6 @@
 package dev.saeta.milf.util;
 
+import dev.saeta.handbaglib.util.ServerScheduler;
 import dev.saeta.milf.networking.payloads.NotificationPayload;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,15 +11,15 @@ import java.util.List;
 
 public class NotificationUtil {
 
-    public static void sendNotification(ServerPlayer serverPlayer, Component text, int lifespan){
+    public static void sendNotification(ServerPlayer serverPlayer, Component text, int lifespan) {
         PacketDistributor.sendToPlayer(serverPlayer, new NotificationPayload(text, lifespan));
 
     }
 
-    public static void sendMissingItems(ServerPlayer serverPlayer, List<ItemStack> missingItems, String translationKey){
+    public static void sendMissingItems(ServerPlayer serverPlayer, List<ItemStack> missingItems, String translationKey) {
         int delay = 0;
 
-        for(ItemStack missingItem : missingItems){
+        for (ItemStack missingItem : missingItems) {
             ServerScheduler.scheduleTask(delay, () -> sendNotification(
                     serverPlayer,
                     Component.translatable(translationKey, missingItem.getItem().getDescription(), missingItem.getCount()),

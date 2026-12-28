@@ -1,12 +1,12 @@
 package dev.saeta.milf.blocks.chopping_block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.blocks.AbstractWorldInteractionScreen;
 import dev.saeta.milf.client.blocks.world_interaction.AbstractWorldInteractionScreenController;
-import dev.saeta.milf.client.render_stuff.AlphaMultiBufferSource;
+import dev.saeta.milf.client.rendering.AlphaMultiBufferSource;
 import dev.saeta.milf.networking.payloads.ChoppingBlockHitPayload;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.core.BlockPos;
@@ -52,7 +52,7 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
     @Override
     public Vec3 getCameraTargetPos() {
         BlockPos blockPos = getMenu().getBlockEntity().getBlockPos();
-        return blockPos.getCenter().add(0,0.5,0);
+        return blockPos.getCenter().add(0, 0.5, 0);
     }
 
     @Override
@@ -72,34 +72,33 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
         prevBarProgress = barProgress;
         prevCurrentRecipeProgress = currentRecipeProgress;
         prevRefillStackTicks = refillStackTicks;
-        if(barFreezeTicks > 0){
+        if (barFreezeTicks > 0) {
             barFreezeTicks--;
 
-            float recipeProgressIncreaseProgress = (float) barFreezeTicks /MAX_BAR_FREEZE_TICKS;
+            float recipeProgressIncreaseProgress = (float) barFreezeTicks / MAX_BAR_FREEZE_TICKS;
             recipeProgressIncreaseProgress = RenderUtil.EasingFunctions.easeInExpo(recipeProgressIncreaseProgress);
 
             currentRecipeProgress = Mth.lerp(1 - recipeProgressIncreaseProgress, hitRecipeProgress, targerRecipeProgress);
 
         } else {
             barProgress = Mth.approach(barProgress, 1, 0.012f * menu.getBlockEntity().getSpeedMultiplier());
-            if(barProgress == 1){
+            if (barProgress == 1) {
                 barProgress = 0;
                 prevBarProgress = 0;
             }
         }
 
-        if(refillStackTicks > 0){
+        if (refillStackTicks > 0) {
             refillStackTicks--;
         }
 
 
-
-        if(shouldResetProgress && barFreezeTicks ==0){
-            targerRecipeProgress = Mth.approach(targerRecipeProgress, 0,  -0.05f- (targerRecipeProgress/2.5f) * targerRecipeProgress/2.5f);
+        if (shouldResetProgress && barFreezeTicks == 0) {
+            targerRecipeProgress = Mth.approach(targerRecipeProgress, 0, -0.05f - (targerRecipeProgress / 2.5f) * targerRecipeProgress / 2.5f);
 
             currentRecipeProgress = targerRecipeProgress;
             hitRecipeProgress = targerRecipeProgress;
-            if(currentRecipeProgress== 0)shouldResetProgress = false;
+            if (currentRecipeProgress == 0) shouldResetProgress = false;
 
         }
     }
@@ -113,7 +112,7 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
     private void renderLogSlot(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         Vec3 screenPos = RenderUtil.projectPosToScreen(menu.getBlockEntity().getBlockPos().getCenter());
 
-        if(screenPos == null) return;
+        if (screenPos == null) return;
 
         PoseStack poseStack = guiGraphics.pose();
 
@@ -121,13 +120,12 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
 
         poseStack.translate(screenPos.x, screenPos.y, screenPos.z);
 
-        guiGraphics.blit(GUI_TEXTURE, -84,20,168,22,0,0, 168, 22, 192, 32);
+        guiGraphics.blit(GUI_TEXTURE, -84, 20, 168, 22, 0, 0, 168, 22, 192, 32);
 
         ItemStack toChopStack = menu.getBlockEntity().getItem(0);
 
 
-
-        if(refillStackTicks > 0){
+        if (refillStackTicks > 0) {
 
             poseStack.pushPose();
 
@@ -141,14 +139,14 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
 
             poseStack.translate(0, easedRefillProgress * 25, 0);
 
-            guiGraphics.setColor(1f,1f,1f, easedRefillProgress);
+            guiGraphics.setColor(1f, 1f, 1f, easedRefillProgress);
 
             guiGraphics.renderItemDecorations(Minecraft.getInstance().font, offhandItem, -8, 23);
 
-            guiGraphics.setColor(1f,1f,1f, 1f);
+            guiGraphics.setColor(1f, 1f, 1f, 1f);
 
 
-            float finalRefillProgress = Mth.clamp(1-refillProgress, 0.35f, 1) ;
+            float finalRefillProgress = Mth.clamp(1 - refillProgress, 0.35f, 1);
 
             ItemStack stackToRender = offhandItem.isEmpty() ? toChopStack : offhandItem;
 
@@ -162,7 +160,7 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
             poseStack.popPose();
 
         } else {
-            if(!toChopStack.isEmpty()){
+            if (!toChopStack.isEmpty()) {
 
                 RenderUtil.renderGuiStack(
                         guiGraphics,
@@ -176,34 +174,34 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
         float recipeProgress = Mth.lerp(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false), prevCurrentRecipeProgress, currentRecipeProgress);
         int filledWidth = (int) (168 / 2 * recipeProgress);
 
-        guiGraphics.blit(GUI_TEXTURE, -84,26,filledWidth,10,0,22, filledWidth, 10, 192, 32);
-        guiGraphics.blit(GUI_TEXTURE, 168 / 2-filledWidth,26,filledWidth,10,168 - filledWidth,22, filledWidth, 10, 192, 32);
+        guiGraphics.blit(GUI_TEXTURE, -84, 26, filledWidth, 10, 0, 22, filledWidth, 10, 192, 32);
+        guiGraphics.blit(GUI_TEXTURE, 168 / 2 - filledWidth, 26, filledWidth, 10, 168 - filledWidth, 22, filledWidth, 10, 192, 32);
 
 
         float progress = (barFreezeTicks > 0) ? frozenBarProgress : getBarProgress();
 
 
-        if(barFreezeTicks == 0){
+        if (barFreezeTicks == 0) {
             poseStack.translate(-2.5 + 80 * progress, 0, 160);
 
-            guiGraphics.blit(GUI_TEXTURE, 0,15,5,32,180,0, 5, 32, 192, 32);
+            guiGraphics.blit(GUI_TEXTURE, 0, 15, 5, 32, 180, 0, 5, 32, 192, 32);
         } else {
             poseStack.translate(-3 + 80 * progress, 0, 160);
 
-            guiGraphics.blit(GUI_TEXTURE, 0,15,7,32,170,0, 7, 32, 192, 32);
+            guiGraphics.blit(GUI_TEXTURE, 0, 15, 7, 32, 170, 0, 7, 32, 192, 32);
         }
 
         poseStack.popPose();
     }
 
-    public float getHitAccuracy(){
+    public float getHitAccuracy() {
 
         float progress = Math.abs(getBarProgress());
 
         return (float) Mth.clamp(1.45f - (progress * 4) / (progress + 1.2), 0.07f, 1f);
     }
 
-    private float getBarProgress(){
+    private float getBarProgress() {
         float progress = Mth.lerp(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false), prevBarProgress, barProgress);
         progress = RenderUtil.mapProgressTo010(progress);
         progress = RenderUtil.EasingFunctions.easeInOutSine(progress);
@@ -211,7 +209,7 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
         return progress;
     }
 
-    public void onToolHit(){
+    public void onToolHit() {
         frozenBarProgress = getBarProgress();
 
         if (shouldResetProgress) {
@@ -222,8 +220,8 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
 
         hitRecipeProgress = currentRecipeProgress;
 
-        float target= currentRecipeProgress + getHitAccuracy();
-        if(target >= 1){
+        float target = currentRecipeProgress + getHitAccuracy();
+        if (target >= 1) {
             targerRecipeProgress = 1;
             shouldResetProgress = true;
         } else {
@@ -233,9 +231,9 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
 
     }
 
-    public void renderRefillStack(){
+    public void renderRefillStack() {
         ItemStack itemStack = menu.getBlockEntity().getItem(0);
-        if(itemStack.isEmpty() || (itemStack.is(Minecraft.getInstance().player.getOffhandItem().getItem()) && menu.getBlockEntity().canNextHitCraft(getHitAccuracy()))){
+        if (itemStack.isEmpty() || (itemStack.is(Minecraft.getInstance().player.getOffhandItem().getItem()) && menu.getBlockEntity().canNextHitCraft(getHitAccuracy()))) {
             refillStackTicks = MAX_REFILL_STACK_TICKS;
         }
     }
@@ -252,7 +250,7 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
         protected void onUse() {
             useTicks = maxUseTicks;
 
-            if(getMenu().getBlockEntity().getCurrentRecipeId().isEmpty()) {
+            if (getMenu().getBlockEntity().getCurrentRecipeId().isEmpty()) {
                 return;
             }
             onToolHit();
@@ -260,16 +258,15 @@ public class ChoppingBlockScreen extends AbstractWorldInteractionScreen<Chopping
             float hitAccuracy = getHitAccuracy();
 
 
-
             PacketDistributor.sendToServer(new ChoppingBlockHitPayload(getMenu().getBlockEntity().getBlockPos(), hitAccuracy));
 
-            if(minecraft.player != null && !minecraft.player.getOffhandItem().isEmpty()) {
+            if (minecraft.player != null && !minecraft.player.getOffhandItem().isEmpty()) {
                 renderRefillStack();
                 shouldTryRefill = true;
                 shouldRenderOffhandItem = true;
             }
 
-            if(getMenu().getBlockEntity().canNextHitCraft(hitAccuracy)){
+            if (getMenu().getBlockEntity().canNextHitCraft(hitAccuracy)) {
                 shouldRenderLeftHand = true;
             } else {
                 shouldRenderLeftHand = false;

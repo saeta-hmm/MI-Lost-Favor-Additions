@@ -40,7 +40,7 @@ public class ClayMoldBlock extends AbstractClayPlateBlock implements CastableMol
     public static final MapCodec<ClayPlateBlock> CODEC = simpleCodec(ClayPlateBlock::new);
 
     public ClayMoldBlock(BlockBehaviour.Properties properties) {
-        super(properties.strength(0.6f,2).sound(SoundType.DECORATED_POT));
+        super(properties.strength(0.6f, 2).sound(SoundType.DECORATED_POT));
     }
 
 
@@ -50,7 +50,7 @@ public class ClayMoldBlock extends AbstractClayPlateBlock implements CastableMol
         event.registerBlockEntity(
                 Capabilities.FluidHandler.BLOCK,
                 MILFBlockEntities.CLAY_MOLD.get(),
-                ( blockEntity,  direction) -> blockEntity.getFluidTank()
+                (blockEntity, direction) -> blockEntity.getFluidTank()
         );
     }
 
@@ -66,14 +66,16 @@ public class ClayMoldBlock extends AbstractClayPlateBlock implements CastableMol
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (level.isClientSide()) return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD.get(), ClayMoldBlockEntity::clientTick);
+        if (level.isClientSide())
+            return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD.get(), ClayMoldBlockEntity::clientTick);
         return createTickerHelper(blockEntityType, MILFBlockEntities.CLAY_MOLD.get(), ClayMoldBlockEntity::serverTick);
     }
 
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if(interactWithFluidHandler(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
-        if(tryExtract(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
+        if (interactWithFluidHandler(stack, state, level, pos, player, hand, hitResult))
+            return ItemInteractionResult.SUCCESS;
+        if (tryExtract(stack, state, level, pos, player, hand, hitResult)) return ItemInteractionResult.SUCCESS;
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
@@ -82,11 +84,11 @@ public class ClayMoldBlock extends AbstractClayPlateBlock implements CastableMol
         ItemStack mold = new ItemStack(asBlock());
 
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if(blockEntity instanceof ClayMoldBlockEntity clayMoldBlockEntity){
+        if (blockEntity instanceof ClayMoldBlockEntity clayMoldBlockEntity) {
             FluidTank fluidTank = clayMoldBlockEntity.getFluidTank();
             FluidStack fluidStack = fluidTank.getFluid();
 
-            if(!fluidStack.isEmpty()){
+            if (!fluidStack.isEmpty()) {
                 FluidHandlerItemStack handler = (FluidHandlerItemStack) FluidUtil.getFluidHandler(mold).orElseThrow();
 
                 handler.fill(fluidStack, IFluidHandler.FluidAction.EXECUTE);
@@ -95,8 +97,7 @@ public class ClayMoldBlock extends AbstractClayPlateBlock implements CastableMol
             ItemStack castResultItem = clayMoldBlockEntity.getItemHandler().getStackInSlot(0);
 
 
-
-            if(!castResultItem.isEmpty()){
+            if (!castResultItem.isEmpty()) {
                 mold.set(MILFDataComponents.CAST_RESULT, new StoredItem(castResultItem.copy()));
             }
 
@@ -108,14 +109,13 @@ public class ClayMoldBlock extends AbstractClayPlateBlock implements CastableMol
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
-        if(!level.isClientSide && stack.getItem() instanceof ClayMoldItem clayMoldItem){
+        if (!level.isClientSide && stack.getItem() instanceof ClayMoldItem clayMoldItem) {
             int capacity = clayMoldItem.getCapacity();
-            if(level.getBlockEntity(pos) instanceof ClayMoldBlockEntity clayMoldBlockEntity){
+            if (level.getBlockEntity(pos) instanceof ClayMoldBlockEntity clayMoldBlockEntity) {
                 clayMoldBlockEntity.setCapacity(capacity);
                 clayMoldBlockEntity.tryStartSolidifying(level);
             }
         }
-
 
 
     }

@@ -1,10 +1,10 @@
 package dev.saeta.milf.client.items.bound_spirit;
 
+import dev.saeta.handbaglib.util.RenderUtil;
 import dev.saeta.milf.MILostFavor;
-import dev.saeta.milf.client.render_stuff.GenericNumberTextWidget;
+import dev.saeta.handbaglib.client.rendering.GenericNumberTextWidget;
 import dev.saeta.milf.registries.MILFDataComponents;
 import dev.saeta.milf.registries.MILFItems;
-import dev.saeta.milf.util.RenderUtil;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,17 +20,17 @@ public class BoundSpirit {
     private final static ResourceLocation GUI_TEXTURE = MILostFavor.locate("textures/gui/bound_spirit_gui.png");
     private final static GenericNumberTextWidget distanceWidget = new GenericNumberTextWidget(0xFF66c7ff).centered().stripDecimalPart();
 
-    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker){
+    public static void render(GuiGraphics guiGraphics, DeltaTracker deltaTracker) {
         Player player = Minecraft.getInstance().player;
-        if(player == null || !player.getMainHandItem().is(MILFItems.BOUND_SPIRIT)) return;
+        if (player == null || !player.getMainHandItem().is(MILFItems.BOUND_SPIRIT)) return;
         ItemStack boundSpirit = player.getMainHandItem();
         BlockPos pos = boundSpirit.get(MILFDataComponents.BLOCK_POS);
-        if(pos != null && Minecraft.getInstance().level != null && boundSpirit.get(MILFDataComponents.DIMENSION) == Minecraft.getInstance().level.dimension()) {
+        if (pos != null && Minecraft.getInstance().level != null && boundSpirit.get(MILFDataComponents.DIMENSION) == Minecraft.getInstance().level.dimension()) {
 
             Vec3 screenPos = RenderUtil.projectPosToScreen(Vec3.atCenterOf(pos));
             var pose = guiGraphics.pose();
 
-            if (screenPos != null){
+            if (screenPos != null) {
                 pose.pushPose();
 
                 pose.translate(screenPos.x(), screenPos.y(), 0);
@@ -41,19 +41,17 @@ public class BoundSpirit {
             }
 
 
-
-
             int selectedSlot = player.getInventory().selected;
 
             pose.pushPose();
 
             pose.translate(
-                    (float) guiGraphics.guiWidth() / 2 - 90 + selectedSlot* 20 + 2 - 24,
+                    (float) guiGraphics.guiWidth() / 2 - 90 + selectedSlot * 20 + 2 - 24,
                     guiGraphics.guiHeight() - 16 - 3 - 14,
                     0
             );
 
-            guiGraphics.blit(GUI_TEXTURE, 0,0,64,32,0,0, 64, 32, 64, 32);
+            guiGraphics.blit(GUI_TEXTURE, 0, 0, 64, 32, 0, 0, 64, 32, 64, 32);
 
             pose.translate(32.5, 5, 0);
 

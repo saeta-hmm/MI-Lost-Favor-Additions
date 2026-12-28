@@ -8,7 +8,7 @@ import java.util.List;
 
 public record CraftingPlatformRecipeInput(
         List<ItemStack> inputs
-)implements RecipeInput {
+) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return inputs.get(index);
