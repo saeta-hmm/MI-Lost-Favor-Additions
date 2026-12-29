@@ -96,20 +96,58 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.LEAD_SWORD_BLADE);
                         output.accept(MILFItems.LEAD_SHOVEL_HEAD);
 
+                        output.accept(MILFItems.VENISON);
+                        output.accept(MILFItems.COOKED_VENISON);
+                        output.accept(MILFItems.ANTLER);
+
+
                         output.accept(MILFItems.POTSHERD);
                         output.accept(MILFItems.WATERSKIN);
                         output.accept(MILFItems.RAW_HIDE);
+                        output.accept(MILFItems.PEBBLE);
+                        output.accept(MILFItems.LEATHER_STRIP);
+                        output.accept(MILFItems.NATURAL_TWINE);
+                        output.accept(MILFItems.PLANT_FIBERS);
+                        output.accept(MILFItems.BEESWAX);
+                        output.accept(MILFItems.WOODEN_BOLT);
+                        output.accept(MILFItems.WOODEN_PLATE);
 
+                        output.accept(MILFItems.BASKET);
+
+
+                        output.accept(MILFItems.BONE_NEEDLE);
                         output.accept(MILFItems.FIRESTARTER);
                         output.accept(MILFItems.FIRE_STRIKER);
 
+                        output.accept(MILFItems.STONE_MORTAR_AND_PESTLE);
                         output.accept(MILFItems.STONE_HAMMER);
+
+                        output.accept(MILFItems.SHARP_FLINT);
                         output.accept(MILFItems.FLINT_CHISEL);
-
                         output.accept(MILFItems.FLINT_KNIFE);
-                        output.accept(MILFItems.LEAD_KNIFE);
-                        output.accept(MILFItems.BRONZE_KNIFE);
+                        output.accept(MILFItems.FLINT_AXE);
+                        output.accept(MILFItems.FLINT_PICKAXE);
+                        output.accept(MILFItems.FLINT_SPEAR);
 
+                        output.accept(MILFItems.LEAD_HAMMER);
+                        output.accept(MILFItems.LEAD_CHISEL);
+                        output.accept(MILFItems.LEAD_KNIFE);
+                        output.accept(MILFItems.LEAD_AXE);
+                        output.accept(MILFItems.LEAD_PICKAXE);
+                        output.accept(MILFItems.LEAD_SWORD);
+                        output.accept(MILFItems.LEAD_HOE);
+                        output.accept(MILFItems.LEAD_SHOVEL);
+                        output.accept(MILFItems.LEAD_SAW);
+
+                        output.accept(MILFItems.BRONZE_HAMMER);
+                        output.accept(MILFItems.BRONZE_CHISEL);
+                        output.accept(MILFItems.BRONZE_KNIFE);
+                        output.accept(MILFItems.BRONZE_AXE);
+                        output.accept(MILFItems.BRONZE_PICKAXE);
+                        output.accept(MILFItems.BRONZE_SWORD);
+                        output.accept(MILFItems.BRONZE_HOE);
+                        output.accept(MILFItems.BRONZE_SHOVEL);
+                        output.accept(MILFItems.BRONZE_SAW);
 
                         output.accept(MILFBlocks.UNFIRED_KILN);
 

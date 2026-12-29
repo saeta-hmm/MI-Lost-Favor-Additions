@@ -91,12 +91,55 @@
   "item.milf.fire_striker" : "Fire Striker",
 
   "item.milf.stone_hammer" : "Stone Hammer",
+  "item.milf.lead_hammer" : "Lead Hammer",
+  "item.milf.bronze_hammer" : "Bronze Hammer",
+
   "item.milf.flint_chisel" : "Flint Chisel",
+  "item.milf.lead_chisel" : "Lead Chisel",
+  "item.milf.bronze_chisel" : "Bronze Chisel",
 
   "item.milf.flint_knife" : "Flint Knife",
   "item.milf.lead_knife" : "Lead Knife",
   "item.milf.bronze_knife" : "Bronze Knife",
+
+  "item.milf.flint_spear" : "Flint Spear",
+
+  "item.milf.flint_axe" : "Flint Axe",
+  "item.milf.lead_axe" : "Lead Axe",
+  "item.milf.bronze_axe" : "Bronze Axe",
+
+  "item.milf.flint_pickaxe" : "Flint Pickaxe",
+  "item.milf.lead_pickaxe" : "Lead Pickaxe",
+  "item.milf.bronze_pickaxe" : "Bronze Pickaxe",
+
+  "item.milf.lead_sword" : "Lead Sword",
+  "item.milf.bronze_sword" : "Bronze Sword",
+
+  "item.milf.lead_hoe" : "Lead Hoe",
+  "item.milf.bronze_hoe" : "Bronze Hoe",
+
+  "item.milf.lead_shovel" : "Lead Shovel",
+  "item.milf.bronze_shovel" : "Bronze Shovel",
+
+  "item.milf.lead_saw" : "Lead Saw",
+  "item.milf.bronze_saw" : "Bronze Saw",
+
+  "item.milf.venison" : "Venison",
+  "item.milf.cooked_venison" : "Cooked Venison",
+
   "item.milf.raw_hide" : "Raw Hide",
+  "item.milf.pebble" : "Pebble",
+  "item.milf.leather_strip" : "Leather Strip",
+  "item.milf.natural_twine" : "Natural Twine",
+  "item.milf.plant_fibers" : "Plant Fibers",
+  "item.milf.stone_mortar_and_pestle" : "Stone Mortar And Pestle",
+  "item.milf.bone_needle" : "Bone Needle",
+  "item.milf.beeswax" : "Beeswax",
+  "item.milf.basket" : "Basket",
+  "item.milf.antler" : "Antler",
+  "item.milf.wooden_bolt" : "Wooden Bolt",
+  "item.milf.wooden_plate" : "Wooden Plate",
+  "item.milf.sharp_flint" : "Sharp Flint",
 
   "item.milf.clunky_drill" : "Clunky Drill",
   "item.milf.big_bulky_drill" : "Big Bulky Drill",

@@ -34,6 +34,16 @@ public class MILFBlockTagsProvider extends BlockTagsProvider {
 
         tag(MILFBlockTags.RECALL_CONCOCTION_BLOCKS).addTag(BlockTags.BEDS).addTag(BlockTags.CAMPFIRES);
 
+        tag(MILFBlockTags.MINEABLE_WITH_SAW)
+                .addTag(BlockTags.PLANKS)
+                .addTag(BlockTags.WOODEN_BUTTONS)
+                .addTag(BlockTags.WOODEN_FENCES)
+                .addTag(BlockTags.WOODEN_STAIRS)
+                .addTag(BlockTags.WOODEN_TRAPDOORS)
+                .addTag(BlockTags.WOODEN_SLABS)
+                .addTag(BlockTags.WOODEN_DOORS)
+                .addTag(BlockTags.WOODEN_PRESSURE_PLATES);
+
         tag(MILFBlockTags.ANVILS)
                 .add(
                         MILFBlocks.STONE_ANVIL.get(),

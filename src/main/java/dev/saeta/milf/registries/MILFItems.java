@@ -7,8 +7,9 @@ import dev.saeta.milf.items.grecall_concoction.GrecallConcoctionT2Item;
 import dev.saeta.milf.items.mi.BigBulkyDrillItem;
 import dev.saeta.milf.items.mi.ClunkyDrillItem;
 import dev.saeta.milf.items.recall_concoction.RecallConcoctionItem;
-import dev.saeta.milf.items.tools.MILFToolTiers;
-import dev.saeta.milf.items.tools.MilfKnifeItem;
+import dev.saeta.milf.items.tools.*;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -19,7 +20,33 @@ public class MILFItems {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MILostFavor.MOD_ID);
 
+    public static final DeferredItem<Item> WOODEN_BOLT = ITEMS.register("wooden_bolt", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> WOODEN_PLATE = ITEMS.register("wooden_plate", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> RAW_HIDE = ITEMS.register("raw_hide", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> PEBBLE = ITEMS.register("pebble", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> LEATHER_STRIP = ITEMS.register("leather_strip", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> NATURAL_TWINE = ITEMS.register("natural_twine", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> PLANT_FIBERS = ITEMS.register("plant_fibers", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> BEESWAX = ITEMS.register("beeswax", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> ANTLER = ITEMS.register("antler", () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> VENISON = ITEMS.register("venison", () -> new Item(
+            new Item.Properties().food(
+                    new FoodProperties.Builder().nutrition(2).saturationModifier(0.5f).effect(() -> new MobEffectInstance(MobEffects.HUNGER, 109*2, 0), 0.28f).build()
+            )
+    ));
+
+    public static final DeferredItem<Item> COOKED_VENISON = ITEMS.register("cooked_venison", () -> new Item(
+            new Item.Properties().food(
+                    new FoodProperties.Builder().nutrition(9).saturationModifier(0.7f).build()
+            )
+    ));
+
+    public static final DeferredItem<Item> BASKET = ITEMS.register("basket", () -> new Item(new Item.Properties().stacksTo(1)));
+
+
+    public static final DeferredItem<Item> BONE_NEEDLE = ITEMS.register("bone_needle", () -> new Item(new Item.Properties().stacksTo(1).durability(35)));
+    public static final DeferredItem<Item> STONE_MORTAR_AND_PESTLE = ITEMS.register("stone_mortar_and_pestle", () -> new Item(new Item.Properties().stacksTo(1).durability(109*2)));
 
 
     public static final DeferredItem<Item> FIRE_CLAY_BALL = ITEMS.register("fire_clay_ball", () -> new Item(new Item.Properties()));
@@ -35,7 +62,6 @@ public class MILFItems {
     public static final DeferredItem<Item> WOODEN_SWORD_BLADE = ITEMS.register("wooden_sword_blade", () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> STONE_ROD = ITEMS.register("stone_rod", () -> new Item(new Item.Properties()));
-
     public static final DeferredItem<Item> IRON_BLOOM = ITEMS.register("iron_bloom", () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> CRUSHED_COPPER = ITEMS.register("crushed_copper", () -> new Item(new Item.Properties()));
@@ -66,13 +92,40 @@ public class MILFItems {
     public static final DeferredItem<Item> FIRESTARTER = ITEMS.register("firestarter", () -> new FirestarterItem(new Item.Properties().stacksTo(1).durability(8)));
     public static final DeferredItem<Item> FIRE_STRIKER = ITEMS.register("fire_striker", () -> new FireStrikerItem(new Item.Properties().stacksTo(1).durability(32)));
 
-    public static final DeferredItem<Item> STONE_HAMMER = ITEMS.register("stone_hammer", () -> new Item(new Item.Properties().stacksTo(1).durability(109)));
-    public static final DeferredItem<Item> FLINT_CHISEL = ITEMS.register("flint_chisel", () -> new ChiselItem(new Item.Properties().stacksTo(1).durability(64)));
+    public static final DeferredItem<Item> FLINT_SPEAR = ITEMS.register("flint_spear", () -> new MILFSpearItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1), 0.5f));
 
+    public static final DeferredItem<Item> FLINT_CHISEL = ITEMS.register("flint_chisel", () -> new MILFChiselItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1), -2));
+    public static final DeferredItem<Item> LEAD_CHISEL = ITEMS.register("lead_chisel", () -> new MILFChiselItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), -1.5f));
+    public static final DeferredItem<Item> BRONZE_CHISEL = ITEMS.register("bronze_chisel", () -> new MILFChiselItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -1f));
+
+    public static final DeferredItem<Item> STONE_HAMMER = ITEMS.register("stone_hammer", () -> new MILFHammerItem(MILFToolTiers.STONE, new Item.Properties().stacksTo(1), 0));
+    public static final DeferredItem<Item> LEAD_HAMMER = ITEMS.register("lead_hammer", () -> new MILFHammerItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), 0.5f));
+    public static final DeferredItem<Item> BRONZE_HAMMER = ITEMS.register("bronze_hammer", () -> new MILFHammerItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), 1.5f));
+
+    public static final DeferredItem<Item> SHARP_FLINT = ITEMS.register("sharp_flint", () -> new MilfKnifeItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1).durability(68), -2));
     public static final DeferredItem<Item> FLINT_KNIFE = ITEMS.register("flint_knife", () -> new MilfKnifeItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1), -1));
     public static final DeferredItem<Item> LEAD_KNIFE = ITEMS.register("lead_knife", () -> new MilfKnifeItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), -0.5f));
     public static final DeferredItem<Item> BRONZE_KNIFE = ITEMS.register("bronze_knife", () -> new MilfKnifeItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -0.5f));
 
+    public static final DeferredItem<Item> FLINT_AXE = ITEMS.register("flint_axe", () -> new MILFAxeItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1), 1.5f));
+    public static final DeferredItem<Item> LEAD_AXE = ITEMS.register("lead_axe", () -> new MILFAxeItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), 2f));
+    public static final DeferredItem<Item> BRONZE_AXE = ITEMS.register("bronze_axe", () -> new MILFAxeItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), 2f));
+
+    public static final DeferredItem<Item> FLINT_PICKAXE = ITEMS.register("flint_pickaxe", () -> new MILFPickaxeItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1), -1));
+    public static final DeferredItem<Item> LEAD_PICKAXE = ITEMS.register("lead_pickaxe", () -> new MILFPickaxeItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), -0.5f));
+    public static final DeferredItem<Item> BRONZE_PICKAXE = ITEMS.register("bronze_pickaxe", () -> new MILFPickaxeItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -0.5f));
+
+    public static final DeferredItem<Item> LEAD_SWORD = ITEMS.register("lead_sword", () -> new MILFSwordItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), 1f));
+    public static final DeferredItem<Item> BRONZE_SWORD = ITEMS.register("bronze_sword", () -> new MILFSwordItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), 1.5f));
+
+    public static final DeferredItem<Item> LEAD_HOE = ITEMS.register("lead_hoe", () -> new MILFHoeItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), -0.5f));
+    public static final DeferredItem<Item> BRONZE_HOE = ITEMS.register("bronze_hoe", () -> new MILFHoeItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -0.5f));
+
+    public static final DeferredItem<Item> LEAD_SHOVEL = ITEMS.register("lead_shovel", () -> new MILFShovelItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), -0.5f));
+    public static final DeferredItem<Item> BRONZE_SHOVEL = ITEMS.register("bronze_shovel", () -> new MILFShovelItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -0.5f));
+
+    public static final DeferredItem<Item> LEAD_SAW = ITEMS.register("lead_saw", () -> new MILFSawItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), -0.5f));
+    public static final DeferredItem<Item> BRONZE_SAW = ITEMS.register("bronze_saw", () -> new MILFSawItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -0.5f));
 
     public static final DeferredItem<Item> STONE_NOSE = ITEMS.register("stone_nose", () -> new StoneNoseItem(new Item.Properties().stacksTo(7 + 1)));
     public static final DeferredItem<Item> NOSEAMINATION = ITEMS.register("noseamination", () -> new NoseaminationItem(new Item.Properties().stacksTo(7 + 1)));

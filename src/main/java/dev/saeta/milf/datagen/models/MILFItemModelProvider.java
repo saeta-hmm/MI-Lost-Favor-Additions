@@ -57,8 +57,22 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFItems.STONE_ROD.get());
         basicItem(MILFItems.MI_UPGRADER.get());
         basicItem(MILFItems.MI_REPLACER.get());
-        basicItem(MILFItems.RAW_HIDE.get());
 
+        basicItem(MILFItems.VENISON.get());
+        basicItem(MILFItems.COOKED_VENISON.get());
+
+        basicItem(MILFItems.RAW_HIDE.get());
+        basicItem(MILFItems.PEBBLE.get());
+        basicItem(MILFItems.LEATHER_STRIP.get());
+        basicItem(MILFItems.NATURAL_TWINE.get());
+        basicItem(MILFItems.PLANT_FIBERS.get());
+        basicItem(MILFItems.BEESWAX.get());
+        basicItem(MILFItems.ANTLER.get());
+        basicItem(MILFItems.WOODEN_BOLT.get());
+        basicItem(MILFItems.WOODEN_PLATE.get());
+
+        basicItem(MILFItems.STONE_MORTAR_AND_PESTLE.get());
+        basicItem(MILFItems.BONE_NEEDLE.get());
         basicItem(MILFItems.FIRE_STRIKER.get());
         basicItem(MILFItems.BOUND_SPIRIT.get());
         basicItem(MILFItems.RECALL_CONCOCTION.get());
@@ -98,13 +112,42 @@ public class MILFItemModelProvider extends ItemModelProvider {
         handheldItem(MILFItems.FIRESTARTER.get());
         handheldItem(MILFItems.GRAPPLING_GUN.get());
 
-        handheldItem(MILFItems.STONE_HAMMER.get());
-        handheldItem(MILFItems.FLINT_CHISEL.get());
         handheldItem(MILFItems.MS_S_SECOND_ORDER.get());
 
+        handheldItem(MILFItems.FLINT_SPEAR.get());
+
+        handheldItem(MILFItems.STONE_HAMMER.get());
+        handheldItem(MILFItems.LEAD_HAMMER.get());
+        handheldItem(MILFItems.BRONZE_HAMMER.get());
+
+        handheldItem(MILFItems.FLINT_CHISEL.get());
+        handheldItem(MILFItems.LEAD_CHISEL.get());
+        handheldItem(MILFItems.BRONZE_CHISEL.get());
+
+        handheldItem(MILFItems.SHARP_FLINT.get());
         handheldItem(MILFItems.FLINT_KNIFE.get());
         handheldItem(MILFItems.LEAD_KNIFE.get());
         handheldItem(MILFItems.BRONZE_KNIFE.get());
+
+        handheldItem(MILFItems.FLINT_AXE.get());
+        handheldItem(MILFItems.LEAD_AXE.get());
+        handheldItem(MILFItems.BRONZE_AXE.get());
+
+        handheldItem(MILFItems.FLINT_PICKAXE.get());
+        handheldItem(MILFItems.LEAD_PICKAXE.get());
+        handheldItem(MILFItems.BRONZE_PICKAXE.get());
+
+        handheldItem(MILFItems.LEAD_SWORD.get());
+        handheldItem(MILFItems.BRONZE_SWORD.get());
+
+        handheldItem(MILFItems.LEAD_HOE.get());
+        handheldItem(MILFItems.BRONZE_HOE.get());
+
+        handheldItem(MILFItems.LEAD_SHOVEL.get());
+        handheldItem(MILFItems.BRONZE_SHOVEL.get());
+
+        handheldItem(MILFItems.LEAD_SAW.get());
+        handheldItem(MILFItems.BRONZE_SAW.get());
 
         simpleBlockItemModel(MILFBlocks.UNFIRED_BIG_POT);
         simpleBlockItemModel(MILFBlocks.UNFIRED_CLAY_MOLD_ANVIL_HALF);
@@ -145,6 +188,18 @@ public class MILFItemModelProvider extends ItemModelProvider {
                 .override()
                 .predicate(MILostFavor.locate("fluid"), 1)
                 .model(waterskinFullModel)
+                .end();
+
+        var basketFilledModel = withExistingParent("item/basket_filled", "item/handheld").
+                texture("layer0", MILostFavor.locate("item/basket_filled"));
+
+        getBuilder(MILFItems.BASKET.getId().getPath())
+                .parent(getExistingFile(mcLoc("item/handheld")))
+                .texture("layer0", MILostFavor.locate("item/basket"))
+
+                .override()
+                .predicate(MILostFavor.locate("item"), 1)
+                .model(basketFilledModel)
                 .end();
 
 

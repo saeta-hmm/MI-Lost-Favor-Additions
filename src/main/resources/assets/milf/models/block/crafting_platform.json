@@ -66,11 +66,11 @@
 			"rotation": {"angle": 0, "axis": "y", "origin": [23, 3, 7]},
 			"faces": {
 				"north": {"uv": [4, 4, 0, 4.5], "texture": "#0"},
-				"east": {"uv": [0, 4, 4, 4.5], "texture": "#0"},
-				"south": {"uv": [4, 4, 0, 4.5], "texture": "#0"},
-				"west": {"uv": [0, 4, 4, 4.5], "texture": "#0"},
-				"up": {"uv": [0, 4, 4, 0], "texture": "#0"},
-				"down": {"uv": [-4, 0, 0, 4], "texture": "#0"}
+				"east": {"uv": [4, 4, 8, 4.5], "texture": "#0"},
+				"south": {"uv": [12, 4, 8, 4.5], "texture": "#0"},
+				"west": {"uv": [12, 4, 16, 4.5], "texture": "#0"},
+				"up": {"uv": [4, 4, 8, 0], "texture": "#0"},
+				"down": {"uv": [8, 0, 12, 4], "texture": "#0"}
 			}
 		}
 	],

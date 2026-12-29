@@ -2,6 +2,7 @@ package dev.saeta.milf.items.tools;
 
 import aztech.modern_industrialization.materials.MIMaterials;
 import aztech.modern_industrialization.materials.part.PartKey;
+import dev.saeta.milf.registries.MILFItems;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -16,6 +17,15 @@ public class MILFToolTiers {
             2,
             15,
             () -> Ingredient.of(Items.FLINT)
+    );
+
+    public static final SimpleTier STONE = new SimpleTier(
+            BlockTags.INCORRECT_FOR_STONE_TOOL,
+            109,
+            5f,
+            2,
+            15,
+            () -> Ingredient.of(MILFItems.PEBBLE)
     );
 
     public static final SimpleTier LEAD = new SimpleTier(

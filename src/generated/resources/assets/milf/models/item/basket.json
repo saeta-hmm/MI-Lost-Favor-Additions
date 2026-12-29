@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "overrides": [
+    {
+      "model": "milf:item/basket_filled",
+      "predicate": {
+        "milf:item": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "milf:item/basket"
+  }
+}

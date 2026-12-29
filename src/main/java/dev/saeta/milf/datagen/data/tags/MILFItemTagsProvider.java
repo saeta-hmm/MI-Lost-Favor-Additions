@@ -30,13 +30,46 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.PICKAXES)
                 .add(
                         MILFItems.BIG_BULKY_DRILL.get(),
-                        MILFItems.CLUNKY_DRILL.get()
+                        MILFItems.CLUNKY_DRILL.get(),
+
+                        MILFItems.FLINT_PICKAXE.get(),
+                        MILFItems.LEAD_PICKAXE.get(),
+                        MILFItems.BRONZE_PICKAXE.get()
+
+                );
+
+        tag(ItemTags.AXES)
+                .add(
+
+                        MILFItems.FLINT_AXE.get(),
+                        MILFItems.LEAD_AXE.get(),
+                        MILFItems.BRONZE_AXE.get()
+
+                );
+
+        tag(ItemTags.SWORDS)
+                .add(
+
+                        MILFItems.LEAD_SWORD.get(),
+                        MILFItems.BRONZE_SWORD.get()
+
+                );
+
+        tag(ItemTags.HOES)
+                .add(
+
+                        MILFItems.LEAD_HOE.get(),
+                        MILFItems.BRONZE_HOE.get()
+
                 );
 
         tag(ItemTags.SHOVELS)
                 .add(
                         MILFItems.BIG_BULKY_DRILL.get(),
-                        MILFItems.CLUNKY_DRILL.get()
+                        MILFItems.CLUNKY_DRILL.get(),
+
+                        MILFItems.LEAD_SHOVEL.get(),
+                        MILFItems.BRONZE_SHOVEL.get()
                 );
 
         tag(MILFItemTags.C_HAMMERS).add(
@@ -77,7 +110,11 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
         );
 
         tag(MILFItemTags.HAMMERS)
-                .add(MILFItems.STONE_HAMMER.get())
+                .add(
+                        MILFItems.STONE_HAMMER.get(),
+                        MILFItems.LEAD_HAMMER.get(),
+                        MILFItems.BRONZE_HAMMER.get()
+                )
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "hammers"));
 
         tag(MILFItemTags.KNIVES)
@@ -87,7 +124,11 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
 
         tag(MILFItemTags.OFFHAND_SNEAK_IGNORED).add(Items.FLINT);
 
-        tag(MILFItemTags.CHISELS).add(MILFItems.FLINT_CHISEL.get());
+        tag(MILFItemTags.CHISELS).add(
+                MILFItems.FLINT_CHISEL.get(),
+                MILFItems.LEAD_CHISEL.get(),
+                MILFItems.BRONZE_CHISEL.get()
+        );
 
         tag(MILFItemTags.MOLDS)
                 .add(
