@@ -1,0 +1,20 @@
+{
+  "type": "milf:add_item_modifier",
+  "block_tag": "#milf:fiber_plants",
+  "conditions": [
+    {
+      "chance": 0.763,
+      "condition": "minecraft:random_chance"
+    },
+    {
+      "condition": "minecraft:match_tool",
+      "predicate": {
+        "items": "#milf:sharp_thingies"
+      }
+    }
+  ],
+  "item": {
+    "count": 1,
+    "id": "milf:plant_fibers"
+  }
+}

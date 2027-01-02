@@ -10,6 +10,15 @@ import net.neoforged.neoforge.common.SimpleTier;
 
 public class MILFToolTiers {
 
+    public static final SimpleTier SHARP_FLINT = new SimpleTier(
+            BlockTags.INCORRECT_FOR_STONE_TOOL,
+            63,
+            2.5f,
+            1,
+            15,
+            () -> Ingredient.of(Items.FLINT)
+    );
+
     public static final SimpleTier FLINT = new SimpleTier(
             BlockTags.INCORRECT_FOR_STONE_TOOL,
             109,

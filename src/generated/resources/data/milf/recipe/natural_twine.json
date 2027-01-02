@@ -2,16 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "B": {
-      "item": "milf:stone_basin"
-    },
-    "R": {
-      "item": "milf:stone_rod"
+    "F": {
+      "item": "milf:plant_fibers"
     }
   },
   "pattern": [
-    "R ",
-    "B "
+    "FF",
+    "F "
   ],
   "result": {
     "count": 1,

@@ -198,6 +198,18 @@ public class MILFRecipeProvider extends RecipeProvider {
 
         //#endregion
 
+        //#region smelting
+
+        SimpleCookingRecipeBuilder.smelting(
+                Ingredient.of(Items.HONEYCOMB),
+                RecipeCategory.MISC,
+                MILFItems.BEESWAX,
+                0.1f,
+                200
+        ).unlockedBy(getHasString(Items.HONEYCOMB), has(Items.HONEYCOMB)).save(recipeOutput);
+
+        //#endregion
+
         //#region shaped
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, MILFItems.PEBBLE, 3)

@@ -11,6 +11,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagEntry;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -42,6 +44,13 @@ public class MILFBlockTagsProvider extends BlockTagsProvider {
 
 
         tag(MILFBlockTags.RECALL_CONCOCTION_BLOCKS).addTag(BlockTags.BEDS).addTag(BlockTags.CAMPFIRES);
+
+        tag(MILFBlockTags.FIBER_PLANTS).add(
+                Blocks.SHORT_GRASS,
+                Blocks.TALL_GRASS,
+                Blocks.FERN,
+                Blocks.LARGE_FERN
+        ).addTag(BlockTags.LEAVES);
 
         tag(MILFBlockTags.MINEABLE_WITH_SAW)
                 .addTag(BlockTags.PLANKS)

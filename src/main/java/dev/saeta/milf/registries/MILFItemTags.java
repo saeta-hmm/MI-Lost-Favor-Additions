@@ -14,6 +14,8 @@ public class MILFItemTags {
     public static final TagKey<Item> NEEDLES = milf("needles");
     public static final TagKey<Item> SAWS = milf("saws");
 
+    public static final TagKey<Item> SHARP_THINGIES = milf("sharp_thingies");
+
     public static final TagKey<Item> FIRE_PIT_PLATE_CAN_HOLD = milf("fire_pit_plate_can_hold");
     public static final TagKey<Item> CERAMIC = milf("ceramic");
     public static final TagKey<Item> MOLDS = milf("molds");

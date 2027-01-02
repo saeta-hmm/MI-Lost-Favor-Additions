@@ -136,6 +136,10 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
                 .add(MILFItems.BRONZE_KNIFE.get())
                 .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "knives"));
 
+        tag(MILFItemTags.SHARP_THINGIES)
+                .addTag(MILFItemTags.KNIVES)
+                .add(MILFItems.SHARP_FLINT.get());
+
 
         tag(MILFItemTags.NEEDLES)
                 .add(MILFItems.BONE_NEEDLE.get())

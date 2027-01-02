@@ -39,6 +39,7 @@ public class MILostFavor {
         MILFFeatures.register(modEventBus);
         MILFAttachmentTypes.register(modEventBus);
         MILFMenuTypes.register(modEventBus);
+        MILFGLMSerializers.register(modEventBus);
 
         modEventBus.addListener(MILFC2SPackets::register);
         modEventBus.addListener(MILFS2CPackets::register);

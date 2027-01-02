@@ -105,7 +105,7 @@ public class MILFItems {
     public static final DeferredItem<Item> LEAD_HAMMER = ITEMS.register("lead_hammer", () -> new MILFHammerItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), 0.5f));
     public static final DeferredItem<Item> BRONZE_HAMMER = ITEMS.register("bronze_hammer", () -> new MILFHammerItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), 1.5f));
 
-    public static final DeferredItem<Item> SHARP_FLINT = ITEMS.register("sharp_flint", () -> new MilfKnifeItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1).durability(68), -2));
+    public static final DeferredItem<Item> SHARP_FLINT = ITEMS.register("sharp_flint", () -> new MilfKnifeItem(MILFToolTiers.SHARP_FLINT, new Item.Properties().stacksTo(1), -1));
     public static final DeferredItem<Item> FLINT_KNIFE = ITEMS.register("flint_knife", () -> new MilfKnifeItem(MILFToolTiers.FLINT, new Item.Properties().stacksTo(1), -1));
     public static final DeferredItem<Item> LEAD_KNIFE = ITEMS.register("lead_knife", () -> new MilfKnifeItem(MILFToolTiers.LEAD, new Item.Properties().stacksTo(1), -0.5f));
     public static final DeferredItem<Item> BRONZE_KNIFE = ITEMS.register("bronze_knife", () -> new MilfKnifeItem(MILFToolTiers.BRONZE, new Item.Properties().stacksTo(1), -0.5f));
