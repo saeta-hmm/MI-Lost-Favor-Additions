@@ -1,0 +1,16 @@
+{
+  "type": "milf:tool_damage_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:spruce_logs"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:spruce_planks"
+  }
+}

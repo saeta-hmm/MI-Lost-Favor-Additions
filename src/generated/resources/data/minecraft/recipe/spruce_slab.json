@@ -1,0 +1,21 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "minecraft:spruce_planks"
+    },
+    "S": {
+      "tag": "minecraft:axes"
+    }
+  },
+  "pattern": [
+    "   ",
+    " S ",
+    " P "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:spruce_slab"
+  }
+}

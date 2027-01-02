@@ -1,0 +1,21 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "minecraft:axes"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    " L ",
+    " A ",
+    " L "
+  ],
+  "result": {
+    "count": 12,
+    "id": "milf:zipline_pole"
+  }
+}

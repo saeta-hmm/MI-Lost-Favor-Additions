@@ -1,0 +1,33 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "   ",
+    "Q Q",
+    "   "
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "minecraft:stone"
+    }
+  },
+  "middle": [
+    " W ",
+    "QWQ",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:grindstone"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    " W ",
+    " W ",
+    " W "
+  ]
+}

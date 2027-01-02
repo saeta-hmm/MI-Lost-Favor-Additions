@@ -1,0 +1,19 @@
+{
+  "type": "milf:tool_damage_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:leathers"
+    },
+    {
+      "tag": "milf:knives"
+    },
+    {
+      "tag": "milf:needles"
+    }
+  ],
+  "result": {
+    "count": 2,
+    "id": "milf:leather_strip"
+  }
+}

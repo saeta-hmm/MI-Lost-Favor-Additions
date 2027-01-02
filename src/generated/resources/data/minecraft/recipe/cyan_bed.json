@@ -1,0 +1,27 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "minecraft:planks"
+    },
+    "P": {
+      "item": "milf:wooden_plate"
+    },
+    "S": {
+      "tag": "milf:saws"
+    },
+    "W": {
+      "item": "minecraft:cyan_wool"
+    }
+  },
+  "pattern": [
+    " S ",
+    "WWW",
+    "BPB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:cyan_bed"
+  }
+}

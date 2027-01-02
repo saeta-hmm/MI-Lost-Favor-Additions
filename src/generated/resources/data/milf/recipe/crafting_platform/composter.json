@@ -1,0 +1,33 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    " Q ",
+    "QQQ",
+    " Q "
+  ],
+  "key": {
+    "Q": {
+      "tag": "minecraft:planks"
+    },
+    "W": {
+      "item": "minecraft:stick"
+    }
+  },
+  "middle": [
+    " W ",
+    "W W",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:composter"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    " W ",
+    "W W",
+    " W "
+  ]
+}

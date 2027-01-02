@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:false"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "milf:saeta_plush"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "milf:saeta_plush"
+  }
+}

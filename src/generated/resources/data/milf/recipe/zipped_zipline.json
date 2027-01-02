@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": {
+      "item": "milf:zipline_pole"
+    },
+    "T": {
+      "item": "milf:natural_twine"
+    }
+  },
+  "pattern": [
+    "PTP",
+    "P P",
+    "P P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "milf:zipped_zipline"
+  }
+}

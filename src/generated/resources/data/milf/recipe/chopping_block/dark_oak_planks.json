@@ -1,0 +1,14 @@
+{
+  "type": "milf:chopping_block",
+  "input": {
+    "count": 1,
+    "tag": "minecraft:dark_oak_logs"
+  },
+  "output": {
+    "count": 2,
+    "id": "minecraft:dark_oak_planks"
+  },
+  "tool": {
+    "tag": "minecraft:axes"
+  }
+}

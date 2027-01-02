@@ -1,0 +1,16 @@
+{
+  "type": "milf:tool_damage_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:warped_stems"
+    },
+    {
+      "tag": "minecraft:axes"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:warped_planks"
+  }
+}

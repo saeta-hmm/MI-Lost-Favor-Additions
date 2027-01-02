@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_grappling_gun": {
+      "conditions": {
+        "items": [
+          {
+            "items": "milf:grappling_gun"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "milf:zipline_pole"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_grappling_gun"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "milf:zipline_pole"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "QWQ",
+    "WEW",
+    "QWQ"
+  ],
+  "key": {
+    "E": {
+      "tag": "c:ingots/iron"
+    },
+    "Q": {
+      "item": "modern_industrialization:iron_bolt"
+    },
+    "R": {
+      "item": "modern_industrialization:iron_double_ingot"
+    },
+    "W": {
+      "item": "modern_industrialization:iron_rod"
+    }
+  },
+  "middle": [
+    "   ",
+    " E ",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:anvil"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    " R ",
+    " R ",
+    " R "
+  ]
+}

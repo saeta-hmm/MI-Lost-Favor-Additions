@@ -1,0 +1,27 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "milf:wooden_bolt"
+    },
+    "P": {
+      "item": "minecraft:oak_planks"
+    },
+    "S": {
+      "tag": "milf:saws"
+    },
+    "s": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " S ",
+    "BPB",
+    "sPs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:oak_fence_gate"
+  }
+}

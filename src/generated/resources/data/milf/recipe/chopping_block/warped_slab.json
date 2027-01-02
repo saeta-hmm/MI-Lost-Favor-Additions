@@ -1,0 +1,14 @@
+{
+  "type": "milf:chopping_block",
+  "input": {
+    "count": 1,
+    "item": "minecraft:warped_planks"
+  },
+  "output": {
+    "count": 2,
+    "id": "minecraft:warped_slab"
+  },
+  "tool": {
+    "tag": "minecraft:axes"
+  }
+}

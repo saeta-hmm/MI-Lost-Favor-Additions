@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "milf:stone_basin"
+    },
+    "R": {
+      "item": "milf:stone_rod"
+    }
+  },
+  "pattern": [
+    "R ",
+    "B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "milf:stone_mortar_and_pestle"
+  }
+}

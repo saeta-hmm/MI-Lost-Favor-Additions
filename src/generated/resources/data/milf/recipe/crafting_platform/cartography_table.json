@@ -1,0 +1,36 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "QWQ",
+    "WWW",
+    "QWQ"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:map"
+    },
+    "Q": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "middle": [
+    "Q Q",
+    "   ",
+    "Q Q"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:cartography_table"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    "QQQ",
+    "QEQ",
+    "QQQ"
+  ]
+}

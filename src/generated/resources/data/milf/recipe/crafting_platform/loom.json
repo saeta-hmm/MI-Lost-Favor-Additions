@@ -1,0 +1,36 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "Q Q",
+    "   ",
+    "QWQ"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:string"
+    },
+    "Q": {
+      "tag": "minecraft:planks"
+    },
+    "W": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "middle": [
+    "Q Q",
+    "   ",
+    "QEQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:loom"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    "WWW",
+    "EEE",
+    "   "
+  ]
+}

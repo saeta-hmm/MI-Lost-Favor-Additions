@@ -1,0 +1,21 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "milf:wooden_bolt"
+    },
+    "P": {
+      "item": "minecraft:oak_planks"
+    }
+  },
+  "pattern": [
+    " PP",
+    " BP",
+    " PP"
+  ],
+  "result": {
+    "count": 2,
+    "id": "minecraft:oak_door"
+  }
+}

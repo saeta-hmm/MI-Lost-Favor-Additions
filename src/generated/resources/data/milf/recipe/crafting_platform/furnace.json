@@ -1,0 +1,39 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "QQQ",
+    "QWQ",
+    "QQQ"
+  ],
+  "key": {
+    "E": {
+      "item": "milf:natural_twine"
+    },
+    "Q": {
+      "tag": "c:cobblestones/normal"
+    },
+    "R": {
+      "item": "milf:pebble"
+    },
+    "W": {
+      "item": "milf:fire_pit"
+    }
+  },
+  "middle": [
+    "ERE",
+    "R R",
+    "E E"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:furnace"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    "ERE",
+    "R R",
+    "ERE"
+  ]
+}

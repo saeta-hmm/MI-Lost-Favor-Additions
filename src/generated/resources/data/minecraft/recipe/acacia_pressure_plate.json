@@ -1,0 +1,23 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "milf:wooden_bolt"
+    },
+    "P": {
+      "item": "minecraft:acacia_planks"
+    },
+    "S": {
+      "tag": "milf:saws"
+    }
+  },
+  "pattern": [
+    " S ",
+    "BPB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:acacia_pressure_plate"
+  }
+}

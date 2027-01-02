@@ -1,0 +1,45 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "QWQ",
+    "WEW",
+    "QWQ"
+  ],
+  "key": {
+    "E": {
+      "item": "milf:fire_pit"
+    },
+    "Q": {
+      "tag": "minecraft:logs"
+    },
+    "R": {
+      "item": "milf:natural_twine"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "tag": "c:cobblestones/normal"
+    },
+    "Y": {
+      "item": "milf:pebble"
+    }
+  },
+  "middle": [
+    "RTR",
+    "T T",
+    "R R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:smoker"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    "RYR",
+    "Y Y",
+    "RYR"
+  ]
+}

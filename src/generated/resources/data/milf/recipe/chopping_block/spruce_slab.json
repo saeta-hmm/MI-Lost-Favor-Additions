@@ -1,0 +1,14 @@
+{
+  "type": "milf:chopping_block",
+  "input": {
+    "count": 1,
+    "item": "minecraft:spruce_planks"
+  },
+  "output": {
+    "count": 2,
+    "id": "minecraft:spruce_slab"
+  },
+  "tool": {
+    "tag": "minecraft:axes"
+  }
+}

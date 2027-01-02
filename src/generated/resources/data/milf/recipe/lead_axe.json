@@ -1,0 +1,23 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "equipment",
+  "key": {
+    "H": {
+      "item": "milf:lead_axe_head"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "h": {
+      "tag": "milf:hammers"
+    }
+  },
+  "pattern": [
+    " H",
+    "Sh"
+  ],
+  "result": {
+    "count": 1,
+    "id": "milf:lead_axe"
+  }
+}

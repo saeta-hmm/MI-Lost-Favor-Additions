@@ -1,0 +1,16 @@
+{
+  "type": "milf:tool_damage_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "minecraft:crimson_stems"
+    },
+    {
+      "item": "milf:bronze_saw"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft:crimson_planks"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "QQQ",
+    "Q Q",
+    "QQQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "minecraft:target"
+    }
+  },
+  "middle": [
+    "Q Q",
+    " W ",
+    "Q Q"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:fletching_table"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    "QQQ",
+    "Q Q",
+    "QQQ"
+  ]
+}

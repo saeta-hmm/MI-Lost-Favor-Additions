@@ -1,0 +1,14 @@
+{
+  "type": "milf:chopping_block",
+  "input": {
+    "count": 1,
+    "tag": "c:bones"
+  },
+  "output": {
+    "count": 1,
+    "id": "milf:bone_needle"
+  },
+  "tool": {
+    "tag": "milf:knives"
+  }
+}

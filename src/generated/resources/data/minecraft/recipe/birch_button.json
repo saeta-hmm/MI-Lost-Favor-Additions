@@ -1,0 +1,24 @@
+{
+  "type": "milf:tool_damage_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "milf:wooden_bolt"
+    },
+    "P": {
+      "item": "minecraft:birch_planks"
+    },
+    "S": {
+      "tag": "milf:saws"
+    }
+  },
+  "pattern": [
+    " S ",
+    " B ",
+    " P "
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft:birch_button"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_bronze_hammer_head": {
+      "conditions": {
+        "items": [
+          {
+            "items": "milf:bronze_hammer_head"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "milf:bronze_hammer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_bronze_hammer_head"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "milf:bronze_hammer"
+    ]
+  }
+}

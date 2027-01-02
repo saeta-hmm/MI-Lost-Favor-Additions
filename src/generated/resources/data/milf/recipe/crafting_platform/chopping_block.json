@@ -1,0 +1,36 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "QWQ",
+    "WWW",
+    "QWQ"
+  ],
+  "key": {
+    "E": {
+      "tag": "minecraft:logs"
+    },
+    "Q": {
+      "item": "milf:natural_twine"
+    },
+    "W": {
+      "tag": "c:cobblestones/normal"
+    }
+  },
+  "middle": [
+    " Q ",
+    "QEQ",
+    " Q "
+  ],
+  "result": {
+    "count": 1,
+    "id": "milf:chopping_block"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    " Q ",
+    "QEQ",
+    " Q "
+  ]
+}

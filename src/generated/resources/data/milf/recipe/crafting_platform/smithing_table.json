@@ -1,0 +1,36 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "QWQ",
+    "WWW",
+    "QWQ"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:iron_nugget"
+    },
+    "Q": {
+      "tag": "c:cobblestones/deepslate"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "middle": [
+    "QWQ",
+    "WWW",
+    "QWQ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:smithing_table"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  },
+  "top": [
+    "EEE",
+    "EEE",
+    "EEE"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    "Q Q",
+    "WWW",
+    "   "
+  ],
+  "key": {
+    "Q": {
+      "tag": "minecraft:logs"
+    },
+    "W": {
+      "item": "milf:natural_twine"
+    }
+  },
+  "middle": [
+    "QQQ",
+    "Q Q",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "milf:tanning_rack"
+  },
+  "tool": {
+    "tag": "minecraft:axes"
+  },
+  "top": [
+    "   ",
+    "QWQ",
+    "   "
+  ]
+}

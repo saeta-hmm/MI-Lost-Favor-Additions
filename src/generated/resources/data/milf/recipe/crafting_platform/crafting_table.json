@@ -1,0 +1,36 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    " Q ",
+    "QQQ",
+    " Q "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:leather"
+    },
+    "Q": {
+      "tag": "minecraft:planks"
+    },
+    "W": {
+      "item": "milf:leather_strip"
+    }
+  },
+  "middle": [
+    " W ",
+    "WQW",
+    " W "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:crafting_table"
+  },
+  "tool": {
+    "tag": "milf:needles"
+  },
+  "top": [
+    "   ",
+    " E ",
+    "   "
+  ]
+}

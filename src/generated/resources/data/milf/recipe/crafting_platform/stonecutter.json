@@ -1,0 +1,31 @@
+{
+  "type": "milf:crafting_platform",
+  "bottom": [
+    " Q ",
+    "QWQ",
+    " Q "
+  ],
+  "key": {
+    "E": {
+      "item": "milf:iron_saw_blade"
+    },
+    "Q": {
+      "tag": "minecraft:logs"
+    },
+    "W": {
+      "item": "minecraft:stone"
+    }
+  },
+  "middle": [
+    "   ",
+    " E ",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:stonecutter"
+  },
+  "tool": {
+    "tag": "milf:hammers"
+  }
+}
