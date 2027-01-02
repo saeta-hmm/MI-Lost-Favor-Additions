@@ -2,7 +2,9 @@ package dev.saeta.milf.items;
 
 import com.evandev.connectiblechains.entity.ChainKnotEntity;
 import com.evandev.connectiblechains.entity.Chainable;
+import com.evandev.connectiblechains.tag.ModTagRegistry;
 import dev.saeta.handbaglib.util.Materials;
+import dev.saeta.milf.registries.MILFBlocks;
 import dev.saeta.milf.registries.MILFItems;
 import dev.saeta.milf.registries.MILFSounds;
 import dev.saeta.milf.util.NotificationUtil;
@@ -48,10 +50,10 @@ public class GrapplingGunItem extends Item {
             setPole(level, toPos, 3);
         }
 
-        var knot1 = ChainKnotEntity.getOrCreate(level, fromPos, Items.CHAIN.asItem(), Direction.UP);
-        var knot2 = ChainKnotEntity.getOrCreate(level, toPos, Items.CHAIN.asItem(), Direction.UP);
+        var knot1 = ChainKnotEntity.getOrCreate(level, fromPos, MILFItems.NATURAL_TWINE.get(), Direction.UP);
+        var knot2 = ChainKnotEntity.getOrCreate(level, toPos, MILFItems.NATURAL_TWINE.get(), Direction.UP);
 
-        knot1.attachChain(new Chainable.ChainData(knot2, Items.CHAIN.asItem()), null, true);
+        knot1.attachChain(new Chainable.ChainData(knot2, MILFItems.NATURAL_TWINE.get()), null, true);
 
         level.playSound(
                 null,
@@ -65,7 +67,7 @@ public class GrapplingGunItem extends Item {
         for (int i = 0; i < height; i++) {
             BlockPos placePos = pos.below(i);
             if (!level.getBlockState(placePos).isAir()) continue;
-            level.setBlockAndUpdate(placePos, Blocks.BIRCH_FENCE.defaultBlockState());
+            level.setBlockAndUpdate(placePos, MILFBlocks.ZIPLINE_POLE.get().defaultBlockState());
         }
     }
 
@@ -75,7 +77,7 @@ public class GrapplingGunItem extends Item {
                 for (int k = -3; k <= 3; k++) {
                     var posToCheck = pos.east(i).south(j).below(k);
                     var stateToCheck = level.getBlockState(posToCheck);
-                    if (stateToCheck.is(BlockTags.FENCES)) return posToCheck;
+                    if (stateToCheck.is(ModTagRegistry.CHAIN_CONNECTIBLE)) return posToCheck;
                 }
             }
         }

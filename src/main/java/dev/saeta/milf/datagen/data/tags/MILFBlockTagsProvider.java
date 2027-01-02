@@ -1,9 +1,11 @@
 package dev.saeta.milf.datagen.data.tags;
 
 import aztech.modern_industrialization.MI;
+import com.evandev.connectiblechains.tag.ModTagRegistry;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.registries.MILFBlockTags;
 import dev.saeta.milf.registries.MILFBlocks;
+import dev.saeta.milf.registries.MILFItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
@@ -22,6 +24,13 @@ public class MILFBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+
+        tag(ModTagRegistry.CHAIN_CONNECTIBLE)
+                .add(
+                        MILFBlocks.ZIPLINE_POLE.get()
+                );
+
+
         tag(MILFBlockTags.MI_REPLACER_BLOCKS)
                 .add(
                         TagEntry.element(ResourceLocation.fromNamespaceAndPath(MI.ID, "cupronickel_coil"))

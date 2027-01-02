@@ -8,6 +8,8 @@ import dev.saeta.milf.recipes.casting.CastingRecipe;
 import dev.saeta.milf.recipes.chopping_block.ChoppingBlockRecipe;
 import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleKilnRecipe;
 import dev.saeta.milf.recipes.clay_crucible.ClayCrucibleRecipe;
+import dev.saeta.milf.recipes.crafting.ToolDamageShapedRecipe;
+import dev.saeta.milf.recipes.crafting.ToolDamageShapelessRecipe;
 import dev.saeta.milf.recipes.crafting_platform.CraftingPlatformRecipe;
 import dev.saeta.milf.recipes.fire_pit.FirePitCookingRecipe;
 import dev.saeta.milf.recipes.fire_pit.PitFiringRecipe;
@@ -64,6 +66,10 @@ public class MILFRecipeSerializers {
     public static final RecipeSerializer<ChoppingBlockRecipe> CHOPPING_BLOCK = register("chopping_block", new ChoppingBlockRecipe.Serializer());
 
     public static final RecipeSerializer<TanningRackRecipe> TANNING_RACK = register("tanning_rack", new TanningRackRecipe.Serializer());
+
+    public static final RecipeSerializer<ToolDamageShapedRecipe> TOOL_DAMAGE_SHAPED = register("tool_damage_shaped", new ToolDamageShapedRecipe.Serializer());
+
+    public static final RecipeSerializer<ToolDamageShapelessRecipe> TOOL_DAMAGE_SHAPELESS = register("tool_damage_shapeless", new ToolDamageShapelessRecipe.Serializer());
 
     private static <S extends RecipeSerializer<T>, T extends Recipe<?>> S register(String id, S serializer) {
         RECIPE_SERIALIZERS.register(id, () -> serializer);

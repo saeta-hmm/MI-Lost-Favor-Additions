@@ -71,6 +71,7 @@ public class MILFBlockLootSubProvider extends BlockLootSubProvider {
         dropSelf(MILFBlocks.CRAFTING_PLATFORM.get());
         dropSelf(MILFBlocks.CHOPPING_BLOCK.get());
         dropSelf(MILFBlocks.TANNING_RACK.get());
+        dropSelf(MILFBlocks.ZIPLINE_POLE.get());
 
         dropSelf(MILFBlocks.BRONZE_ANVIL.get());
 

@@ -16,6 +16,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -63,16 +64,71 @@ public record CraftingPlatformRecipe(
         return MILFRecipeTypes.CRAFTING_PLATFORM;
     }
 
-    public static class Serializer implements RecipeSerializer<CraftingPlatformRecipe> {
+    //I wanna bite a couple of chunks out of someone ( •̀ ω •́ )
+    public record CraftingPlatformRecipePattern(
+            Map<String, Ingredient> key,
+            List<String> bottom,
+            List<String> middle,
+            List<String> top
+    ){}
 
+    //ts is cursed, but I dun wanna change the record signature and fix all the stuff that is relying on it
+    // just for the recipe datagen to work, so I don't care (‾◡◝)
+    public CraftingPlatformRecipePattern conjurePattern(){
+
+        Map<Ingredient, Character> assignedChars = new LinkedHashMap<>();
+        Map<String, Ingredient> key = new LinkedHashMap<>();
+
+        char[] allTheChars = "QWERTYUIOPASDFGHJKLZXCVBNMqwertyuioasdfghjklzxcvbnm".toCharArray();
+        int nextCharIndex = 0;
+
+        char[] ingredientChars = new char[27];
+
+        for (int i = 0; i < 27; i++) {
+            Ingredient ingredient = ingredients.get(i);
+            if (ingredient.isEmpty()) {
+                ingredientChars[i] = ' ';
+                continue;
+            }
+            Character assignedChar = assignedChars.get(ingredient);
+            if (assignedChar == null) {
+                assignedChar = allTheChars[nextCharIndex++];
+                assignedChars.put(ingredient, assignedChar);
+                key.put(String.valueOf(assignedChar), ingredient);
+            }
+            ingredientChars[i] = assignedChar;
+        }
+
+        List<String> bottom = List.of(
+                new String(ingredientChars, 0, 3),
+                new String(ingredientChars, 3, 3),
+                new String(ingredientChars, 6, 3)
+        );
+
+        List<String> middle = List.of(
+                new String(ingredientChars, 9, 3),
+                new String(ingredientChars, 12, 3),
+                new String(ingredientChars, 15, 3)
+        );
+
+        List<String> top = List.of(
+                new String(ingredientChars, 18, 3),
+                new String(ingredientChars, 21, 3),
+                new String(ingredientChars, 24, 3)
+        );
+
+        return new CraftingPlatformRecipePattern(key, bottom, middle, top);
+    }
+
+    public static class Serializer implements RecipeSerializer<CraftingPlatformRecipe> {
 
         private static final List<String> EMPTY_LAYER = List.of("   ", "   ", "   ");
 
         private static final MapCodec<CraftingPlatformRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Codec.unboundedMap(Codec.STRING, Ingredient.CODEC_NONEMPTY).fieldOf("key").forGetter(recipe -> Map.of()),
-                Codec.STRING.listOf().optionalFieldOf("bottom", EMPTY_LAYER).forGetter(recipe -> EMPTY_LAYER),
-                Codec.STRING.listOf().optionalFieldOf("middle", EMPTY_LAYER).forGetter(recipe -> EMPTY_LAYER),
-                Codec.STRING.listOf().optionalFieldOf("top", EMPTY_LAYER).forGetter(recipe -> EMPTY_LAYER),
+                Codec.unboundedMap(Codec.STRING, Ingredient.CODEC_NONEMPTY).fieldOf("key").forGetter(recipe -> recipe.conjurePattern().key),
+                Codec.STRING.listOf().optionalFieldOf("bottom", EMPTY_LAYER).forGetter(recipe -> recipe.conjurePattern().bottom),
+                Codec.STRING.listOf().optionalFieldOf("middle", EMPTY_LAYER).forGetter(recipe -> recipe.conjurePattern().middle),
+                Codec.STRING.listOf().optionalFieldOf("top", EMPTY_LAYER).forGetter(recipe -> recipe.conjurePattern().top),
                 ItemStack.STRICT_CODEC.fieldOf("result").forGetter(CraftingPlatformRecipe::result),
                 Ingredient.CODEC.fieldOf("tool").forGetter(CraftingPlatformRecipe::tool)
         ).apply(instance, Serializer::fromJson));

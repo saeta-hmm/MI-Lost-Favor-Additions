@@ -42,6 +42,7 @@ import dev.saeta.milf.blocks.shapeable_blocks.clay.MoldedBlock;
 import dev.saeta.milf.blocks.small_pot.UnfiredSmallPotBlock;
 import dev.saeta.milf.blocks.stone_pole.StonePoleBlock;
 import dev.saeta.milf.blocks.tanning_rack.TanningRackBlock;
+import dev.saeta.milf.blocks.zipline.ZiplinePoleBlock;
 import dev.saeta.milf.items.ClayBucketItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -100,7 +101,6 @@ public class MILFBlocks {
     );
 
     //#endregion
-
     public static final DeferredBlock<Block> BURNING_COAL = registerBlock("burning_coal_block", () -> new Block(BlockBehaviour.Properties.of()));
     public static final DeferredBlock<Block> POTTERY_CLAY = registerBlock("pottery_clay", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD)));
     public static final DeferredBlock<Block> FIRE_CLAY = registerBlock("fire_clay", () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MUD)));
@@ -430,6 +430,14 @@ public class MILFBlocks {
                     ).build())
             )
     );
+
+    public static final DeferredBlock<ZiplinePoleBlock> ZIPLINE_POLE = registerBlock("zipline_pole", () -> new ZiplinePoleBlock(
+            BlockBehaviour.Properties.of()
+                    .sound(SoundType.WOOD)
+                    .strength(0.7F, 0.8f)
+                    .forceSolidOn()
+    ));
+
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> blockSupplier) {
         DeferredBlock<T> block = BLOCKS.register(name, blockSupplier);

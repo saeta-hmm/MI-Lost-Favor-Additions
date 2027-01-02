@@ -70,7 +70,11 @@ public class MILFItemModelProvider extends ItemModelProvider {
         basicItem(MILFItems.ANTLER.get());
         basicItem(MILFItems.WOODEN_BOLT.get());
         basicItem(MILFItems.WOODEN_PLATE.get());
+        basicItem(MILFItems.TWIG.get());
+        basicItem(MILFItems.IRON_SAW_BLADE.get());
 
+        basicItem(MILFItems.BRICK_MOLD.get());
+        basicItem(MILFItems.NEEDLE.get());
         basicItem(MILFItems.STONE_MORTAR_AND_PESTLE.get());
         basicItem(MILFItems.BONE_NEEDLE.get());
         basicItem(MILFItems.FIRE_STRIKER.get());
@@ -165,6 +169,7 @@ public class MILFItemModelProvider extends ItemModelProvider {
         simpleBlockItemModel(MILFBlocks.CRAFTING_PLATFORM);
         simpleBlockItemModel(MILFBlocks.CHOPPING_BLOCK);
         simpleBlockItemModel(MILFBlocks.TANNING_RACK);
+        simpleBlockItemModel(MILFBlocks.ZIPLINE_POLE);
 
         moldBlockItem(MILFBlocks.CLAY_MOLD_AXE);
         moldBlockItem(MILFBlocks.CLAY_MOLD_PICKAXE);

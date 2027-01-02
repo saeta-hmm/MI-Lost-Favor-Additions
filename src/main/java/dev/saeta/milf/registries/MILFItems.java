@@ -29,6 +29,8 @@ public class MILFItems {
     public static final DeferredItem<Item> PLANT_FIBERS = ITEMS.register("plant_fibers", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> BEESWAX = ITEMS.register("beeswax", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> ANTLER = ITEMS.register("antler", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> TWIG = ITEMS.register("twig", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> IRON_SAW_BLADE = ITEMS.register("iron_saw_blade", () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> VENISON = ITEMS.register("venison", () -> new Item(
             new Item.Properties().food(
@@ -44,10 +46,11 @@ public class MILFItems {
 
     public static final DeferredItem<Item> BASKET = ITEMS.register("basket", () -> new Item(new Item.Properties().stacksTo(1)));
 
-
     public static final DeferredItem<Item> BONE_NEEDLE = ITEMS.register("bone_needle", () -> new Item(new Item.Properties().stacksTo(1).durability(35)));
-    public static final DeferredItem<Item> STONE_MORTAR_AND_PESTLE = ITEMS.register("stone_mortar_and_pestle", () -> new Item(new Item.Properties().stacksTo(1).durability(109*2)));
+    public static final DeferredItem<Item> NEEDLE = ITEMS.register("needle", () -> new Item(new Item.Properties().stacksTo(1).durability(109)));
 
+    public static final DeferredItem<Item> STONE_MORTAR_AND_PESTLE = ITEMS.register("stone_mortar_and_pestle", () -> new Item(new Item.Properties().stacksTo(1).durability(109*2)));
+    public static final DeferredItem<Item> BRICK_MOLD = ITEMS.register("brick_mold", () -> new Item(new Item.Properties().stacksTo(1).durability(109*3)));
 
     public static final DeferredItem<Item> FIRE_CLAY_BALL = ITEMS.register("fire_clay_ball", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> POTTERY_CLAY_BALL = ITEMS.register("pottery_clay_ball", () -> new Item(new Item.Properties()));

@@ -11,6 +11,8 @@ public class MILFItemTags {
     public static final TagKey<Item> HAMMERS = milf("hammers");
     public static final TagKey<Item> CHISELS = milf("chisels");
     public static final TagKey<Item> KNIVES = milf("knives");
+    public static final TagKey<Item> NEEDLES = milf("needles");
+    public static final TagKey<Item> SAWS = milf("saws");
 
     public static final TagKey<Item> FIRE_PIT_PLATE_CAN_HOLD = milf("fire_pit_plate_can_hold");
     public static final TagKey<Item> CERAMIC = milf("ceramic");
@@ -22,6 +24,7 @@ public class MILFItemTags {
     public static final TagKey<Item> REALITY_DESTABILIZERS = milf("reality_destabilizers");
 
     public static final TagKey<Item> BLOOMERY_COALS = milf("bloomery_coals");
+    public static final TagKey<Item> STICKS = milf("sticks");
 
     public static final TagKey<Item> C_LIGNITE_COALS = c("gems/lignite_coal");
     public static final TagKey<Item> C_HAMMERS = c("hammers");

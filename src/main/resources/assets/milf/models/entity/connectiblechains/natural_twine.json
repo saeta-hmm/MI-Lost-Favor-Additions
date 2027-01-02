@@ -1,0 +1,13 @@
+{
+  "textures": {
+    "chain": "milf:entity/natural_twine_rope",
+    "knot": "milf:entity/natural_twine_knot"
+  },
+  "model": "connectiblechains:square",
+  "uv": [
+    7,
+    9,
+    7,
+    9
+  ]
+}

@@ -1,6 +1,7 @@
 package dev.saeta.milf.datagen.data.tags;
 
 import aztech.modern_industrialization.MIItem;
+import com.evandev.connectiblechains.tag.ModTagRegistry;
 import dev.saeta.handbaglib.registries.HandbagLibItemTags;
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.registries.MILFBlocks;
@@ -14,6 +15,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,6 +28,17 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+
+        tag(ModTagRegistry.CATENARY_ITEMS)
+                .add(
+                        MILFItems.NATURAL_TWINE.get()
+                );
+
+        tag(ModTagRegistry.ROPES)
+                .add(
+                        MILFItems.NATURAL_TWINE.get()
+                );
+
 
         tag(ItemTags.PICKAXES)
                 .add(
@@ -120,7 +133,21 @@ public class MILFItemTagsProvider extends ItemTagsProvider {
         tag(MILFItemTags.KNIVES)
                 .add(MILFItems.FLINT_KNIFE.get())
                 .add(MILFItems.LEAD_KNIFE.get())
-                .add(MILFItems.BRONZE_KNIFE.get());
+                .add(MILFItems.BRONZE_KNIFE.get())
+                .addOptionalTag(ResourceLocation.fromNamespaceAndPath("c", "knives"));
+
+
+        tag(MILFItemTags.NEEDLES)
+                .add(MILFItems.BONE_NEEDLE.get())
+                .add(MILFItems.NEEDLE.get());
+
+        tag(MILFItemTags.SAWS)
+                .add(MILFItems.BRONZE_SAW.get())
+                .add(MILFItems.LEAD_SAW.get());
+
+        tag(MILFItemTags.STICKS)
+                .add(Items.STICK)
+                .add(MILFItems.TWIG.get());
 
         tag(MILFItemTags.OFFHAND_SNEAK_IGNORED).add(Items.FLINT);
 

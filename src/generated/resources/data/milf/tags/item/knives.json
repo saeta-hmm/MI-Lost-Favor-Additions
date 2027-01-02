@@ -2,6 +2,10 @@
   "values": [
     "milf:flint_knife",
     "milf:lead_knife",
-    "milf:bronze_knife"
+    "milf:bronze_knife",
+    {
+      "id": "#c:knives",
+      "required": false
+    }
   ]
 }

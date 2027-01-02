@@ -49,7 +49,12 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
 
     @Override
     protected boolean canUse() {
-        return useTicks == 0 && isPrimed && Minecraft.getInstance().player.onGround();
+        Player player = Minecraft.getInstance().player;
+
+        return useTicks == 0 &&
+                isPrimed &&
+                player.onGround() &&
+                !Minecraft.getInstance().level.getBlockState(player.getOnPos()).isAir();
     }
 
     @Override
@@ -87,7 +92,8 @@ public class GrapplingGunUseHandler extends AbstractUsableItemHandler {
                 !Minecraft.getInstance().player.getCooldowns().isOnCooldown(MILFItems.GRAPPLING_GUN.asItem()) &&
                 isPrimed &&
                 prepareAnimationProgress >= 0.95 &&
-                Minecraft.getInstance().player.onGround()
+                Minecraft.getInstance().player.onGround() &&
+                !Minecraft.getInstance().level.getBlockState(Minecraft.getInstance().player.getOnPos()).isAir()
         ) {
             renderZiplinePlacement(Minecraft.getInstance().player, event.getPoseStack(), event.getCamera());
         }

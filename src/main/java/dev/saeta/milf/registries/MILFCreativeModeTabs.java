@@ -111,10 +111,13 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFItems.BEESWAX);
                         output.accept(MILFItems.WOODEN_BOLT);
                         output.accept(MILFItems.WOODEN_PLATE);
+                        output.accept(MILFItems.TWIG);
+                        output.accept(MILFItems.IRON_SAW_BLADE);
 
                         output.accept(MILFItems.BASKET);
+                        output.accept(MILFItems.BRICK_MOLD);
 
-
+                        output.accept(MILFItems.NEEDLE);
                         output.accept(MILFItems.BONE_NEEDLE);
                         output.accept(MILFItems.FIRESTARTER);
                         output.accept(MILFItems.FIRE_STRIKER);
@@ -199,6 +202,8 @@ public class MILFCreativeModeTabs {
                         output.accept(MILFBlocks.SAETA_PLUSH);
                         output.accept(MILFBlocks.KISUNY_PLUSH);
                         output.accept(MILFBlocks.BRAZEN_BULL);
+                        output.accept(MILFBlocks.ZIPLINE_POLE);
+
 
                     })).build());
 

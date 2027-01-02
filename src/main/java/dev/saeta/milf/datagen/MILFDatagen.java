@@ -2,6 +2,7 @@ package dev.saeta.milf.datagen;
 
 import dev.saeta.milf.MILostFavor;
 import dev.saeta.milf.datagen.data.loottables.MILFLootTableProvider;
+import dev.saeta.milf.datagen.data.recipes.MILFRecipeProvider;
 import dev.saeta.milf.datagen.data.tags.MILFBlockTagsProvider;
 import dev.saeta.milf.datagen.data.tags.MILFItemTagsProvider;
 import dev.saeta.milf.datagen.models.MILFBlockStateProvider;
@@ -27,6 +28,11 @@ public class MILFDatagen {
         PackOutput packOutput = generator.getPackOutput();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+
+        generator.addProvider(
+                event.includeServer(),
+                new MILFRecipeProvider(packOutput, lookupProvider)
+        );
 
         generator.addProvider(
                 event.includeClient(),

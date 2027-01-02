@@ -124,6 +124,10 @@
   "item.milf.lead_saw" : "Lead Saw",
   "item.milf.bronze_saw" : "Bronze Saw",
 
+  "item.milf.iron_saw_blade" : "Iron Saw Blade",
+  "item.milf.twig" : "Twig",
+  "item.milf.brick_mold" : "Brick Mold",
+
   "item.milf.venison" : "Venison",
   "item.milf.cooked_venison" : "Cooked Venison",
 
@@ -134,6 +138,7 @@
   "item.milf.plant_fibers" : "Plant Fibers",
   "item.milf.stone_mortar_and_pestle" : "Stone Mortar And Pestle",
   "item.milf.bone_needle" : "Bone Needle",
+  "item.milf.needle" : "Needle",
   "item.milf.beeswax" : "Beeswax",
   "item.milf.basket" : "Basket",
   "item.milf.antler" : "Antler",
@@ -179,6 +184,7 @@
   "block.milf.bloomery_base" : "Bloomery Base",
   "block.milf.unfired_bloomery_base" : "Unfired Bloomery Base",
 
+  "block.milf.zipline_pole" : "Zipline Pole",
   "block.milf.pot_bellows" : "Pot Bellows",
   "block.milf.roasting_contraption" : "Roasting Contraption",
   "block.milf.bronze_anvil" : "Bronze Anvil",
